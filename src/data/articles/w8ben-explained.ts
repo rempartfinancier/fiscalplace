@@ -42,6 +42,12 @@ const COST_SLUG = {
   en: "cost-of-withholding-tax-recovery",
 } as const;
 
+/** Canonical slug of the dated-cohort companion (forms signed in 2023). */
+const EXPIRY_2026_SLUG = {
+  fr: "w-8ben-signe-en-2023-expire-31-decembre-2026",
+  en: "w-8ben-signed-2023-expires-31-december-2026",
+} as const;
+
 const frContent: ArticleBlock[] = [
   {
     type: "p",
@@ -111,7 +117,7 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `Quand le W-8BEN expire-t-il, et comment le renouveler ?` },
   {
     type: "p",
-    text: `Un W-8BEN reste valable jusqu'à la **fin de la troisième année civile suivant sa signature** : signé le 15 mars 2026, il expire le 31 décembre 2029. Il devient aussi caduc dès qu'un changement de situation le rend inexact — un déménagement dans un autre pays, typiquement — avec, en règle générale, 30 jours pour remettre un formulaire à jour. Le renouvellement est identique au dépôt initial : un nouveau formulaire, qui remplace l'ancien.`,
+    text: `Un W-8BEN reste valable jusqu'à la **fin de la troisième année civile suivant sa signature** : signé le 15 mars 2026, il expire le 31 décembre 2029. Il devient aussi caduc dès qu'un changement de situation le rend inexact — un déménagement dans un autre pays, typiquement — avec, en règle générale, 30 jours pour remettre un formulaire à jour. Le renouvellement est identique au dépôt initial : un nouveau formulaire, qui remplace l'ancien. Si le vôtre date de 2023, il expire le 31 décembre 2026 : [le calendrier par année de signature et les étapes du renouvellement sont détaillés ici](${articleHref("fr", EXPIRY_2026_SLUG.fr)}).`,
   },
   {
     type: "callout",
@@ -261,7 +267,7 @@ const enContent: ArticleBlock[] = [
   { type: "h2", text: `When does a W-8BEN expire, and how do you renew it?` },
   {
     type: "p",
-    text: `A W-8BEN remains valid until the **end of the third calendar year after its signature**: signed on 15 March 2026, it expires on 31 December 2029. It also lapses as soon as a change of circumstances makes it inaccurate — a move to another country, typically — with, as a general rule, 30 days to file an updated form. Renewal is identical to the initial filing: a new form, which replaces the old one.`,
+    text: `A W-8BEN remains valid until the **end of the third calendar year after its signature**: signed on 15 March 2026, it expires on 31 December 2029. It also lapses as soon as a change of circumstances makes it inaccurate — a move to another country, typically — with, as a general rule, 30 days to file an updated form. Renewal is identical to the initial filing: a new form, which replaces the old one. If yours dates from 2023, it expires on 31 December 2026: [the calendar by signature year and the renewal steps are detailed here](${articleHref("en", EXPIRY_2026_SLUG.en)}).`,
   },
   {
     type: "callout",

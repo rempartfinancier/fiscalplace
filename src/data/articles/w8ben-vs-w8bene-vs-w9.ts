@@ -23,6 +23,12 @@ const W8BEN_GUIDE_SLUG = {
   en: "w-8ben-explained",
 } as const;
 
+/** Canonical slug of the dated-cohort companion (forms signed in 2023). */
+const EXPIRY_2026_SLUG = {
+  fr: "w-8ben-signe-en-2023-expire-31-decembre-2026",
+  en: "w-8ben-signed-2023-expires-31-december-2026",
+} as const;
+
 const frContent: ArticleBlock[] = [
   {
     type: "p",
@@ -67,7 +73,7 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `W-8BEN : le formulaire qui fait passer la retenue de ${pct(us.statutoryRate, "fr")} à ${pct(usTreaty, "fr")}` },
   {
     type: "p",
-    text: `C'est le cas standard de l'investisseur particulier français : le W-8BEN certifie à votre courtier que vous n'êtes pas une US person et que vous résidez dans un pays conventionné. Résultat immédiat : la retenue américaine sur vos dividendes passe du taux par défaut de ${pct(us.statutoryRate, "fr")} au taux conventionnel de ${pct(usTreaty, "fr")} — dès le versement suivant, sans rien à réclamer. Il expire à la fin de la 3e année civile suivant la signature, en silence. [Notre tutoriel ligne par ligne](${articleHref("fr", W8BEN_GUIDE_SLUG.fr)}) vous permet de le remplir seul ; le [vérificateur gratuit](${href("fr", "w8benChecker")}) vous dit si le vôtre est encore valide.`,
+    text: `C'est le cas standard de l'investisseur particulier français : le W-8BEN certifie à votre courtier que vous n'êtes pas une US person et que vous résidez dans un pays conventionné. Résultat immédiat : la retenue américaine sur vos dividendes passe du taux par défaut de ${pct(us.statutoryRate, "fr")} au taux conventionnel de ${pct(usTreaty, "fr")} — dès le versement suivant, sans rien à réclamer. Il expire à la fin de la 3e année civile suivant la signature, en silence. [Notre tutoriel ligne par ligne](${articleHref("fr", W8BEN_GUIDE_SLUG.fr)}) vous permet de le remplir seul ; le [vérificateur gratuit](${href("fr", "w8benChecker")}) vous dit si le vôtre est encore valide. Pour les formulaires signés en 2023, qui expirent le 31 décembre 2026, [notre article sur l'échéance de fin 2026](${articleHref("fr", EXPIRY_2026_SLUG.fr)}) chiffre le coût d'un oubli et décrit le renouvellement.`,
   },
   { type: "h2", text: `W-8BEN-E : la même idée, mais pour les entités — et huit pages` },
   {
@@ -162,7 +168,7 @@ const enContent: ArticleBlock[] = [
   { type: "h2", text: `W-8BEN: the form that cuts withholding from ${pct(us.statutoryRate, "en")} to ${pct(usTreaty, "en")}` },
   {
     type: "p",
-    text: `This is the standard case for a French individual investor: the W-8BEN certifies to your broker that you are not a US person and that you reside in a treaty country. The immediate result: US withholding on your dividends drops from the default ${pct(us.statutoryRate, "en")} to the ${pct(usTreaty, "en")} treaty rate — from the very next payment, with nothing to claim back. It expires at the end of the 3rd calendar year after signature, silently. [Our line-by-line tutorial](${articleHref("en", W8BEN_GUIDE_SLUG.en)}) lets you complete it on your own; the [free checker](${href("en", "w8benChecker")}) tells you whether yours is still valid.`,
+    text: `This is the standard case for a French individual investor: the W-8BEN certifies to your broker that you are not a US person and that you reside in a treaty country. The immediate result: US withholding on your dividends drops from the default ${pct(us.statutoryRate, "en")} to the ${pct(usTreaty, "en")} treaty rate — from the very next payment, with nothing to claim back. It expires at the end of the 3rd calendar year after signature, silently. [Our line-by-line tutorial](${articleHref("en", W8BEN_GUIDE_SLUG.en)}) lets you complete it on your own; the [free checker](${href("en", "w8benChecker")}) tells you whether yours is still valid. For forms signed in 2023, which expire on 31 December 2026, [our article on the end-of-2026 deadline](${articleHref("en", EXPIRY_2026_SLUG.en)}) puts a figure on a missed renewal and describes how to renew.`,
   },
   { type: "h2", text: `W-8BEN-E: the same idea, for entities — and eight pages` },
   {

@@ -28,8 +28,10 @@ import { trueCostOfDoingNothing } from "./true-cost-of-doing-nothing";
 import { fasterDirectiveEuWithholdingTax } from "./faster-directive-eu-withholding-tax";
 import { etfSyntheticVsPhysicalReplication } from "./etf-synthetic-vs-physical-replication";
 import { usReitFirptaTrap } from "./us-reit-firpta-trap";
+import { w8ben2023ExpiryRenewal } from "./w8ben-2023-expiry-renewal";
 
 export const ARTICLES: Article[] = [
+  w8ben2023ExpiryRenewal,
   usReitFirptaTrap,
   etfSyntheticVsPhysicalReplication,
   fasterDirectiveEuWithholdingTax,

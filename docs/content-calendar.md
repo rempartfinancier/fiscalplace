@@ -37,8 +37,9 @@ Les 5 axes prioritaires correspondent exactement aux valeurs de
    toujours généré depuis `@/data/countries` ou `@/config/pricing`, jamais
    recopié à la main.
 
-Répartition au 2026-08-21 : cost (4), problems (9), comparisons (5),
-reviews (1), best (3) — 22 articles au total. La catégorie **reviews**
+Répartition au 2026-11-14 : cost (4), problems (10), comparisons (5),
+reviews (1), best (3) — 23 articles au total sur cette branche (4 autres
+articles attendent dans les PR #8 à #11, non fusionnées). La catégorie **reviews**
 (1 seul article, `pea-vs-cto-foreign-dividends`) reste le déséquilibre le
 plus net à corriger en priorité dans les prochains runs — deux idées
 `reviews` ont été ajoutées au backlog ci-dessous pour ça.
@@ -123,6 +124,37 @@ plus net à corriger en priorité dans les prochains runs — deux idées
 
 ## Historique des runs
 
+- **2026-11-14 — session manuelle (hors routine), sujet d'échéance de fin d'année.**
+  Sujet hors backlog (aucun item à retirer) : les W-8BEN signés en 2023
+  expirent le 31 décembre 2026. Article créé : `w8ben-2023-expiry-renewal`
+  (catégorie `problems`, slug FR
+  `w-8ben-signe-en-2023-expire-31-decembre-2026`), complément daté de
+  `w8ben-explained` (règle générale) : tableau année de signature →
+  expiration, coût chiffré de l'oubli, renouvellement en 5 étapes sans nom
+  de courtier ni description d'interface, FAQ (7 questions), CTA
+  `w8benChecker`, bloc « En bref », liste de sources. Vérifications web du
+  jour : instructions IRS du W-8BEN (rév. 10/2021, toujours en vigueur ;
+  « last day of the third succeeding calendar year », 30 jours en cas de
+  changement de situation) ; Treas. Reg. § 1.1441-1(e)(4)(ii) — la validité
+  illimitée (certificat + pièce justificative à 30 jours d'intervalle)
+  **exclut la partie « demande de convention »**, donc le taux
+  conventionnel se périme toujours au bout de 3 années civiles, et le
+  numéro fiscal (ligne 5 ou 6a) n'allonge rien ; instructions IRS pour les
+  demandeurs de W-8 (rév. 06/2022 : règles de présomption, 30 % non
+  réductible sans formulaire valable) ; Treas. Reg. § 1.1461-2(a)
+  (régularisation facultative par le payeur avant l'échéance du 1042-S) et
+  instructions 1042-S (15 mars). Taux et délai US lus dans
+  `@/data/countries` ; règles de validité = constantes nommées. Titre ≤ 55
+  caractères et description ≤ 155 (nouvelle cible SEO). Maillage : liens
+  sortants vers `w8ben-explained`, `w8ben-vs-w8bene-vs-w9`,
+  `residence-certificate-form-5000`, `nothing-to-recover`,
+  `true-cost-of-doing-nothing` (4 d'entre eux n'avaient aucun lien
+  entrant) ; liens entrants ajoutés depuis `w8ben-explained` et
+  `w8ben-vs-w8bene-vs-w9` (une phrase chacun, FR + EN). `npx tsc --noEmit`,
+  `eslint` scopé et `npm run build` propres. Points à faire relire :
+  `docs/validation-articles-2026-11-14.md`. Article à revoir début janvier
+  2027 (le tableau « situation au 14 novembre 2026 » est daté). Sujet
+  voisin prévu juste après : calendrier des prescriptions au 31/12/2026.
 - **2026-08-21 — run automatique, sujet du backlog.**
   Veille sur l'actualité fiscale/réglementaire (retenue à la source,
   conventions, W-8BEN, formulaires 5000/5001) : la seule actualité 2026
