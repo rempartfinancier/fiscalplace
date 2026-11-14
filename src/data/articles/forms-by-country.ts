@@ -49,6 +49,11 @@ const REJECTION_SLUG = {
   en: "7-reasons-withholding-refund-claims-get-rejected",
 } as const;
 
+const SWISS_FORM_83_SLUG = {
+  fr: "impot-anticipe-suisse-35-recuperer-formulaire-83",
+  en: "swiss-withholding-tax-35-refund-form-83",
+} as const;
+
 const frContent: ArticleBlock[] = [
   {
     type: "p",
@@ -88,6 +93,10 @@ const frContent: ArticleBlock[] = [
     tone: "warning",
     title: `Les millésimes comptent`,
     text: `Les administrations font évoluer leurs formulaires, et plusieurs rejettent les versions périmées. Avant tout dépôt, téléchargez la version en vigueur sur le site officiel de l'autorité indiquée dans le tableau — jamais depuis un site tiers, encore moins payant. Nos données sont versionnées (${DATA_VERSION}) et revues régulièrement, mais le millésime du formulaire se vérifie le jour du dépôt.`,
+  },
+  {
+    type: "p",
+    text: `Un tableau donne le nom du formulaire, pas la marche à suivre. Pour la Suisse, le circuit complet (trois exemplaires, attestation du centre des finances publiques, envoi à Berne) est détaillé dans [notre pas-à-pas du formulaire 83](${articleHref("fr", SWISS_FORM_83_SLUG.fr)}).`,
   },
   { type: "h2", text: `Vos questions sur les formulaires` },
   {
@@ -158,6 +167,10 @@ const enContent: ArticleBlock[] = [
     tone: "warning",
     title: `Form versions matter`,
     text: `Administrations update their forms, and several reject outdated versions. Before any filing, download the current version from the official site of the authority listed in the table — never from a third-party site, let alone a paying one. Our data is versioned (${DATA_VERSION}) and reviewed regularly, but the form's vintage is checked on filing day.`,
+  },
+  {
+    type: "p",
+    text: `A table gives the name of the form, not the route to follow. For Switzerland, the full circuit (three copies, certification by the French tax office, posting to Bern) is set out in [our step-by-step guide to Form 83](${articleHref("en", SWISS_FORM_83_SLUG.en)}).`,
   },
   { type: "h2", text: `Your questions about the forms` },
   {

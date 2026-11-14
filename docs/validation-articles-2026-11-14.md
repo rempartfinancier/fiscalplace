@@ -110,3 +110,59 @@ Fichier de relecture humaine. Rien n'est poussé ni déployé : branche locale
 ### À prévoir
 - Revoir l'article début janvier 2027 (cohortes, compte à rebours et tableau « situation au 14 novembre 2026 » datés) : il suffit de changer `REVIEW_DATE`, tout le reste se recalcule, mais les phrases qui nomment Canada / Portugal / Suisse / Finlande sont à relire.
 - `missed-deadline` contient encore des exemples figés à « juillet 2026 » (non touchés ici, hors mission).
+
+---
+
+## 3. Impôt anticipé suisse de 35 % : le récupérer pas à pas
+
+- **Titre FR** : Impôt anticipé suisse de 35 % : le récupérer pas à pas (54 caractères)
+- **Titre EN** : Swiss 35% withholding tax: how to reclaim it (44 caractères)
+- **Slugs** : `/fr/ressources/impot-anticipe-suisse-35-recuperer-formulaire-83` · `/en/resources/swiss-withholding-tax-35-refund-form-83`
+- **Pilier** : problems · `updated` 2026-11-14 · lecture 11 min · auteur affiché : « L'équipe FiscalPlace » (gabarit, à confirmer par l'éditeur)
+- **Fichiers** : créé `src/data/articles/swiss-withholding-tax-form-83.ts` ; modifiés `src/data/articles/index.ts`, `src/data/articles/forms-by-country.ts`, `docs/content-calendar.md`
+- **Mots** : ≈ 2 780 (FR), ≈ 2 610 (EN), tableaux, FAQ et liste de sources compris
+- **Validations** : `npx tsc --noEmit` OK · `eslint` (3 fichiers) OK, 1 avertissement préexistant dans `forms-by-country.ts` (`href` importé non utilisé) · `npm run build` OK · contrôle visuel dans le navigateur non fait
+
+### Sources officielles (consultées le 2026-11-14)
+1. AFC (Suisse) — Remboursement de l'impôt anticipé : personnes à l'étranger admises si convention ; demande « soit directement en ligne, soit par voie postale » ; extinction du droit après 3 ans suivant la fin de l'année civile d'échéance ; « en règle générale […] une seule demande par année » (art. 64 al. 2 OIA) — https://www.estv.admin.ch/fr/remboursement-impot-anticipe
+2. AFC — page France : formulaire « 83 - France » (fichier .qdf daté du 7 septembre 2026), feuille 83a, adresse Eigerstrasse 65, 3003 Berne — https://www.estv.admin.ch/fr/france
+3. AFC — Demandes en remboursement de l'impôt anticipé à l'étranger : Snapform Viewer, pas d'accusé de réception, traitement « plusieurs mois », pas de paiement sur QR-IBAN — https://www.estv.admin.ch/fr/formulaires-remboursement-impot-anticipe-residence-a-etranger
+4. AFC — Délais de prescription (page lue par le rédacteur de l'article n° 2, non relue ici) — https://www.estv.admin.ch/fr/delais-de-prescription-remboursement-de-impot-anticipe
+5. BOFiP — BOI-INT-CVB-CHE-10-20-30-20150812, § 30 (plafond de 15 %) et § 190 à 220 (formulaire n° 83, une à trois années par demande, procuration, attestation par le centre des finances publiques, envoi à Berne, la demande « doit parvenir » dans les trois ans) — https://bofip.impots.gouv.fr/bofip/3243-PGP.html/identifiant=BOI-INT-CVB-CHE-10-20-30-20150812
+6. BOFiP — BOI-FORM-000075-20150812 : fac-similé du formulaire 83 (version 2005) et ses 20 directives (colonne 6 = 20 %, montants en CHF, deux premiers exemplaires à l'inspecteur des impôts, tax voucher depuis le 1er avril 2008, copies interdites, questionnaire dont prêt de titres) — https://bofip.impots.gouv.fr/bofip/3256-PGP.html/identifiant=BOI-FORM-000075-20150812
+7. Conseil d'État — ArianeWeb, analyse de la décision n° 491270 du 2 juin 2025 (mentionnée aux tables du Lebon) — https://www.conseil-etat.fr/fr/arianeweb/CE/analyse/2025-06-02/491270
+8. Source secondaire (non liée dans l'article) : Legifiscal, commentaire de la même décision (faits : formulaire 83 remis en octobre 2012, attesté en novembre 2015).
+
+### ÉCARTS AVEC `src/data/countries.ts` (fiche Suisse) À TRANCHER PAR L'ÉDITEUR — données non modifiées
+- **« Le dépôt s'effectue désormais en ligne : l'AFC a rendu la procédure électronique obligatoire courant 2025 »** : NON CONFIRMÉ. La page générale de l'AFC dit « en ligne ou par voie postale » ; la page France ne propose que le formulaire 83 (.qdf à imprimer) qui porte l'attestation de l'inspecteur des impôts français ; un dépôt en ligne dédié n'est publié que pour l'Allemagne (eF85). L'article décrit le circuit papier et dit qu'aucune obligation de dépôt en ligne n'a été trouvée pour la France. Conséquences à corriger ailleurs : `onlineFiling: true` (colonne « En ligne » de `forms-by-country`, compteur `N_ONLINE`), phrases de `best-countries-french-resident`, `cost-of-recovery`, `rejection-reasons`, `sol-ranking-by-country`, `residence-certificate-form-5000`. Tant que ce n'est pas corrigé, le site se contredit entre la fiche Suisse et cet article.
+- **« Trois demandes maximum par an et par demandeur »** : NON CONFIRMÉ. L'AFC écrit : une seule demande par année en règle générale. L'article reprend la règle de l'AFC.
+- **`docsRequired` : « Attestation de résidence fiscale visée par votre centre des impôts »** : exact sur le fond, mais l'attestation est apposée au verso du formulaire 83 (pas un formulaire 5000 séparé).
+
+### Chiffres à faire confirmer par un humain
+- 35 % / 15 % / 20 points et délai de 3 ans : lus dans `countries.ts`, recoupés avec le BOFiP (15 %), le formulaire (colonne 6 : 20 %) et l'AFC (3 ans).
+- Exemple : 2 000 CHF bruts → 700 CHF retenus, 300 CHF dus, 400 CHF à réclamer (calculé par le module ; exemple en CHF parce que le formulaire l'exige, sans conversion en euros ni calcul de commission).
+- Calendrier : dividendes 2022 expirés le 31/12/2025 ; 2023 jusqu'au 31/12/2026 ; 2024 → 2027 ; 2025 → 2028 ; 2026 → 2029 (`solDeadline`).
+- « 3 exemplaires », « tax voucher exigé depuis le 1er avril 2008 », « date d'acquisition si achat dans les douze mois » : lus sur le fac-similé BOFiP de 2005. Le formulaire en vigueur (7 septembre 2026) est un fichier Snapform dont le texte n'a pu être lu que par fragments (colonne 6 à 20 %, attestation de l'inspecteur, « copie pour le créancier » confirmés) : à contrôler en ouvrant le fichier dans Snapform Viewer.
+- Minimum de 39 € par dossier abouti : `PRICING.floorFee` (grille « recommandation de lancement »).
+
+### Affirmations sensibles à relire
+- **Décision du Conseil d'État du 2 juin 2025, n° 491270** : l'article s'en tient à l'analyse publiée sur ArianeWeb (recevabilité de l'action en réparation contre l'État) et précise qu'elle ne rouvre pas le délai suisse ni ne garantit d'indemnisation. Le texte intégral n'a pas été lu ; les faits (formulaire 83 attesté trois ans après sa remise) ne viennent que de Legifiscal et ne sont pas détaillés dans l'article, qui écrit seulement « une situation de ce type ».
+- **« C'est la réception à Berne qui compte »** : fondé sur le BOFiP (« doit parvenir ») et les directives du formulaire ; l'AFC écrit « présentée ».
+- **« Une question laissée sans réponse est un motif de retour du dossier »** : déduit de la directive n° 14 (« indispensable de répondre à toutes les questions »), pas d'une règle de rejet écrite.
+- **Prêt de titres** : tiré de la question 1 d) du formulaire ; l'article invite à vérifier les conditions du compte, sans nommer de courtier.
+- **Crédit d'impôt français sur les 15 %** : formulé « en règle générale », non détaillé.
+- **« Nous préparons le formulaire 83 […] et suivons le dossier auprès de l'AFC »** : description du service à valider (statut de mandataire encore « à valider » aux Mentions légales).
+- **« La Suisse n'offre pas aux particuliers de réduction à la source »** : repris de `countries.ts` (`reliefAtSource: false`).
+- Persona « Claire » : cas explicitement illustratif.
+
+### Liens internes
+- Sortants (corps du texte) : `dividendes-etrangers-delais-reclamation-31-decembre-2026`, `certificat-residence-fiscale-formulaire-5000`, `7-raisons-rejet-demande-remboursement`, `faire-soi-meme-vs-deleguer-remboursement`, `formulaires-remboursement-par-pays`, fiche Suisse, `simulator`, `pricing`, `guide` (lead magnet ; la clé `guide` n'étant pas admise dans un bloc `cta`, le bloc CTA vise `simulator` et `/guide` est lié dans le texte).
+- Entrants : une phrase dans `forms-by-country` (FR + EN) ; carte automatique sur la fiche Suisse via `relatedCountries: ["CH"]`.
+
+### Visuels suggérés (non réalisés, le gabarit n'accepte pas d'image)
+- Schéma du circuit des 3 exemplaires : vous → centre des finances publiques (attestation) → AFC Berne → paiement.
+- Frise des 7 étapes : Trier → Justifier → Télécharger → Remplir → Signer → Faire attester → Envoyer.
+- Fac-similé annoté du recto du formulaire 83 (colonnes 1 à 6).
+
+### À prévoir
+- Revoir début janvier 2027 (`REVIEW_DATE` : le calendrier et l'année « dernière ligne droite » se recalculent) et à chaque nouvelle version du formulaire 83.

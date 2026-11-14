@@ -30,8 +30,10 @@ import { etfSyntheticVsPhysicalReplication } from "./etf-synthetic-vs-physical-r
 import { usReitFirptaTrap } from "./us-reit-firpta-trap";
 import { w8ben2023ExpiryRenewal } from "./w8ben-2023-expiry-renewal";
 import { yearEnd2026RefundDeadlines } from "./year-end-2026-refund-deadlines";
+import { swissWithholdingTaxForm83 } from "./swiss-withholding-tax-form-83";
 
 export const ARTICLES: Article[] = [
+  swissWithholdingTaxForm83,
   yearEnd2026RefundDeadlines,
   w8ben2023ExpiryRenewal,
   usReitFirptaTrap,

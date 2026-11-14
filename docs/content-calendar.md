@@ -37,8 +37,8 @@ Les 5 axes prioritaires correspondent exactement aux valeurs de
    toujours généré depuis `@/data/countries` ou `@/config/pricing`, jamais
    recopié à la main.
 
-Répartition au 2026-11-14 : cost (4), problems (10), comparisons (5),
-reviews (1), best (4) — 24 articles au total sur cette branche (4 autres
+Répartition au 2026-11-14 : cost (4), problems (11), comparisons (5),
+reviews (1), best (4) — 25 articles au total sur cette branche (4 autres
 articles attendent dans les PR #8 à #11, non fusionnées). La catégorie **reviews**
 (1 seul article, `pea-vs-cto-foreign-dividends`) reste le déséquilibre le
 plus net à corriger en priorité dans les prochains runs — deux idées
@@ -124,6 +124,39 @@ plus net à corriger en priorité dans les prochains runs — deux idées
 
 ## Historique des runs
 
+- **2026-11-14 — session manuelle (hors routine), 3ᵉ sujet : guide procédural Suisse.**
+  Sujet hors backlog (aucun item à retirer) : récupérer l'impôt anticipé
+  suisse pas à pas. Article créé : `swiss-withholding-tax-form-83`
+  (catégorie `problems`, slug FR
+  `impot-anticipe-suisse-35-recuperer-formulaire-83`). Bloc « En bref »,
+  exemple chiffré en francs suisses (taux lus dans `countries.ts`), tableau
+  des pièces, pas-à-pas en 7 étapes, calendrier généré par `solDeadline()`,
+  erreurs fréquentes, FAQ (7 questions), liste de sources, CTA `simulator`
+  et lien vers `/guide` dans le corps du texte. Vérifications web du jour :
+  AFC (pages « Remboursement de l'impôt anticipé », « France », « Demandes
+  à l'étranger »), BOFiP BOI-INT-CVB-CHE-10-20-30 § 190 à 220 et
+  BOI-FORM-000075 (modèle du formulaire 83 et directives), Conseil d'État
+  (ArianeWeb, décision n° 491270 du 2 juin 2025). **Trois écarts avec
+  `countries.ts` (fiche Suisse) à trancher par l'éditeur, données non
+  modifiées ici** : (1) « dépôt en ligne obligatoire courant 2025 » non
+  confirmé : pour la France, l'AFC ne publie que le formulaire 83 à
+  imprimer et faire attester (`onlineFiling: true` affiche « En ligne »
+  dans `forms-by-country`) ; (2) « trois demandes maximum par an » : l'AFC
+  indique une seule demande par année en règle générale (art. 64 al. 2
+  OIA) ; (3) `docsRequired` parle d'une « attestation de résidence » comme
+  d'une pièce séparée, alors qu'elle est apposée sur le formulaire 83
+  lui-même. La même affirmation « en ligne » figure dans
+  `best-countries-french-resident`, `cost-of-recovery`,
+  `rejection-reasons`, `sol-ranking-by-country` et
+  `residence-certificate-form-5000` (non modifiés). Maillage : liens
+  sortants vers `year-end-2026-refund-deadlines`,
+  `residence-certificate-form-5000`, `rejection-reasons`,
+  `diy-vs-delegate`, `forms-by-country`, fiche Suisse, `simulator`,
+  `pricing`, `guide` ; lien entrant ajouté dans `forms-by-country` (une
+  phrase, FR + EN) ; la fiche Suisse lie l'article automatiquement
+  (`relatedCountries`). `npx tsc --noEmit`, `eslint` scopé et
+  `npm run build` propres. Points à faire relire :
+  `docs/validation-articles-2026-11-14.md`.
 - **2026-11-14 — session manuelle (hors routine), 2ᵉ sujet d'échéance de fin d'année.**
   Sujet hors backlog (aucun item à retirer) : les années de dividendes qui
   cessent d'être réclamables au 31 décembre 2026, pays par pays. Article
