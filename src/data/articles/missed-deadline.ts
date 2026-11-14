@@ -70,6 +70,11 @@ function deadlineRows(locale: Locale): string[][] {
     });
 }
 
+const YEAR_END_2026_SLUG = {
+  fr: "dividendes-etrangers-delais-reclamation-31-decembre-2026",
+  en: "foreign-dividends-refund-deadlines-31-december-2026",
+} as const;
+
 const frContent: ArticleBlock[] = [
   {
     type: "p",
@@ -126,7 +131,7 @@ const frContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `C'est le pays type où les trop-perçus meurent en silence : le temps qu'un investisseur découvre le mécanisme, la moitié de l'historique est déjà hors délai. Si vous détenez des valeurs canadiennes et que vous lisez ceci, vérifiez vos échéances aujourd'hui — pas ce week-end, aujourd'hui. Pour un dossier déjà proche de la limite, le traitement prioritaire (${eur(PRICING.fixedServices.priorityHandling, "fr")}) le fait passer devant la file.`,
+    text: `C'est le pays type où les trop-perçus meurent en silence : le temps qu'un investisseur découvre le mécanisme, la moitié de l'historique est déjà hors délai. Si vous détenez des valeurs canadiennes et que vous lisez ceci, vérifiez vos échéances aujourd'hui — pas ce week-end, aujourd'hui. Pour un dossier déjà proche de la limite, le traitement prioritaire (${eur(PRICING.fixedServices.priorityHandling, "fr")}) le fait passer devant la file. Les années qui se ferment à la prochaine échéance, pays par pays, sont listées dans [notre calendrier des délais du 31 décembre 2026](${articleHref("fr", YEAR_END_2026_SLUG.fr)}).`,
   },
   { type: "h2", text: `Années partiellement prescrites : on récupère ce qui reste` },
   {
@@ -256,7 +261,7 @@ const enContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `This is the textbook country where over-withheld money dies in silence: by the time an investor discovers the mechanism, half the history is already out of time. If you hold Canadian stocks and are reading this, check your deadlines today — not this weekend, today. For a claim already close to the line, priority handling (${eur(PRICING.fixedServices.priorityHandling, "en")}) moves it to the front of the queue.`,
+    text: `This is the textbook country where over-withheld money dies in silence: by the time an investor discovers the mechanism, half the history is already out of time. If you hold Canadian stocks and are reading this, check your deadlines today — not this weekend, today. For a claim already close to the line, priority handling (${eur(PRICING.fixedServices.priorityHandling, "en")}) moves it to the front of the queue. The years closing at the next deadline, country by country, are listed in [our calendar of the 31 December 2026 deadlines](${articleHref("en", YEAR_END_2026_SLUG.en)}).`,
   },
   { type: "h2", text: `Partially expired years: we recover what remains` },
   {

@@ -162,6 +162,11 @@ const BEST_COUNTRIES_SLUG = {
   en: "best-countries-for-recovery-french-resident",
 } as const;
 
+const YEAR_END_2026_SLUG = {
+  fr: "dividendes-etrangers-delais-reclamation-31-decembre-2026",
+  en: "foreign-dividends-refund-deadlines-31-december-2026",
+} as const;
+
 const frContent: ArticleBlock[] = [
   {
     type: "p",
@@ -199,7 +204,7 @@ const frContent: ArticleBlock[] = [
   { type: "ul", items: cliffItems("fr") },
   {
     type: "p",
-    text: `(Le Royaume-Uni et l'Australie suivent leurs années fiscales décalées — 5 avril et 30 juin — et les Pays-Bas comme la France relèvent du cas « rien à récupérer » pour la plupart des particuliers.) C'est pour cela que le quatrième trimestre est la haute saison du métier — et que déposer en novembre un dossier qui pouvait l'être en juin est le moyen le plus sûr de le faire traiter dans l'urgence.`,
+    text: `(Le Royaume-Uni et l'Australie suivent leurs années fiscales décalées — 5 avril et 30 juin — et les Pays-Bas comme la France relèvent du cas « rien à récupérer » pour la plupart des particuliers.) C'est pour cela que le quatrième trimestre est la haute saison du métier — et que déposer en novembre un dossier qui pouvait l'être en juin est le moyen le plus sûr de le faire traiter dans l'urgence. Pour l'échéance en cours, le détail pays par pays et la marche à suivre sont dans [notre calendrier des délais du 31 décembre ${CLIFF_YEAR}](${articleHref("fr", YEAR_END_2026_SLUG.fr)}).`,
   },
   { type: "h2", text: `Dans quel ordre déposer : la stratégie par urgence` },
   {
@@ -291,7 +296,7 @@ const enContent: ArticleBlock[] = [
   { type: "ul", items: cliffItems("en") },
   {
     type: "p",
-    text: `(The UK and Australia follow their shifted tax years — 5 April and 30 June — and the Netherlands, like France, mostly falls under "nothing to recover" for individuals.) This is why the fourth quarter is the trade's high season — and why filing in November what could have been filed in June is the surest way to have it handled in a rush.`,
+    text: `(The UK and Australia follow their shifted tax years — 5 April and 30 June — and the Netherlands, like France, mostly falls under "nothing to recover" for individuals.) This is why the fourth quarter is the trade's high season — and why filing in November what could have been filed in June is the surest way to have it handled in a rush. For the current deadline, the country-by-country detail and the filing method are in [our calendar of the 31 December ${CLIFF_YEAR} deadlines](${articleHref("en", YEAR_END_2026_SLUG.en)}).`,
   },
   { type: "h2", text: `In what order to file: the urgency strategy` },
   {

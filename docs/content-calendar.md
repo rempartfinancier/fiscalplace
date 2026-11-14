@@ -38,7 +38,7 @@ Les 5 axes prioritaires correspondent exactement aux valeurs de
    recopié à la main.
 
 Répartition au 2026-11-14 : cost (4), problems (10), comparisons (5),
-reviews (1), best (3) — 23 articles au total sur cette branche (4 autres
+reviews (1), best (4) — 24 articles au total sur cette branche (4 autres
 articles attendent dans les PR #8 à #11, non fusionnées). La catégorie **reviews**
 (1 seul article, `pea-vs-cto-foreign-dividends`) reste le déséquilibre le
 plus net à corriger en priorité dans les prochains runs — deux idées
@@ -124,6 +124,38 @@ plus net à corriger en priorité dans les prochains runs — deux idées
 
 ## Historique des runs
 
+- **2026-11-14 — session manuelle (hors routine), 2ᵉ sujet d'échéance de fin d'année.**
+  Sujet hors backlog (aucun item à retirer) : les années de dividendes qui
+  cessent d'être réclamables au 31 décembre 2026, pays par pays. Article
+  créé : `year-end-2026-refund-deadlines` (catégorie `best`, slug FR
+  `dividendes-etrangers-delais-reclamation-31-decembre-2026`), complément
+  daté de `sol-ranking-by-country` (classement intemporel) et de
+  `missed-deadline` (après l'expiration). Trois tableaux générés par
+  `solDeadline()` / `recoveryGap()` (cohortes qui se ferment fin 2026 ;
+  matrice année de versement × pays ; pays à date anniversaire), tableau
+  « envoi ou réception », exemple chiffré suisse avec `computeCommission()`,
+  checklist en 6 étapes « avant le 15 décembre », FAQ (7 questions), CTA
+  `solCalculator`, bloc « En bref », liste de sources. Vérifications web du
+  jour sur les pages officielles : ARC (réception du NR7-R, délai compté
+  depuis l'année de versement de l'impôt à l'ARC), AFC suisse (demande
+  « présentée » dans les 3 ans), Skatteverket et Vero (demande reçue /
+  parvenue), AEAT (4 ans depuis la fin de la période de déclaration de la
+  retenue), § 50c EStG, Skatteetaten, BMF autrichien, SPF Finances, et
+  Skattestyrelsen. **Deux écarts avec `countries.ts` à traiter par
+  l'éditeur (données non modifiées ici)** : (1) Danemark : l'administration
+  danoise indique désormais 5 ans à compter du prélèvement (Cour suprême,
+  juin 2026) alors que la donnée est à 3 ans `verify` ; (2) Espagne : le
+  décompte officiel part de la fin de la période de déclaration de la
+  retenue, donc la règle « fin d'année civile » de la donnée est une
+  approximation (la date réelle peut tomber avant le 31 décembre).
+  Maillage : liens sortants vers `sol-ranking-by-country`,
+  `missed-deadline`, `w8ben-2023-expiry-renewal`,
+  `residence-certificate-form-5000`, `forms-by-country`,
+  `rejection-reasons` ; liens entrants ajoutés depuis
+  `sol-ranking-by-country` et `missed-deadline` (une phrase chacun, FR +
+  EN). `npx tsc --noEmit`, `eslint` scopé et `npm run build` propres.
+  Points à faire relire : `docs/validation-articles-2026-11-14.md`.
+  Article à revoir début janvier 2027 (compte à rebours et cohortes datés).
 - **2026-11-14 — session manuelle (hors routine), sujet d'échéance de fin d'année.**
   Sujet hors backlog (aucun item à retirer) : les W-8BEN signés en 2023
   expirent le 31 décembre 2026. Article créé : `w8ben-2023-expiry-renewal`

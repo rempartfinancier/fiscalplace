@@ -29,8 +29,10 @@ import { fasterDirectiveEuWithholdingTax } from "./faster-directive-eu-withholdi
 import { etfSyntheticVsPhysicalReplication } from "./etf-synthetic-vs-physical-replication";
 import { usReitFirptaTrap } from "./us-reit-firpta-trap";
 import { w8ben2023ExpiryRenewal } from "./w8ben-2023-expiry-renewal";
+import { yearEnd2026RefundDeadlines } from "./year-end-2026-refund-deadlines";
 
 export const ARTICLES: Article[] = [
+  yearEnd2026RefundDeadlines,
   w8ben2023ExpiryRenewal,
   usReitFirptaTrap,
   etfSyntheticVsPhysicalReplication,
