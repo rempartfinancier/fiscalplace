@@ -51,6 +51,11 @@ Fichier de relecture humaine. Rien n'est poussé ni déployé : branche locale
 ### À prévoir
 - Revoir l'article début janvier 2027 (tableau « situation au 14 novembre 2026 » et compte à rebours datés).
 
+### Relecture 2026-11-15
+- **Vérifié** (sources lues le 15/11/2026) : règle des 3 années civiles (IRS, Instructions for Form W-8BEN rév. 10/2021 et Instructions for the Requester, « Period of validity ») ; exception de validité illimitée = W-8BEN + pièce justificative du statut d'étranger remis à 30 jours d'intervalle, partie « convention » exclue (Treas. Reg. § 1.1441-1(e)(4)(ii)(B)(1), texte Cornell LII lu) ; aucun cas de validité illimitée lié à un US TIN ou à un FTIN dans le (B) en vigueur, ni dans les instructions du formulaire ; § 1.1461-2(a)(2)-(3) : remboursement ou compensation possibles avant la date limite (hors prorogation) du 1042-S ou la date de son dépôt si antérieure. Les affirmations de l'article sur ces points sont exactes.
+- **Corrigé** : exception de validité illimitée, FR + EN. Avant : « reste valable sans limite de durée tant que rien ne change ». Après : « … tant qu'aucun changement de situation n'intervient, à condition notamment que l'établissement ne dispose pour ce client ni d'adresse ni de numéro de téléphone aux États-Unis » (condition du (B)(1)).
+- **Reste à confirmer par l'éditeur** : 30 %/15 % et délai US (données `countries.ts`) ; crédit d'impôt français limité au taux conventionnel (non revérifié au BOFiP) ; tarifs 49 € / 149 € (`pricing.ts`).
+
 ---
 
 ## 2. Dividendes étrangers : les délais du 31 décembre 2026
@@ -111,6 +116,16 @@ Fichier de relecture humaine. Rien n'est poussé ni déployé : branche locale
 - Revoir l'article début janvier 2027 (cohortes, compte à rebours et tableau « situation au 14 novembre 2026 » datés) : il suffit de changer `REVIEW_DATE`, tout le reste se recalcule, mais les phrases qui nomment Canada / Portugal / Suisse / Finlande sont à relire.
 - `missed-deadline` contient encore des exemples figés à « juillet 2026 » (non touchés ici, hors mission).
 
+### Relecture 2026-11-15
+- **Vérifié** : Danemark, Skattestyrelsen : « 5 years from the time the dividend tax was withheld », après une décision de la Cour suprême danoise de juin 2026 (jour non précisé). L'article donne bien 5 ans comme position de l'administration et garde 3 ans comme calcul prudent de la donnée, FR + EN identiques ; `countries.ts` non modifié (reste à corriger par l'éditeur). Espagne, AEAT : 4 ans « desde el término del período de declaración e ingreso de la retención », dépôt possible à partir du 1er février de l'année suivante. AFC : délai de 3 ans, demande « présentée ». BOFiP BOI-INT-CVB-CHE-10-20-30 § 220 : la demande « doit parvenir » à l'AFC. Conseil d'État, analyse ArianeWeb n° 491270 : recevabilité de l'action en réparation contre l'État, sans aucun fait sur le formulaire 83.
+- **Corrigé** (FR + EN) :
+  - Espagne. Avant : la date réelle « peut tomber avant le 31 décembre ». Après : elle « peut tomber bien avant le 31 décembre, voire être déjà passée » ; une partie des dividendes espagnols de 2022 peut être déjà hors délai au 14/11/2026.
+  - Tableau « envoi ou réception », ligne Suisse. Avant : « Aucune précision sur le cachet de la poste ». Après : le BOFiP précise que la demande doit parvenir à l'administration suisse dans le délai (cohérence avec l'article formulaire 83).
+  - Encadré Suisse, CE 02/06/2025. Avant : faits rapportés par la presse (formulaire visé rendu après le délai, remboursement perdu). Après : seulement ce que dit l'analyse officielle (action en réparation recevable ; ne rouvre pas le délai, ne garantit aucune indemnisation).
+  - Conclusion. Avant : « nous préparons et déposons les dossiers encore ouverts ». Après : renvoi à la grille publiée qui décrit l'accompagnement (dépôt pour le compte du client = représentation dont le statut est « à valider » aux Mentions légales).
+  - FAQ délégation. Avant : « si le dépôt à temps paraît irréaliste, nous le disons avant toute facturation » (engagement non validé). Après : « aucun intervenant ne peut garantir qu'un dossier commencé tard arrivera à temps ».
+- **Reste à confirmer par l'éditeur** : règle « dépôt ou réception » hors Canada, Suède, Finlande (et Suisse via le BOFiP) : l'article reste au conditionnel ; Belgique (page SPF non lue directement), Autriche (lue en partie), Portugal, Irlande, Italie, États-Unis, Japon (données non revérifiées) ; addition commission + option prioritaire dans l'exemple ; écarts `countries.ts` (DK, ES, CA) toujours ouverts.
+
 ---
 
 ## 3. Impôt anticipé suisse de 35 % : le récupérer pas à pas
@@ -166,3 +181,10 @@ Fichier de relecture humaine. Rien n'est poussé ni déployé : branche locale
 
 ### À prévoir
 - Revoir début janvier 2027 (`REVIEW_DATE` : le calendrier et l'année « dernière ligne droite » se recalculent) et à chaque nouvelle version du formulaire 83.
+
+### Relecture 2026-11-15
+- **Vérifié** : AFC, page « Remboursement de l'impôt anticipé » (actualisée le 5 nov. 2026) : demande « soit directement en ligne, soit par voie postale », voie électronique seulement recommandée, aucune obligation ; « en règle générale, un même ayant droit au remboursement ne peut présenter qu'une seule demande par année » (art. 64 al. 2 OIA) ; délai de 3 ans. Page France : seul le formulaire « 83 - France » (.qdf du 7 sept. 2026) et la feuille 83a sont publiés, sans canal de dépôt en ligne. Page formulaires étranger : pas d'accusé de réception, traitement « plusieurs mois », pas de QR-IBAN. BOFiP § 30 (15 %), § 200 (une à trois années par demande), § 210 (attestation par le service des impôts), § 220 (envoi à Berne, la demande « doit parvenir » dans les 3 ans). Conseil d'État 02/06/2025 n° 491270 : l'analyse ArianeWeb porte seulement sur la recevabilité de l'action en réparation ; l'article s'y tient. L'article reste exact et prudent sur le dépôt en ligne (« aucune obligation trouvée pour la France ») ; la contradiction avec `countries.ts` et les cinq articles existants (« dépôt en ligne obligatoire ») est confirmée et reste à corriger par l'éditeur (non modifiés ici).
+- **Corrigé** (FR + EN) :
+  - Description du service. Avant : « nous préparons le formulaire 83 et ses pièces, vous le faites attester, et nous suivons le dossier auprès de l'AFC ». Après : renvoi neutre vers la page du service de récupération, qui « décrit l'accompagnement proposé et ses conditions » (statut de mandataire « à valider » aux Mentions légales).
+  - Règle « une demande par an ». Avant : « l'AFC rappelle ». Après : « sur sa page consacrée au remboursement, l'AFC rappelle » (la règle vient de la page générale, pas de la page France).
+- **Reste à confirmer par l'éditeur** : « 3 exemplaires », « deux premiers exemplaires au centre des finances publiques », tax voucher depuis le 1er avril 2008, date d'acquisition dans les douze mois : lus sur le fac-similé BOFiP de 2005 (le BOFiP lui-même ne fixe pas le nombre d'exemplaires) ; à contrôler sur le formulaire du 7 sept. 2026 dans Snapform Viewer. Application de l'art. 64 al. 2 OIA aux demandeurs étrangers (énoncée sur la page générale de l'AFC, non détaillée sur la page France).
