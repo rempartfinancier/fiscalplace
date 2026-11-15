@@ -4,6 +4,7 @@ import { COUNTRIES, GB_REIT_PID_RATE, getCountryById, recoveryGap, treatyRateFor
 import { PRICING } from "@/config/pricing";
 import { missedDeadline } from "./missed-deadline";
 import { frenchSharesForeignBroker } from "./french-shares-foreign-broker";
+import { reliefAtSourceVsRefund } from "./relief-at-source-vs-refund";
 import type { Article, ArticleBlock } from "./types";
 
 /**
@@ -170,7 +171,7 @@ const frContent: ArticleBlock[] = [
     items: [
       `**Titres américains avec W-8BEN valide et renouvelé** : ${pct(treatyRateFor(us, "FR"), "fr")} sont appliqués dès le versement — il n'y a rien à récupérer pour l'avenir, et rien à payer à qui que ce soit.`,
       `**Dividendes britanniques ordinaires, australiens « fully franked », néerlandais** : il n'y a tout simplement rien à récupérer (voir l'encadré ci-dessus) — un prestataire qui vous facture quelque chose sur ces lignes facture du vent.`,
-      `**Pays où le relief at source fonctionne et où votre courtier confirme l'appliquer** — au Canada par exemple, un compte bien paramétré peut recevoir ${pct(treatyRateFor(ca, "FR"), "fr")} dès le versement ; en [Irlande](${countryHref("fr", ie.slug.fr)}), une déclaration d'exemption correctement déposée supprime la retenue future.`,
+      `**Pays où le relief at source fonctionne et où votre courtier confirme l'appliquer** — au Canada par exemple, un compte bien paramétré peut recevoir ${pct(treatyRateFor(ca, "FR"), "fr")} dès le versement ; en [Irlande](${countryHref("fr", ie.slug.fr)}), une déclaration d'exemption correctement déposée supprime la retenue future. Pour savoir dans quels pays cette voie existe et avec quel document, [le comparatif réduction à la source ou remboursement](${articleHref("fr", reliefAtSourceVsRefund.slug.fr)}) passe les pays en revue un par un.`,
     ],
   },
   {
@@ -340,7 +341,7 @@ const enContent: ArticleBlock[] = [
     items: [
       `**US securities with a valid, renewed W-8BEN**: ${pct(treatyRateFor(us, "FR"), "en")} is applied at payment time — there is nothing to recover going forward, and nothing to pay anyone.`,
       `**Ordinary UK dividends, fully franked Australian dividends, Dutch dividends**: there is simply nothing to recover (see the box above) — a provider charging you anything on those lines is charging you for thin air.`,
-      `**Countries where relief at source works and your broker confirms applying it** — in Canada, for instance, a well-configured account can receive ${pct(treatyRateFor(ca, "FR"), "en")} at payment time; in [Ireland](${countryHref("en", ie.slug.en)}), a properly filed exemption declaration removes future withholding.`,
+      `**Countries where relief at source works and your broker confirms applying it** — in Canada, for instance, a well-configured account can receive ${pct(treatyRateFor(ca, "FR"), "en")} at payment time; in [Ireland](${countryHref("en", ie.slug.en)}), a properly filed exemption declaration removes future withholding. To see in which countries that route exists and with which document, [the relief at source or refund comparison](${articleHref("en", reliefAtSourceVsRefund.slug.en)}) goes through the countries one by one.`,
     ],
   },
   {

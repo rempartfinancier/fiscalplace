@@ -2,6 +2,7 @@ import { formatCurrency, formatPercent, type Locale } from "@/lib/i18n";
 import { articleHref, countryHref, href } from "@/lib/routes";
 import { COUNTRIES, getCountryById, treatyRateFor } from "@/data/countries";
 import { PRICING } from "@/config/pricing";
+import { reliefAtSourceVsRefund } from "./relief-at-source-vs-refund";
 import type { Article, ArticleBlock } from "./types";
 
 /**
@@ -54,7 +55,7 @@ const frContent: ArticleBlock[] = [
   {
     type: "ul",
     items: [
-      `**Le relief at source** — le taux réduit appliqué dès le versement. Courant pour les [États-Unis](${countryHref("fr", us.slug.fr)}) : le W-8BEN que votre courtier vous fait signer ramène la retenue de ${usStatutory.fr} à ${usTreaty.fr}. Possible mais aléatoire sur d'autres marchés (Canada, Australie), selon le paramétrage de la chaîne de dépositaires. Et structurellement impossible pour un particulier en [Suisse](${countryHref("fr", ch.slug.fr)}), quel que soit le courtier.`,
+      `**Le relief at source** — le taux réduit appliqué dès le versement. Courant pour les [États-Unis](${countryHref("fr", us.slug.fr)}) : le W-8BEN que votre courtier vous fait signer ramène la retenue de ${usStatutory.fr} à ${usTreaty.fr}. Possible mais aléatoire sur d'autres marchés (Canada, Australie), selon le paramétrage de la chaîne de dépositaires. Et structurellement impossible pour un particulier en [Suisse](${countryHref("fr", ch.slug.fr)}), quel que soit le courtier. Le détail pays par pays, avec le document à fournir, est dans [le comparatif réduction à la source ou remboursement](${articleHref("fr", reliefAtSourceVsRefund.slug.fr)}).`,
       `**La récupération a posteriori (reclaim)** — réclamer au fisc étranger ce qui a déjà été prélevé en trop. C'est l'exception : quelques banques privées le proposent à leurs clients, souvent facturé et limité à certains marchés. Chez les courtiers en ligne grand public, ce service n'existe généralement pas.`,
     ],
   },
@@ -196,7 +197,7 @@ const enContent: ArticleBlock[] = [
   {
     type: "ul",
     items: [
-      `**Relief at source** — the reduced rate applied at payment time. Common for the [United States](${countryHref("en", us.slug.en)}): the W-8BEN your broker has you sign cuts withholding from ${usStatutory.en} to ${usTreaty.en}. Possible but hit-and-miss on other markets (Canada, Australia), depending on how the custody chain is configured. And structurally impossible for an individual in [Switzerland](${countryHref("en", ch.slug.en)}), whoever your broker is.`,
+      `**Relief at source** — the reduced rate applied at payment time. Common for the [United States](${countryHref("en", us.slug.en)}): the W-8BEN your broker has you sign cuts withholding from ${usStatutory.en} to ${usTreaty.en}. Possible but hit-and-miss on other markets (Canada, Australia), depending on how the custody chain is configured. And structurally impossible for an individual in [Switzerland](${countryHref("en", ch.slug.en)}), whoever your broker is. The country-by-country detail, with the document to provide, is in [the relief at source or refund comparison](${articleHref("en", reliefAtSourceVsRefund.slug.en)}).`,
       `**After-the-fact recovery (reclaim)** — claiming back from the foreign tax authority what was already over-withheld. This is the exception: a few private banks offer it to their clients, often for a charge and on selected markets only. At mainstream online brokers, the service generally does not exist.`,
     ],
   },

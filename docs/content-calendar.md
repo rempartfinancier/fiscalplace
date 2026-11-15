@@ -37,8 +37,8 @@ Les 5 axes prioritaires correspondent exactement aux valeurs de
    toujours généré depuis `@/data/countries` ou `@/config/pricing`, jamais
    recopié à la main.
 
-Répartition au 2026-11-14 : cost (4), problems (11), comparisons (5),
-reviews (1), best (4) — 25 articles au total sur cette branche (4 autres
+Répartition au 2026-11-15 : cost (4), problems (11), comparisons (6),
+reviews (1), best (4) — 26 articles au total sur cette branche (4 autres
 articles attendent dans les PR #8 à #11, non fusionnées). La catégorie **reviews**
 (1 seul article, `pea-vs-cto-foreign-dividends`) reste le déséquilibre le
 plus net à corriger en priorité dans les prochains runs — deux idées
@@ -123,6 +123,36 @@ plus net à corriger en priorité dans les prochains runs — deux idées
    détention exigée par l'administration étrangère avant rédaction.
 
 ## Historique des runs
+
+- **2026-11-15 — session manuelle (hors routine), 4ᵉ sujet : réduction à la source ou remboursement.**
+  Sujet hors backlog (aucun item retiré ; l'item 7 `reviews` sur le
+  « service de récupération automatique » des courtiers reste distinct :
+  prise de position, alors que cet article est un comparatif pays par
+  pays). Article créé : `relief-at-source-vs-refund` (catégorie
+  `comparisons`, slug FR
+  `reduction-a-la-source-ou-remboursement-dividendes-etrangers`). Bloc
+  « En bref », tableau des deux voies, tableau des 19 pays (voie
+  préventive, document, gain en points lu dans `countries.ts`,
+  contrainte), arbre de décision en 5 vérifications, exemple Portugal
+  (Modelo 21-RFI contre 22-RFI), erreurs fréquentes, FAQ (8 questions),
+  liste de sources, CTA `simulator` et lien vers
+  `/services/relief-at-source` dans le corps du texte. Liens entrants
+  ajoutés (une phrase, FR + EN) dans `broker-wont-tell-you` et
+  `fiscalplace-vs-broker`. Vérifications web du jour sur les pages des
+  administrations (IRS, ARC, Revenue, AT portugaise, Skatteetaten, NTA,
+  ATO, Agenzia delle Entrate, Agencia Tributaria, Verohallinto,
+  Skatteverket, BMF autrichien, BZSt, Skattestyrelsen, HMRC). **Écarts
+  avec le champ `reliefAtSource` de `countries.ts` à trancher par
+  l'éditeur, données non modifiées** : Suède (`false`, alors que
+  Skatteverket décrit une réduction à la source par l'agent payeur),
+  Belgique (`false`, alors que le formulaire 276 Div.-Aut. comporte un
+  cadre de réduction à la source), Autriche (`false`, le ministère
+  encadre un dégrèvement à la source par la société distributrice),
+  Royaume-Uni et France (`true`, sans objet pour un résident de France) ;
+  libellé autrichien `ZS-RD1` alors que le ministère nomme la demande
+  en ligne `ZS-RD-DIAG`. Détail dans
+  `docs/validation-articles-2026-11-14.md`, section 4. `tsc`, `eslint`
+  et `npm run build` OK.
 
 - **2026-11-14 — session manuelle (hors routine), 3ᵉ sujet : guide procédural Suisse.**
   Sujet hors backlog (aucun item à retirer) : récupérer l'impôt anticipé

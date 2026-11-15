@@ -188,3 +188,96 @@ Fichier de relecture humaine. Rien n'est poussé ni déployé : branche locale
   - Description du service. Avant : « nous préparons le formulaire 83 et ses pièces, vous le faites attester, et nous suivons le dossier auprès de l'AFC ». Après : renvoi neutre vers la page du service de récupération, qui « décrit l'accompagnement proposé et ses conditions » (statut de mandataire « à valider » aux Mentions légales).
   - Règle « une demande par an ». Avant : « l'AFC rappelle ». Après : « sur sa page consacrée au remboursement, l'AFC rappelle » (la règle vient de la page générale, pas de la page France).
 - **Reste à confirmer par l'éditeur** : « 3 exemplaires », « deux premiers exemplaires au centre des finances publiques », tax voucher depuis le 1er avril 2008, date d'acquisition dans les douze mois : lus sur le fac-similé BOFiP de 2005 (le BOFiP lui-même ne fixe pas le nombre d'exemplaires) ; à contrôler sur le formulaire du 7 sept. 2026 dans Snapform Viewer. Application de l'art. 64 al. 2 OIA aux demandeurs étrangers (énoncée sur la page générale de l'AFC, non détaillée sur la page France).
+
+## 4. Réduction à la source ou remboursement : pays par pays
+
+- **Titre FR** : Réduction à la source ou remboursement : pays par pays (54 caractères)
+- **Titre EN** : Relief at source or refund: country by country (46 caractères)
+- **Slugs** : `/fr/ressources/reduction-a-la-source-ou-remboursement-dividendes-etrangers` · `/en/resources/relief-at-source-vs-refund-foreign-dividends`
+- **Pilier** : comparisons · `updated` 2026-11-15 (date réelle de rédaction) · lecture 14 min · auteur affiché : « L'équipe FiscalPlace » (gabarit, à confirmer par l'éditeur)
+- **Fichiers** : créé `src/data/articles/relief-at-source-vs-refund.ts` ; modifiés `src/data/articles/index.ts`, `src/data/articles/broker-wont-tell-you.ts`, `src/data/articles/fiscalplace-vs-broker.ts`, `docs/content-calendar.md`
+- **Mots** : ≈ 3 860 (FR), ≈ 3 490 (EN), tableaux (19 lignes), FAQ et liste de 17 sources compris ; corps hors tableaux et sources ≈ 2 600 mots
+- **Validations** : `npx tsc --noEmit` OK · `eslint` (4 fichiers) OK, aucun avertissement · `npm run build` OK (les deux pages sont générées) · contrôle visuel dans le navigateur non fait
+- **Description du service** : l'article renvoie vers `/services/relief-at-source` par une phrase neutre (« décrit ce qui est proposé, pour quels pays et à quelles conditions »), sans parler de mandat ni de dépôt pour le compte du client.
+
+### Sources officielles (consultées le 2026-11-15)
+1. IRS — Instructions for Form W-8BEN (non relue ce jour, reprise de l'article n° 1) — https://www.irs.gov/instructions/iw8ben
+2. ARC (Canada) — More information on forms NR301, NR302, NR303 : formulaire remis au payeur, pas à l'ARC ; information équivalente acceptée ; taux plein de 25 % en cas de refus de certifier — https://www.canada.ca/en/revenue-agency/services/forms-publications/information-on-forms-nr301-nr302-nr303.html
+3. ARC — guide T4058 (via résultat de recherche sur canada.ca, page non ouverte) : NR7-R au plus tard deux ans après la fin de l'année civile où le payeur a versé l'impôt — https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4058/non-residents-income-tax.html
+4. Revenue (Irlande) — Exemptions for non-residents (publiée le 24 août 2026) : formulaire V2A, certification par l'administration du pays de résidence, remise à la société, à l'AWA ou au QI, validité « until 31 December of the fifth year following the year that exemption was issued » — https://www.revenue.ie/en/companies-and-charities/dividend-withholding-tax/exemptions-for-non-residents.aspx
+5. Revenue — Refunds for non-residents : la déclaration d'exemption certifiée doit accompagner chaque demande — https://www.revenue.ie/en/companies-and-charities/dividend-withholding-tax/refunds-for-non-residents.aspx
+6. AT (Portugal) — Modelo 21-RFI et instructions (PDF lu en texte) : validité d'un an au plus, expiration au dernier jour de la période de l'attestation de résidence, remise « not later than the tax due date », transmission par l'intermédiaire financier pour les actions, attestation de résidence obligatoire — https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/modelos_formularios/convencoes_dupla_trib_internacional/Documents/RFI_21_uk.pdf
+7. AT — fiche doctrinale, processo 18800/2020 (despacho du 05/12/2020) : attestation de résidence autonome depuis le 01/10/2019, originaux du formulaire et de l'attestation chez l'entité payeuse — https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/informacoes_vinculativas/rendimento/DSRI/Documents/PIV_Modelo_21_RFI_validade.pdf
+8. Skatteetaten (Norvège) — Reduced withholding tax on future dividends : 25 %, auto-déclaration + attestation de moins de trois ans, remise au dépositaire ou au teneur de compte avant le versement, seuil de 10 000 NOK par société — https://www.skatteetaten.no/en/person/taxes/get-the-taxes-right/shares-and-securities/about-shares-and-securities/reduced-withholding-tax-on-dividends/future-dividends
+9. Skatteetaten — Refunds : délai de 5 ans, délai de correction du payeur, instruction « up to 3 years » — https://www.skatteetaten.no/en/person/taxes/get-the-taxes-right/shares-and-securities/about-shares-and-securities/reduced-withholding-tax-on-dividends/refunds
+10. NTA (Japon) — procédure des conventions : formulaire déposé via le payeur au plus tard la veille du premier versement ; à défaut, formulaire 11 de remboursement via le payeur — https://www.nta.go.jp/english/taxes/withholing/Information/13001.htm
+11. ATO (Australie) — Interest, unfranked dividends and royalties : page non ouverte (erreur 403) ; contenu lu dans les extraits de recherche sur ato.gov.au (communiquer son adresse à l'étranger au payeur, 30 % ramenés à 15 % en général, dividendes franked sans retenue, formulaire NAT 75265) — https://www.ato.gov.au/individuals-and-families/investments-and-assets/foreign-resident-investments/interest-unfranked-dividends-and-royalties
+12. Agenzia delle Entrate (Italie) — Soggetti non residenti in Italia : application directe par le substitut d'impôt « sous sa responsabilité » (faculté), remboursement au Centro Operativo di Pescara dans les 48 mois — https://www.agenziaentrate.gov.it/portale/web/guest/schede/rimborsi/convenzioni-contro-le-doppie-imposizioni/soggetti-non-residenti-in-italia
+13. Agencia Tributaria (Espagne) — documentation IRNR : certificat de résidence « au sens de la convention », valable un an — https://sede.agenciatributaria.gob.es/Sede/no-residentes/irnr-sin-establecimiento-permanente/declaracion-irnr-sin-establecimiento-permanente/documentacion.html (la procédure entre dépositaires vient de l'Orden du 13 avril 2000, BOE-A-2000-7273, dont le texte n'a pas pu être ouvert)
+14. Verohallinto (Finlande) — Payments of dividends, interest and royalties to non-residents : taux conventionnel applicable par le payeur sur déclaration de résidence ; titres au nominee : intermédiaire autorisé inscrit au registre ; 35 % à défaut d'information ; France citée parmi les conventions réservant l'imposition au pays de résidence ; remboursement dans les trois ans — https://vero.fi/en/detailed-guidance/guidance/49133/payments-of-dividends-interest-and-royalties-to-nonresidents3/
+15. Skatteverket (Suède) — Swedish withholding tax on dividends : 30 %, réduction à la source par l'agent payeur (« contact the party that administrates your shareholding »), SKV 3740 par courrier, 5 ans — https://skatteverket.se/servicelankar/otherlanguages/inenglishengelska/individualsandemployees/declaringtaxesforindividuals/swedishwithholdingtaxondividends.106.7be5268414bea064694d3e5.html
+16. BMF (Autriche) — Rückerstattung österreichischer Abzugsteuer (pré-déclaration électronique obligatoire, § 240a BAO, après la fin de l'année) et information du BMF sur la KESt des sociétés cotées (PDF de septembre 2022, point 2 « Entlastung an der Quelle ») — https://bmf.gv.at/themen/steuern/internationales-steuerrecht/rueckerstattung/rueckerstattung-oesterreichischer-abzugsteuer.html
+17. BZSt (Allemagne) — Erstattungsverfahren § 50c Abs. 3 EStG : dépôt électronique depuis le 1er janvier 2023, délai de 4 ans — https://www.bzst.de/DE/Unternehmen/Kapitalertraege/Kapitalertragsteuerentlastung/Sonderkonstellation/Erstattungsverfahren_50c/erstattungsverfahren_50c_node.html
+18. Skattestyrelsen (Danemark) — Claiming refund of Danish dividend tax : demande en ligne, délai de 5 ans, aucune voie à la source décrite — https://skat.dk/data.aspx?oid=2244931
+19. HMRC — IFM28220 : PID payées sous déduction de l'impôt au taux de base, remboursement conventionnel — https://www.gov.uk/hmrc-internal-manuals/investment-funds/ifm28220
+20. AFC (Suisse) — reprise de l'article n° 3 — https://www.estv.admin.ch/fr/remboursement-impot-anticipe
+
+### CHAMP `reliefAtSource` DE `src/data/countries.ts` : ÉCARTS À TRANCHER PAR UN FISCALISTE — données non modifiées
+Le champ n'a jamais été validé. Lecture ligne par ligne sur les pages des administrations :
+
+| Pays | `countries.ts` | Lecture du 2026-11-15 | Verdict |
+|---|---|---|---|
+| États-Unis, Canada, Irlande, Portugal, Norvège, Japon, Australie | `true` | Voie préventive décrite par l'administration | Concordant |
+| Italie, Espagne, Finlande | `true` | Voie prévue, mais à la main de l'intermédiaire (faculté du substitut d'impôt, procédure entre dépositaires, intermédiaire autorisé) | Concordant, nuance à ajouter |
+| Suisse, Danemark | `false` | Remboursement seul décrit | Concordant (Suisse : repris de l'article n° 3, non relu) |
+| Allemagne | `false` | Certificat d'exonération décrit comme procédure distincte (§ 50c Abs. 2 EStG) ; aucune phrase officielle ne l'exclut pour un portefeuille de particulier | Concordant « en règle générale », non confirmé |
+| **Suède** | `false` | Skatteverket décrit une réduction à la source appliquée par l'agent payeur, à demander à l'établissement qui administre les titres | **ÉCART** : l'article écrit « oui, selon l'intermédiaire ». `broker-wont-tell-you` (FR + EN) affirme encore « Suède : pas de relief at source praticable » |
+| **Belgique** | `false` | Le formulaire 276 Div.-Aut. comporte un cadre « réduction d'emblée à la source » (lu dans un extrait de recherche du PDF officiel ; les pages fin.belgium.be renvoient une vérification anti-robot) | **ÉCART possible** : l'article écrit « prévue par les textes, rare en pratique », avec avertissement. Délai « dix jours après la mise en paiement » vu seulement sur un site de société cotée, non repris dans l'article |
+| **Autriche** | `false` | Le BMF encadre un dégrèvement à la source par la société distributrice (information de 2022, point 2) ; la DBA-Entlastungsverordnung n'a pas été lue | **ÉCART possible** : même formulation prudente. `broker-wont-tell-you` affirme « Autriche : pas de relief at source » |
+| Royaume-Uni | `true` | Sans objet : 0 % sur dividendes ordinaires ; PID de REIT : remboursement après coup | Valeur trompeuse, à corriger ou documenter |
+| Pays-Bas | `false` | Sans objet : taux = taux conventionnel | Sans incidence |
+| France | `true` | Sans objet pour un résident de France | Sans incidence pour la cible |
+
+Autres écarts de données relevés :
+- **Autriche, `refundForm` « ZS-RD1 »** : le ministère nomme la demande en ligne « ZS-RD-DIAG » (formulaire DIAG) ; ZS-RD1 semble être l'ancien imprimé. L'article ne cite aucun numéro.
+- **Danemark** : skat.dk affiche 5 ans (`countries.ts` : 3). L'article ne cite aucun délai danois.
+- **Finlande** : `refundForm` « 6164 » concordant (6164e) ; délai de 3 ans concordant.
+
+### Chiffres à faire confirmer par un humain
+- Tous les taux et écarts du tableau des 19 pays : calculés depuis `countries.ts` (`statutoryRate`, `treatyRateFor(c, "FR")`, `recoveryGap`). Non revérifiés pays par pays ce jour, sauf : Norvège 25 %, Suède 30 %, Finlande 30 % et 35 % (nominee), Canada 25 %, Autriche 27,5 %/12,5 points (BMF).
+- Exemple Portugal : 1 000 € bruts → 250 € retenus (25 %), 150 € dus (15 %), 100 € à réclamer (calcul du module, vérifié par script).
+- **Portugal, délai de 2 ans du Modelo 22-RFI** : lu dans `countries.ts` (`verify: true`) et dans un extrait de recherche attribué à l'AT (art. 101.º-C, n.os 7 et 8 du CIRS) ; la FAQ officielle n'a pas pu être ouverte (erreur 404). Formulé « en règle générale ».
+- **Portugal, 21-RFI « un an au plus »** : lu sur les instructions du formulaire (version en ligne le 2026-11-15).
+- **Irlande, V2A valable jusqu'au 31/12 de la 5e année** : lu sur revenue.ie.
+- **Norvège** : attestation de moins de 3 ans, seuil de 10 000 NOK par société.
+- **Finlande, 35 %** : constante locale `FI_NOMINEE_RATE` (lue sur vero.fi), absente de la base structurée (présente seulement dans le texte `specifics`).
+- **Italie 48 mois, Espagne certificat 1 an, Allemagne dépôt électronique depuis le 01/01/2023** : constantes locales, lues sur les pages officielles.
+- Décomptes de l'« En bref » (7 oui, 4 selon l'intermédiaire, 2 rares, 3 non, 3 sans objet) : calculés depuis le tableau `ROUTES` de l'article, donc dépendants des verdicts ci-dessus. La phrase « Sept pays […] Quatre autres » du H2 est écrite en dur : à ajuster si un verdict change.
+
+### Affirmations sensibles à relire
+- **Classement « oui » de l'Australie** : fondé sur des extraits de recherche d'ato.gov.au, page non ouverte ; l'article écrit « pas de formulaire fiscal dédié à notre lecture ».
+- **Canada, « à renouveler périodiquement »** : la page de l'ARC ne donne la règle des trois ans que pour les versions provisoires des formulaires ; l'article ne cite donc aucune durée.
+- **Italie, « peut refuser »** : déduit du mot « facoltà » (faculté) et de la responsabilité du substitut d'impôt.
+- **Espagne** : « procédure entre établissements financiers, hors de la main de l'investisseur » : fondé sur l'intitulé et les extraits de l'Orden du 13 avril 2000, texte intégral non lu.
+- **Royaume-Uni, PID de REIT à 20 %** : `GB_REIT_PID_RATE` ; le manuel HMRC parle de « basic rate » et illustre un remboursement conventionnel ; aucune phrase officielle lue n'exclut expressément un paiement brut aux non-résidents.
+- **« De quelques mois à plusieurs années selon le pays »** (durée d'instruction des remboursements) : la Norvège affiche « up to 3 years », l'AFC « plusieurs mois » ; pas de donnée pour les autres pays.
+- **« Le visa français prend du temps »** (V2A) et **« c'est la pièce qui prend le plus de temps à obtenir »** (attestation de résidence) : appréciations générales, sans délai chiffré.
+- **Correction la même année par le payeur (Finlande) et délai de correction (Norvège)** : lus sur vero.fi et skatteetaten.no.
+- **Crédit d'impôt français sur l'impôt conventionnel** : formulé « en règle générale », non détaillé.
+- **Arbre de décision, étape 4** (« posez-lui la question par écrit ») : démarche d'information, aucun courtier nommé, aucune invitation à en changer ; l'encadré « Ce que cet article n'est pas » exclut tout conseil de détention.
+- Persona « Marc » : cas explicitement illustratif.
+
+### Liens internes
+- Sortants (corps du texte) : `retenue-a-la-source-ce-que-votre-courtier-ne-dit-pas`, `dividendes-etrangers-delais-reclamation-31-decembre-2026`, `pays-ou-rien-a-recuperer`, `w-8ben-signe-en-2023-expire-31-decembre-2026`, `certificat-residence-fiscale-formulaire-5000`, `impot-anticipe-suisse-35-recuperer-formulaire-83`, `formulaires-remboursement-par-pays`, `actions-francaises-courtier-etranger-retenue`, les 19 fiches pays (tableau), `simulator`, `serviceReliefAtSource` (la clé n'étant pas admise dans un bloc `cta`, le bloc CTA vise `simulator`).
+- Entrants : une phrase dans `broker-wont-tell-you` et une dans `fiscalplace-vs-broker` (FR + EN chacune) ; cartes automatiques sur les fiches PT, US, IE, CH, NO via `relatedCountries`.
+- Non fait (hors périmètre d'un article) : lien depuis la page `/services/relief-at-source` vers l'article, à ajouter par l'éditeur dans `serviceReliefAtSource.tsx`.
+
+### Visuels suggérés (non réalisés, le gabarit n'accepte pas d'image)
+- Arbre de décision en 5 questions (pays au-dessus du taux conventionnel ? dividende déjà versé ? voie préventive ? intermédiaire d'accord ? contrôle du relevé).
+- Carte ou frise des 19 pays en quatre couleurs (oui / selon l'intermédiaire / rare / non / sans objet).
+- Schéma Portugal : deux flèches depuis « dividende de 1 000 € » (21-RFI à temps → 150 € retenus ; sinon → 250 € retenus puis 22-RFI → 100 € rendus).
+
+### À prévoir
+- Faire valider le tableau par un fiscaliste avant publication, puis aligner `countries.ts` (`reliefAtSource`) et la phrase de `broker-wont-tell-you` sur la Suède et l'Autriche.
+- Relire la ligne Belgique dès que fin.belgium.be est consultable.
+

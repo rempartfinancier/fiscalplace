@@ -31,8 +31,10 @@ import { usReitFirptaTrap } from "./us-reit-firpta-trap";
 import { w8ben2023ExpiryRenewal } from "./w8ben-2023-expiry-renewal";
 import { yearEnd2026RefundDeadlines } from "./year-end-2026-refund-deadlines";
 import { swissWithholdingTaxForm83 } from "./swiss-withholding-tax-form-83";
+import { reliefAtSourceVsRefund } from "./relief-at-source-vs-refund";
 
 export const ARTICLES: Article[] = [
+  reliefAtSourceVsRefund,
   swissWithholdingTaxForm83,
   yearEnd2026RefundDeadlines,
   w8ben2023ExpiryRenewal,
