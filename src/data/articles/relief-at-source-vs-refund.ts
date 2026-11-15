@@ -88,6 +88,11 @@ const AT_URL =
   "https://bmf.gv.at/themen/steuern/internationales-steuerrecht/rueckerstattung/rueckerstattung-oesterreichischer-abzugsteuer.html";
 const DE_URL =
   "https://www.bzst.de/DE/Unternehmen/Kapitalertraege/Kapitalertragsteuerentlastung/Sonderkonstellation/Erstattungsverfahren_50c/erstattungsverfahren_50c_node.html";
+const DE_EXEMPTION_URL =
+  "https://www.bzst.de/DE/Unternehmen/Kapitalertraege/Kapitalertragsteuerentlastung/Sonderkonstellation/Freistellungsverfahren_50c/freistellungsverfahren_50c_node.html";
+const AT_SOURCE_URL =
+  "https://www.bmf.gv.at/themen/steuern/internationales-steuerrecht/rueckerstattung/entlastung-von-oesterreichischen-abzugsteuern-an-der-quelle.html";
+const BE_NOTE_URL = "https://www.minfin.fgov.be/myminfin-rest/finform/public/pdf/2575";
 const DK_URL = "https://skat.dk/data.aspx?oid=2244931";
 const CH_URL = "https://www.estv.admin.ch/fr/remboursement-impot-anticipe";
 const GB_URL = "https://www.gov.uk/hmrc-internal-manuals/investment-funds/ifm28220";
@@ -283,12 +288,12 @@ const ROUTES: {
     id: "BE",
     status: "rare",
     how: {
-      fr: `Formulaire 276 Div.-Aut., qui comporte un cadre « réduction d'emblée à la source », remis à la société débitrice`,
-      en: `Form 276 Div.-Aut., which includes a "reduction at source" section, given to the company paying the dividend`,
+      fr: `Formulaire 276 Div.-Aut., procédure simplifiée de réduction directe à la source, appliquée par la société distributrice sous sa responsabilité`,
+      en: `Form 276 Div.-Aut., simplified procedure of reduction directly at source, applied by the distributing company at its own responsibility`,
     },
     constraint: {
-      fr: `Délai très court autour de la mise en paiement ; la voie usuelle reste le remboursement, en règle générale`,
-      en: `Very short window around the payment date; the usual route remains the refund, as a general rule`,
+      fr: `Selon la notice officielle, réservée aux actions nominatives (ou aux participations importantes) dont la société assure elle-même le service financier, formulaire visé reçu dans les dix jours du paiement ; pour des titres en compte-titres, la voie usuelle reste le remboursement, en règle générale`,
+      en: `According to the official notes, limited to registered shares (or major holdings) for which the company itself provides the financial service, with the certified form received within ten days of payment; for shares in a securities account, the usual route remains the refund, as a general rule`,
     },
   },
   {
@@ -299,8 +304,8 @@ const ROUTES: {
       en: `Relief at source by the distributing company, under its own liability`,
     },
     constraint: {
-      fr: `La voie documentée par le ministère des Finances est le remboursement, avec pré-déclaration électronique, après la fin de l'année`,
-      en: `The route documented by the Ministry of Finance is the refund, with electronic pre-notification, after year-end`,
+      fr: `Le ministère des Finances l'exclut notamment pour les revenus de capitaux versés par des banques (§ 5 de la DBA-Entlastungsverordnung) ; la voie documentée est le remboursement, avec pré-déclaration électronique, après la fin de l'année`,
+      en: `The Ministry of Finance rules it out, among other cases, for investment income paid out by banks (section 5 of the DBA-Entlastungsverordnung); the documented route is the refund, with electronic pre-notification, after year-end`,
     },
   },
   {
@@ -319,8 +324,8 @@ const ROUTES: {
     id: "DE",
     status: "no",
     how: {
-      fr: `Aucune, en règle générale, pour un portefeuille de particulier : le certificat d'exonération vise d'autres situations`,
-      en: `None, as a general rule, for an individual's portfolio: the exemption certificate targets other situations`,
+      fr: `Aucune pour un particulier : selon l'office fédéral, le certificat d'exonération est réservé à des sociétés étrangères détenant au moins 10 % du capital`,
+      en: `None for an individual: according to the federal office, the exemption certificate is reserved for foreign companies holding at least 10% of the capital`,
     },
     constraint: {
       fr: `Remboursement à demander par voie électronique à l'office fédéral des impôts (BZSt)`,
@@ -483,7 +488,7 @@ const frContent: ArticleBlock[] = [
     type: "callout",
     tone: "warning",
     title: `Ce que nous n'avons pas pu confirmer`,
-    text: `Pour la Belgique, les pages du Service public fédéral Finances n'ont pas pu être lues le ${date(REVIEW_DATE, "fr")} ; la ligne repose sur le formulaire 276 Div.-Aut. lui-même. Pour l'Autriche, le ministère documente le remboursement et encadre strictement le dégrèvement à la source par la société distributrice. Pour l'Allemagne, l'office fédéral décrit le certificat d'exonération comme une procédure distincte, sans l'ouvrir expressément aux portefeuilles de particuliers. Ces trois lignes sont à lire comme des règles générales.`,
+    text: `Pour la Belgique, les pages du Service public fédéral Finances n'ont pas pu être lues le ${date(REVIEW_DATE, "fr")} ; la ligne repose sur la notice explicative officielle du formulaire 276 Div.-Aut. (version 2014). Pour l'Autriche, le ministère des Finances exclut la réduction à la source dans plusieurs cas, dont les revenus versés par des banques, et documente surtout le remboursement. Pour l'Allemagne, la foire aux questions de l'office fédéral réserve le certificat d'exonération à des sociétés étrangères détenant au moins 10 % du capital. Les lignes belge et autrichienne sont à lire comme des règles générales.`,
   },
   { type: "h2", text: `Comment choisir entre les deux voies, dividende par dividende ?` },
   {
@@ -641,8 +646,9 @@ const frContent: ArticleBlock[] = [
       `Espagne : Agencia Tributaria, [documentation de la déclaration des non-résidents](${ES_URL}) (certificat valable ${ES_CERT_VALIDITY_YEARS} an).`,
       `Finlande : Verohallinto, [Payments of dividends, interest and royalties to non-residents](${FI_URL}).`,
       `Suède : Skatteverket, [Swedish withholding tax on dividends](${SE_URL}).`,
-      `Autriche : ministère fédéral des Finances, [Rückerstattung österreichischer Abzugsteuer](${AT_URL}).`,
-      `Allemagne : Bundeszentralamt für Steuern, [procédure de remboursement](${DE_URL}).`,
+      `Belgique : Service public fédéral Finances, [notice explicative 276 Div. (Not.) (A), 2014](${BE_NOTE_URL}).`,
+      `Autriche : ministère fédéral des Finances, [Rückerstattung österreichischer Abzugsteuer](${AT_URL}) et [Entlastung von österreichischen Abzugsteuern an der Quelle](${AT_SOURCE_URL}).`,
+      `Allemagne : Bundeszentralamt für Steuern, [procédure de remboursement](${DE_URL}) et [procédure d'exonération](${DE_EXEMPTION_URL}).`,
       `Danemark : Skattestyrelsen, [Claiming refund of Danish dividend tax](${DK_URL}).`,
       `Suisse : Administration fédérale des contributions, [Remboursement de l'impôt anticipé](${CH_URL}).`,
       `Royaume-Uni : HMRC, [Investment Funds Manual, IFM28220](${GB_URL}).`,
@@ -732,7 +738,7 @@ const enContent: ArticleBlock[] = [
     type: "callout",
     tone: "warning",
     title: `What we could not confirm`,
-    text: `For Belgium, the Federal Public Service Finance pages could not be read on ${date(REVIEW_DATE, "en")}; the line rests on Form 276 Div.-Aut. itself. For Austria, the ministry documents the refund and tightly frames relief at source by the distributing company. For Germany, the federal office describes the exemption certificate as a separate procedure without expressly opening it to individuals' portfolios. Read those three lines as general rules.`,
+    text: `For Belgium, the Federal Public Service Finance pages could not be read on ${date(REVIEW_DATE, "en")}; the line rests on the official explanatory notes to Form 276 Div.-Aut. (2014 version). For Austria, the Ministry of Finance rules out relief at source in several cases, including income paid out by banks, and mainly documents the refund. For Germany, the federal office's FAQ reserves the exemption certificate for foreign companies holding at least 10% of the capital. Read the Belgian and Austrian lines as general rules.`,
   },
   { type: "h2", text: `How do you choose between the two routes, dividend by dividend?` },
   {
@@ -890,8 +896,9 @@ const enContent: ArticleBlock[] = [
       `Spain: Agencia Tributaria, [non-resident return documentation](${ES_URL}) (certificate valid for ${ES_CERT_VALIDITY_YEARS} year).`,
       `Finland: Verohallinto, [Payments of dividends, interest and royalties to non-residents](${FI_URL}).`,
       `Sweden: Skatteverket, [Swedish withholding tax on dividends](${SE_URL}).`,
-      `Austria: Federal Ministry of Finance, [Rückerstattung österreichischer Abzugsteuer](${AT_URL}).`,
-      `Germany: Bundeszentralamt für Steuern, [refund procedure](${DE_URL}).`,
+      `Belgium: Federal Public Service Finance, [explanatory note 276 Div. (Not.) (A), 2014](${BE_NOTE_URL}).`,
+      `Austria: Federal Ministry of Finance, [Rückerstattung österreichischer Abzugsteuer](${AT_URL}) and [Entlastung von österreichischen Abzugsteuern an der Quelle](${AT_SOURCE_URL}).`,
+      `Germany: Bundeszentralamt für Steuern, [refund procedure](${DE_URL}) and [exemption procedure](${DE_EXEMPTION_URL}).`,
       `Denmark: Skattestyrelsen, [Claiming refund of Danish dividend tax](${DK_URL}).`,
       `Switzerland: Federal Tax Administration, [refund of withholding tax](${CH_URL}).`,
       `United Kingdom: HMRC, [Investment Funds Manual, IFM28220](${GB_URL}).`,
