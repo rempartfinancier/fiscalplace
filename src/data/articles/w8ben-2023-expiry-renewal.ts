@@ -152,7 +152,7 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `Existe-t-il une exception à la règle des trois années civiles ?` },
   {
     type: "p",
-    text: `Oui, mais elle ne protège pas le taux de ${pct(usTreaty, "fr")}. [La réglementation fiscale américaine](${REG_1441_URL}) (Treasury Regulations, § 1.1441-1(e)(4)(ii)) prévoit qu'un W-8BEN remis par un particulier avec une pièce justifiant son statut d'étranger, à ${CHANGE_NOTICE_DAYS} jours d'intervalle au plus, reste valable sans limite de durée tant que rien ne change. Le texte en exclut expressément la partie du formulaire qui demande le bénéfice d'une convention fiscale.`,
+    text: `Oui, mais elle ne protège pas le taux de ${pct(usTreaty, "fr")}. [La réglementation fiscale américaine](${REG_1441_URL}) (Treasury Regulations, § 1.1441-1(e)(4)(ii)) prévoit qu'un W-8BEN remis par un particulier avec une pièce justifiant son statut d'étranger, à ${CHANGE_NOTICE_DAYS} jours d'intervalle au plus, reste valable sans limite de durée tant qu'aucun changement de situation n'intervient, à condition notamment que l'établissement ne dispose pour ce client ni d'adresse ni de numéro de téléphone aux États-Unis. Le texte en exclut expressément la partie du formulaire qui demande le bénéfice d'une convention fiscale.`,
   },
   {
     type: "p",
@@ -353,7 +353,7 @@ const enContent: ArticleBlock[] = [
   { type: "h2", text: `Is there an exception to the three-calendar-year rule?` },
   {
     type: "p",
-    text: `Yes, but it does not protect the ${pct(usTreaty, "en")} rate. [US tax regulations](${REG_1441_URL}) (Treasury Regulations § 1.1441-1(e)(4)(ii)) provide that a W-8BEN supplied by an individual together with documentary evidence of foreign status, within ${CHANGE_NOTICE_DAYS} days of each other, remains valid indefinitely as long as nothing changes. The text expressly excludes the part of the form that claims treaty benefits.`,
+    text: `Yes, but it does not protect the ${pct(usTreaty, "en")} rate. [US tax regulations](${REG_1441_URL}) (Treasury Regulations § 1.1441-1(e)(4)(ii)) provide that a W-8BEN supplied by an individual together with documentary evidence of foreign status, within ${CHANGE_NOTICE_DAYS} days of each other, remains valid indefinitely until a change in circumstances occurs, provided in particular that the institution holds no US address or US telephone number for that client. The text expressly excludes the part of the form that claims treaty benefits.`,
   },
   {
     type: "p",
