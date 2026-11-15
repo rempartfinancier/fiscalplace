@@ -254,7 +254,7 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `Peut-on déposer plusieurs demandes par an ?` },
   {
     type: "p",
-    text: `En règle générale, non : l'AFC rappelle qu'un même ayant droit ne peut présenter qu'une seule demande par année, en application de l'ordonnance suisse sur l'impôt anticipé. Elle invite à regrouper les revenus et à ne les soumettre qu'une fois. La bonne pratique est donc une demande annuelle, déposée une fois l'année civile terminée et tous les justificatifs reçus, plutôt qu'un envoi après chaque dividende.`,
+    text: `En règle générale, non : sur sa page consacrée au remboursement, l'AFC rappelle qu'un même ayant droit ne peut présenter qu'une seule demande par année, en application de l'ordonnance suisse sur l'impôt anticipé. Elle invite à regrouper les revenus et à ne les soumettre qu'une fois. La bonne pratique est donc une demande annuelle, déposée une fois l'année civile terminée et tous les justificatifs reçus, plutôt qu'un envoi après chaque dividende.`,
   },
   { type: "h2", text: `Que faire si le centre des impôts tarde à attester le formulaire ?` },
   {
@@ -337,7 +337,7 @@ const frContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `La prochaine étape utile est de chiffrer ce qui est en jeu, année par année, puis de demander vos tax vouchers. Si vous préférez ne pas mener la démarche seul, nous préparons le formulaire 83 et ses pièces, vous le faites attester, et nous suivons le dossier auprès de l'AFC, contre une commission due uniquement en cas de remboursement. Pour les autres pays de votre portefeuille, [le tableau des formulaires par pays](${articleHref("fr", FORMS_SLUG.fr)}) indique le bon imprimé.`,
+    text: `La prochaine étape utile est de chiffrer ce qui est en jeu, année par année, puis de demander vos tax vouchers. Si vous préférez ne pas mener la démarche seul, [notre service de récupération](${href("fr", "serviceRecovery")}) décrit l'accompagnement proposé et ses conditions, avec une commission due uniquement en cas de remboursement. Pour les autres pays de votre portefeuille, [le tableau des formulaires par pays](${articleHref("fr", FORMS_SLUG.fr)}) indique le bon imprimé.`,
   },
   {
     type: "ul",
@@ -507,7 +507,7 @@ const enContent: ArticleBlock[] = [
   { type: "h2", text: `Can you file several claims a year?` },
   {
     type: "p",
-    text: `As a general rule, no: the FTA points out that the same claimant may submit only one claim per year, under the Swiss Withholding Tax Ordinance. It asks claimants to bundle their income and submit it once. Good practice is one annual claim, filed once the calendar year is over and all the evidence is in, rather than a mailing after each dividend.`,
+    text: `As a general rule, no: on its refund page, the FTA points out that the same claimant may submit only one claim per year, under the Swiss Withholding Tax Ordinance. It asks claimants to bundle their income and submit it once. Good practice is one annual claim, filed once the calendar year is over and all the evidence is in, rather than a mailing after each dividend.`,
   },
   { type: "h2", text: `What if the French tax office is slow to certify the form?` },
   {
@@ -590,7 +590,7 @@ const enContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `The useful next step is to put a figure on what is at stake, year by year, then request your tax vouchers. If you would rather not run the process alone, we prepare Form 83 and its evidence, you have it certified, and we follow the file with the FTA, for a commission due only if a refund is paid. For the other countries in your portfolio, [the table of forms by country](${articleHref("en", FORMS_SLUG.en)}) shows the right form.`,
+    text: `The useful next step is to put a figure on what is at stake, year by year, then request your tax vouchers. If you would rather not run the process alone, [our recovery service](${href("en", "serviceRecovery")}) describes the support offered and its terms, with a commission due only if a refund is paid. For the other countries in your portfolio, [the table of forms by country](${articleHref("en", FORMS_SLUG.en)}) shows the right form.`,
   },
   {
     type: "ul",
