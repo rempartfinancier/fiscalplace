@@ -130,8 +130,8 @@ const CLIFF_NOTES: Record<string, Localized<string>> = {
     en: `A time limit the Irish administration applies with no discretion`,
   },
   ES: {
-    fr: `Le décompte officiel part de la fin de la période de déclaration de la retenue : la date réelle peut tomber avant le 31 décembre`,
-    en: `The official count starts at the end of the withholding filing period: the real date can fall before 31 December`,
+    fr: `Le décompte officiel part de la fin de la période de déclaration de la retenue : la date réelle peut tomber bien avant le 31 décembre, voire être déjà passée`,
+    en: `The official count starts at the end of the withholding filing period: the real date can fall well before 31 December, or may already have passed`,
   },
   BE: {
     fr: `Décompte depuis le 1er janvier de l'année du précompte ; envoi postal`,
@@ -344,7 +344,7 @@ const frContent: ArticleBlock[] = [
     type: "callout",
     tone: "warning",
     title: `Espagne : la date réelle peut tomber avant le 31 décembre`,
-    text: `Notre calcul simplifie l'Espagne en fin d'année civile. L'[administration fiscale espagnole](${AEAT_URL}) compte en réalité ${es.sol.years} ans à partir de la fin de la période pendant laquelle la société a déclaré et reversé la retenue, ce qui donne une date propre à chaque dividende, parfois antérieure au ${date(CLIFF_ISO, "fr")}. Pour des dividendes espagnols de ${cohortYear(es)}, ne vous fiez pas à la date de fin d'année : faites vérifier chaque ligne maintenant.`,
+    text: `Notre calcul simplifie l'Espagne en fin d'année civile. L'[administration fiscale espagnole](${AEAT_URL}) compte en réalité ${es.sol.years} ans à partir de la fin de la période pendant laquelle la société a déclaré et reversé la retenue, ce qui donne une date propre à chaque dividende, qui peut être bien antérieure au ${date(CLIFF_ISO, "fr")}. Une partie de vos dividendes espagnols de ${cohortYear(es)} peut donc être déjà hors délai au ${date(REVIEW_DATE, "fr")} : ne vous fiez pas à la date de fin d'année et faites vérifier chaque ligne maintenant.`,
   },
   {
     type: "h2",
@@ -410,7 +410,7 @@ const frContent: ArticleBlock[] = [
       [
         `${ch.flag} ${ch.name.fr}`,
         `[L'Administration fédérale des contributions](${ESTV_URL}) indique que le droit s'éteint si la demande n'est pas présentée dans les ${ch.sol.years} ans suivant la fin de l'année civile d'échéance du dividende`,
-        `Aucune précision sur le cachet de la poste ; le visa français préalable allonge le circuit`,
+        `La doctrine fiscale française (BOFiP) précise que la demande doit parvenir à l'administration suisse dans ce délai ; le visa français préalable allonge le circuit`,
       ],
       [
         `${de.flag} ${de.name.fr}`,
@@ -468,7 +468,7 @@ const frContent: ArticleBlock[] = [
     type: "callout",
     tone: "example",
     title: `Suisse : le visa français est sur le chemin critique`,
-    text: `Pour un résident de France, la demande suisse (${CH_FORM.fr}) doit être visée par l'administration fiscale française avant d'être adressée à la Suisse. Ce visa n'est pas instantané. Dans une affaire jugée par le Conseil d'État le 2 juin 2025 (décision n° 491270, rapportée par la presse juridique), le formulaire visé avait été rendu au contribuable après l'expiration du délai suisse, et le remboursement était perdu ; le juge a admis que la responsabilité de l'État pouvait être recherchée, ce qui ne rend pas l'argent du côté suisse. Si vos dividendes suisses de ${chCohort} sont en jeu, c'est la première démarche à lancer.`,
+    text: `Pour un résident de France, la demande suisse (${CH_FORM.fr}) doit être visée par l'administration fiscale française avant d'être adressée à la Suisse. Ce visa n'est pas instantané. Le Conseil d'État a d'ailleurs jugé, le 2 juin 2025 (décision n° 491270), qu'est recevable l'action demandant à l'État de réparer le préjudice né d'un impôt étranger resté à la charge du contribuable du fait d'une faute de l'administration fiscale française : une telle action ne rouvre pas le délai suisse et ne garantit aucune indemnisation. Si vos dividendes suisses de ${chCohort} sont en jeu, c'est la première démarche à lancer.`,
   },
   { type: "h2", text: `Quelles erreurs font perdre une année de dividendes ?` },
   {
@@ -512,7 +512,7 @@ const frContent: ArticleBlock[] = [
       },
       {
         question: `Est-il encore temps de déléguer un dossier à ${daysToCliff} jours de l'échéance ?`,
-        answer: `Cela dépend surtout de la rapidité avec laquelle les pièces peuvent être réunies, l'attestation de résidence fiscale en premier. Notre option de traitement prioritaire (${eur(priorityFee, "fr")} par dossier, tarif indicatif de notre grille) existe pour ces cas ; si le dépôt à temps paraît irréaliste, nous le disons avant toute facturation.`,
+        answer: `Cela dépend surtout de la rapidité avec laquelle les pièces peuvent être réunies, l'attestation de résidence fiscale en premier. Notre option de traitement prioritaire (${eur(priorityFee, "fr")} par dossier, tarif indicatif de notre grille) existe pour ces cas, mais aucun intervenant ne peut garantir qu'un dossier commencé tard arrivera à temps.`,
       },
     ],
   },
@@ -523,7 +523,7 @@ const frContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `La prochaine étape prend deux minutes : passez vos lignes de dividendes au calculateur ci-dessous pour savoir lesquelles expirent fin ${REVIEW_YEAR}, puis lancez aujourd'hui la demande d'attestation de résidence. Si vous préférez ne pas mener seul un dépôt de fin d'année, nous préparons et déposons les dossiers encore ouverts, avec une rémunération au succès et une [option de traitement prioritaire](${href("fr", "pricing")}) pour ceux qui approchent de leur date limite. Pour un seul pays et un montant modeste, vous pouvez très bien le faire vous-même.`,
+    text: `La prochaine étape prend deux minutes : passez vos lignes de dividendes au calculateur ci-dessous pour savoir lesquelles expirent fin ${REVIEW_YEAR}, puis lancez aujourd'hui la demande d'attestation de résidence. Si vous préférez ne pas mener seul un dépôt de fin d'année, [notre grille publiée](${href("fr", "pricing")}) décrit l'accompagnement proposé, sa rémunération au succès et l'option de traitement prioritaire pour les dossiers proches de leur date limite. Pour un seul pays et un montant modeste, vous pouvez très bien le faire vous-même.`,
   },
   {
     type: "ul",
@@ -594,7 +594,7 @@ const enContent: ArticleBlock[] = [
     type: "callout",
     tone: "warning",
     title: `Spain: the real date can fall before 31 December`,
-    text: `Our computation simplifies Spain to a calendar-year end. The [Spanish tax agency](${AEAT_URL}) actually counts ${es.sol.years} years from the end of the period in which the company declared and paid over the withholding, which gives each dividend its own date, sometimes earlier than ${date(CLIFF_ISO, "en")}. For Spanish dividends from ${cohortYear(es)}, do not rely on the year-end date: have each line checked now.`,
+    text: `Our computation simplifies Spain to a calendar-year end. The [Spanish tax agency](${AEAT_URL}) actually counts ${es.sol.years} years from the end of the period in which the company declared and paid over the withholding, which gives each dividend its own date, possibly well before ${date(CLIFF_ISO, "en")}. Some of your ${cohortYear(es)} Spanish dividends may therefore already be out of time as of ${date(REVIEW_DATE, "en")}: do not rely on the year-end date and have each line checked now.`,
   },
   {
     type: "h2",
@@ -660,7 +660,7 @@ const enContent: ArticleBlock[] = [
       [
         `${ch.flag} ${ch.name.en}`,
         `[The Swiss Federal Tax Administration](${ESTV_URL}) states that the right lapses if the claim is not submitted within ${ch.sol.years} years of the end of the calendar year in which the dividend fell due`,
-        `Nothing on postmarks; the prior French stamp lengthens the circuit`,
+        `French official tax guidance (BOFiP) states that the claim must reach the Swiss administration within that period; the prior French stamp lengthens the circuit`,
       ],
       [
         `${de.flag} ${de.name.en}`,
@@ -718,7 +718,7 @@ const enContent: ArticleBlock[] = [
     type: "callout",
     tone: "example",
     title: `Switzerland: the French stamp is on the critical path`,
-    text: `For a French resident, the Swiss claim (${CH_FORM.en}) must be stamped by the French tax administration before it goes to Switzerland. That stamp is not instant. In a case decided by the French Conseil d'État on 2 June 2025 (decision no. 491270, as reported by the legal press), the stamped form was returned to the taxpayer after the Swiss deadline had expired, and the refund was lost; the court accepted that the State's liability could be sought, which does not bring the money back on the Swiss side. If your ${chCohort} Swiss dividends are at stake, this is the first step to start.`,
+    text: `For a French resident, the Swiss claim (${CH_FORM.en}) must be stamped by the French tax administration before it goes to Switzerland. That stamp is not instant. France's Conseil d'État held on 2 June 2025 (decision no. 491270) that an action asking the State to compensate the loss arising from a foreign tax left with the taxpayer because of a fault of the French tax administration is admissible: such an action does not reopen the Swiss deadline and guarantees no compensation. If your ${chCohort} Swiss dividends are at stake, this is the first step to start.`,
   },
   { type: "h2", text: `Which mistakes cost a year of dividends?` },
   {
@@ -762,7 +762,7 @@ const enContent: ArticleBlock[] = [
       },
       {
         question: `Is there still time to delegate a file ${daysToCliff} days before the deadline?`,
-        answer: `It mostly depends on how fast the documents can be gathered, the certificate of tax residence first. Our priority-handling option (${eur(priorityFee, "en")} per claim, indicative price from our grid) exists for these cases; if filing in time looks unrealistic, we say so before invoicing anything.`,
+        answer: `It mostly depends on how fast the documents can be gathered, the certificate of tax residence first. Our priority-handling option (${eur(priorityFee, "en")} per claim, indicative price from our grid) exists for these cases, but no one can guarantee that a claim started late will arrive in time.`,
       },
     ],
   },
@@ -773,7 +773,7 @@ const enContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `The next step takes two minutes: run your dividend lines through the calculator below to see which ones expire at the end of ${REVIEW_YEAR}, then request your residence certificate today. If you would rather not handle a year-end filing alone, we prepare and file the claims still open, paid on success, with a [priority-handling option](${href("en", "pricing")}) for those close to their deadline. For a single country and a modest amount, you can perfectly well do it yourself.`,
+    text: `The next step takes two minutes: run your dividend lines through the calculator below to see which ones expire at the end of ${REVIEW_YEAR}, then request your residence certificate today. If you would rather not handle a year-end filing alone, [our published grid](${href("en", "pricing")}) describes the support offered, its success-based fee and the priority-handling option for claims close to their deadline. For a single country and a modest amount, you can perfectly well do it yourself.`,
   },
   {
     type: "ul",
