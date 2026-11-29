@@ -196,3 +196,66 @@ Suite au signalement du §15 (chiffres écrits en dur, non centralisés), correc
 - Aucun changement de valeur : rendu identique vérifié en navigateur (fiche Royaume-Uni : "supportent 20 %, souvent réductibles à 15 %" inchangé).
 
 `tsc --noEmit` et build propres.
+
+## 18. Modèle hybride : précompte des dossiers spécifiques (29 novembre 2026)
+
+Demande du propriétaire : garder le « no win, no fee » pour les dossiers standard, et ajouter un modèle hybride pour les dossiers qui exigent un vrai travail d'analyse en amont (sociétés, structures, cas hors parcours standard) — 20 % de la commission demandés en précompte, le reste au succès.
+
+### Décisions prises
+
+- **Source de vérité unique** (`src/config/pricing.ts`) : `PRICING.upfrontShare = 0.2`, `computeUpfront(montantEstimé)` (commission estimée par la grille publique, précompte, solde au succès) et `settleHybridCommission(montantRécupéré, précompteVersé)` (commission finale, solde à facturer, part du précompte non absorbée). `SPECIFIC_CASE_EXAMPLE_ESTIMATE` (20 000 €) alimente tous les exemples chiffrés du modèle : le site ne peut pas afficher deux exemples différents. Aucun montant n'est recopié dans une page.
+- **Le précompte est une avance, pas un supplément** : en cas de succès, le total payé reste celui de la grille publique (plancher et plafond compris, puisque le précompte se calcule sur `computeCommission`). C'est la lecture retenue de « imputé sur la commission finale ».
+- **`settleHybridCommission` mesure sans trancher** : la part du précompte que la commission finale n'absorbe pas (récupération inférieure à l'estimation, échec) est exposée dans `uncreditedUpfront`. Aucune règle de remboursement n'est codée tant qu'elle n'est pas décidée.
+- **Page dédiée** `/fr/dossiers-specifiques` ↔ `/en/complex-claims` (`src/components/pages/specificCases.tsx`, clé de route `specificCases`) : à qui elle s'adresse, déroulé de l'étude préalable en six étapes, ce que couvre le précompte, exemple chiffré à trois issues (remboursement estimé, remboursement moindre, aucun remboursement), limites, alternative « sans nous », FAQ, formulaire de qualification. Ton Endless Customers : coût visible, limites dites avant le devis, cas où il vaut mieux se passer de nous.
+- **Formulaire de qualification** (`src/components/site/SpecificCaseForm.tsx`) branché sur `/api/lead` sans modifier la route : sujet `dossier-specifique`, source `dossier_specifique`, réponses structurées repliées dans le champ `message`. Aucune pièce jointe, aucun numéro fiscal demandé.
+- **Vocabulaire** : « précompte de commission » (toujours avec « de commission », le site parlant aussi du « précompte mobilier » belge), « dossier standard » / « dossier spécifique », « étude préalable » ; en anglais « upfront payment », « standard claim » / « complex claim », « preliminary review ». « Complex claims » a été préféré à un calque de « dossiers spécifiques ».
+- **Ligne de confiance commune** (`src/content/common.ts`) : « No win, no fee » devient « No win, no fee sur les dossiers standard » (et son équivalent anglais), le pied de page est aligné. Dérogation au gel des fondations, voulue : une promesse affichée sous chaque CTA ne peut pas rester universelle si elle ne l'est plus. À arbitrer par le propriétaire s'il préfère une autre formule.
+- **Dates** : `UPDATED` des CGV et champ `updated` des articles « coût » et « pourquoi le secteur cache ses prix » passés au 29 novembre 2026 (contenu modifié sur le fond). Les autres articles, retouchés d'une incise, gardent leur date.
+
+### Hypothèses posées (à confirmer par le propriétaire)
+
+1. Le précompte se calcule sur la commission **estimée par la grille publique** appliquée au montant récupérable estimé ; au-delà de `institutionalThreshold`, sur la commission fixée par devis.
+2. Il est exigible **à l'acceptation d'un devis écrit**, avant le début de l'étude préalable. Rien n'est dû avant.
+3. La **première réponse** (lecture du formulaire, orientation standard / spécifique / dossier non traité) est gratuite et écrite.
+4. La **commission finale** reste calculée sur le montant effectivement récupéré ; si elle dépasse le précompte, celui-ci est déduit en totalité.
+5. Les **débours** restent hors précompte, refacturés à prix coûtant.
+6. Le devis mentionne la règle applicable au précompte en cas d'échec (affirmé sur la page : c'est le minimum pour qu'un devis soit loyal).
+
+### Critères plausibles d'un « dossier spécifique » (proposition, NON publiée)
+
+La page décrit trois familles sans en faire une définition contractuelle ; les critères exacts restent un placeholder. Proposition à discuter :
+- le bénéficiaire des dividendes est une personne morale ou une entité sans personnalité (société, holding, société civile, société de personnes, trust, fondation, fonds) ;
+- la qualité de bénéficiaire effectif ou la résidence conventionnelle doit être démontrée par une analyse (entité transparente, résidence dans un État tiers à celui du courtier, changement de résidence pendant la période, clause anti-abus de la convention) ;
+- la chaîne de détention comporte plusieurs dépositaires ou un compte omnibus sans attestation disponible ;
+- le pays source ou le pays de résidence n'est pas couvert par le parcours standard (hors panel de `countries.ts`) ;
+- une demande antérieure a été rejetée et doit être reprise ;
+- le dossier relève d'un fondement autre que la convention (droit de l'Union, exonération propre à certains organismes).
+Garde-fou suggéré : un particulier détenant ses titres en direct, sur un pays du panel, n'est jamais requalifié en dossier spécifique.
+
+### Placeholders ajoutés (à trancher avant d'encaisser un premier précompte)
+
+- `[CRITÈRES EXACTS D'UN DOSSIER SPÉCIFIQUE À COMPLÉTER]` — page dédiée, CGV art. 4.
+- `[SORT DU PRÉCOMPTE EN CAS D'ÉCHEC À COMPLÉTER]` et ses variantes (étude concluant à l'irrecevabilité, rejet définitif, révocation du mandat) — page dédiée, tarifs, « comment nous sommes payés », CGV art. 4 et 6.
+- `[RÈGLE APPLICABLE SI LA COMMISSION FINALE EST INFÉRIEURE AU PRÉCOMPTE VERSÉ À COMPLÉTER]` — page dédiée, CGV art. 4.
+- `[MODE DE RÈGLEMENT, RÉGIME DE TVA ET CONDITIONS DE RÉTRACTATION DU PRÉCOMPTE À COMPLÉTER]` — page dédiée ; déclinés dans les CGV (art. 4 et rétractation).
+Chaque placeholder a son équivalent anglais. Liste à jour : `grep -rhoE "\[[A-ZÀÉÈ][^]]{8,}\]" src/ | sort -u`.
+
+### Balayage de cohérence
+
+Toutes les phrases du type « jamais d'avance », « rien à payer avant », « commission au succès uniquement », « une règle sans exception » ont été rattachées aux dossiers standard ou reformulées, FR et EN :
+- pages : `pricing` (nouvelle section « Dossiers spécifiques » + FAQ), `termsOfSale` (art. 2, 3, 4 avec un nouveau paragraphe « précompte de commission », 6, 8, rétractation), `howWeGetPaid` (nouvelle section « L'exception », avec le conflit d'intérêts que crée un précompte et son contre-poids), `faq` (nouvelle question, réponse « société ou holding » corrigée : elle affirmait que les entités suivent toujours le même parcours), `services` (carte dédiée), `serviceRecovery`, `home`, `howItWorks`, `comparison`, `simulator`, `serviceMonitoring`, `serviceReliefAtSource`, `serviceW8ben`, `w8benChecker`, `whiteLabel`, `guide`, `reviews` (« Aucun sur devis » retiré), `portalBilling`, `portalPartner` ;
+- composants communs : `common.ts` (ligne de confiance, pied de page), `Footer.tsx` (lien vers la page) ;
+- articles existants : `cost-of-recovery` (nouveau paragraphe sur l'exception ; le point « frais de dossier d'entrée… l'exact inverse d'un modèle au succès » devient une question à poser à tout prestataire, nous compris), `why-no-public-pricing`, `missed-deadline`, `fiscalplace-vs-broker`, `rejection-reasons`, `true-cost-of-doing-nothing`, `nothing-to-recover`, `diy-vs-delegate`, `broker-wont-tell-you`.
+Laissés tels quels en connaissance de cause : les écrans du portail de démonstration qui décrivent un dossier standard précis (mandat, messages, parcours d'entrée), et les mentions « commission au succès » employées comme simple nom de la commission.
+
+### Points ouverts repérés, non traités (hors périmètre)
+
+- **Débours en cas d'échec** : la page tarifs écrit qu'ils ne sont jamais facturés sur un dossier échoué, les CGV (art. 5) et « comment nous sommes payés » qu'ils restent dus s'ils ont été engagés avec accord. Contradiction antérieure à ce chantier, à trancher.
+- **Rétrocession partenaire** : `partnerRevShare` porte sur « la commission effectivement encaissée ». Le précompte en fait-il partie, et à quelle date ? Les textes partenaires n'ont été retouchés que pour l'exception « dossier standard ».
+- **Dénomination dans les CGV** : l'article 1 nomme une société éditrice autre que FiscalPlace ; à vérifier avec l'immatriculation réelle.
+- **Portail de démonstration** : aucune facture de précompte n'y est simulée.
+- **Article 4 des CGV** : la numérotation n'a pas été modifiée ; le précompte y est un sous-titre.
+
+### Vérification
+
+`npx tsc --noEmit` sans erreur, `npm run build` réussi (voir le compte de pages dans le message de commit), page vérifiée en navigateur (FR et EN, bureau et mobile, envoi du formulaire jusqu'à l'état d'échec honnête faute de jeton local).
