@@ -138,7 +138,7 @@ const copy: Localized<LegalNoticeCopy> = {
     tocLabel: "Sommaire",
     publisher: {
       title: "Éditeur du site",
-      intro: "Le site fiscalplace.com (ci-après « le Site ») est édité par :",
+      intro: "Le site fiscalplace.com (ci-après « le Site ») est la propriété de la société suivante, qui en est l'éditeur :",
       rows: [
         { label: "Dénomination sociale", value: "EXP Capital" },
         { label: "Forme juridique", value: "SASU" },
@@ -146,7 +146,6 @@ const copy: Localized<LegalNoticeCopy> = {
         { label: "Immatriculation", value: "RCS Versailles n° 987 986 247", mono: true },
         { label: "TVA intracommunautaire", value: "[N° DE TVA INTRACOMMUNAUTAIRE À COMPLÉTER]", mono: true },
         { label: "Siège social", value: "25 bis rue de la Côte, 78220 Viroflay" },
-        { label: "ORIAS", value: "N° 25005915 (www.orias.fr)", mono: true },
         { label: "Courriel", value: CONTACT_EMAIL, mono: true },
       ],
     },
@@ -168,6 +167,7 @@ const copy: Localized<LegalNoticeCopy> = {
       title: "Nature du service — ce que FiscalPlace est, et n'est pas",
       p: [
         "FiscalPlace fournit un service spécialisé de démarches administratives et fiscales : identification des retenues à la source prélevées en excès sur dividendes étrangers, préparation des dossiers de remboursement, dépôt auprès des administrations fiscales compétentes et suivi jusqu'à la décision, sur mandat exprès du client.",
+        "EXP Capital détient le site fiscalplace.com. L'entité juridique chargée de l'accompagnement opérationnel des dossiers (préparation, dépôt, suivi) est actuellement à l'étude : cette page sera mise à jour dès qu'elle sera désignée, et en tout état de cause avant l'ouverture commerciale du service.",
         "FiscalPlace ne fournit pas de conseil fiscal personnalisé au sens réglementaire. Les contenus publiés sur le Site — taux, délais, guides, simulateurs — sont des informations générales, indicatives, revues régulièrement mais jamais adaptées à une situation individuelle. Ils ne constituent ni une consultation juridique ou fiscale, ni une recommandation d'investissement. Pour une stratégie fiscale d'ensemble, rapprochez-vous d'un avocat fiscaliste ou d'un expert-comptable.",
         "Selon les juridictions dans lesquelles les demandes sont déposées, la représentation devant une administration fiscale étrangère peut relever d'un statut ou d'un agrément particulier : [STATUT / AGRÉMENT ÉVENTUEL DE MANDATAIRE FISCAL SELON LES JURIDICTIONS — À VALIDER PAR CONSEIL JURIDIQUE].",
         "Avertissement : les contenus publiés sur ce site ont une vocation exclusivement informative et éducative. Ils ne constituent pas un conseil en investissement financier au sens de la réglementation AMF. Tout investissement comporte un risque de perte en capital. Les performances passées ne préjugent pas des performances futures.",
@@ -210,7 +210,7 @@ const copy: Localized<LegalNoticeCopy> = {
     tocLabel: "Contents",
     publisher: {
       title: "Site publisher",
-      intro: "The fiscalplace.com website (the “Site”) is published by:",
+      intro: "The fiscalplace.com website (the “Site”) is owned and published by the following company:",
       rows: [
         { label: "Company name", value: "EXP Capital" },
         { label: "Legal form", value: "SASU (French simplified single-shareholder company)" },
@@ -218,7 +218,6 @@ const copy: Localized<LegalNoticeCopy> = {
         { label: "Registration", value: "Versailles Trade and Companies Register (RCS), no. 987 986 247", mono: true },
         { label: "EU VAT number", value: "[EU VAT NUMBER TO BE COMPLETED]", mono: true },
         { label: "Registered office", value: "25 bis rue de la Côte, 78220 Viroflay, France" },
-        { label: "ORIAS", value: "No. 25005915 (www.orias.fr)", mono: true },
         { label: "Email", value: CONTACT_EMAIL, mono: true },
       ],
     },
@@ -240,6 +239,7 @@ const copy: Localized<LegalNoticeCopy> = {
       title: "Nature of the service — what FiscalPlace is, and is not",
       p: [
         "FiscalPlace provides a specialised administrative and tax-filing service: identifying over-withheld tax on foreign dividends, preparing refund claims, filing them with the competent tax administrations and following them through to the decision, under an express mandate from the client.",
+        "EXP Capital owns the fiscalplace.com website. The legal entity in charge of the operational handling of claims (preparation, filing, follow-up) is currently under study: this page will be updated as soon as it is designated, and in any case before commercial launch.",
         "FiscalPlace does not provide personalised tax advice in the regulatory sense. The content published on the Site — rates, deadlines, guides, calculators — is general, indicative information, reviewed regularly but never tailored to an individual situation. It is neither legal or tax advice nor an investment recommendation. For an overall tax strategy, consult a tax lawyer or a chartered accountant.",
         "Depending on the jurisdictions where claims are filed, representing clients before a foreign tax administration may require a specific status or licence: [POSSIBLE TAX-AGENT STATUS OR LICENCE PER JURISDICTION — TO BE VALIDATED BY LEGAL COUNSEL].",
         "Disclaimer: the content published on this site is for information and educational purposes only. It does not constitute investment advice within the meaning of French Financial Markets Authority (AMF) regulations. All investment carries a risk of capital loss. Past performance is not indicative of future results.",

@@ -164,7 +164,7 @@ const copy: Localized<PrivacyCopy> = {
       title: "Responsable de traitement",
       body: (legalNotice, email) => (
         <>
-          Le responsable de traitement est EXP Capital, dont l'identification complète figure dans
+          Le responsable de traitement est l'éditeur du site, dont l'identification complète figure dans
           les {legalNotice}. Point de contact pour toute question relative aux données : {email}.
         </>
       ),
@@ -347,7 +347,7 @@ const copy: Localized<PrivacyCopy> = {
       title: "Data controller",
       body: (legalNotice, email) => (
         <>
-          The data controller is EXP Capital, fully identified in the {legalNotice}. Contact point
+          The data controller is the site publisher, fully identified in the {legalNotice}. Contact point
           for any data question: {email}.
         </>
       ),

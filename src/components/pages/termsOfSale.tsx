@@ -199,7 +199,7 @@ const copy: Localized<TermsOfSaleCopy> = {
       title: "Parties et objet",
       p1: (legalNotice) => (
         <>
-          Les CGV sont conclues entre EXP Capital (« FiscalPlace », « nous »),
+          Les CGV sont conclues entre FiscalPlace (« nous »),
           éditeur du site fiscalplace.com, dont l'identification complète figure dans les{" "}
           {legalNotice}, et toute personne physique ou morale commandant une prestation (« vous »,
           le « Client »). La commande vaut acceptation des CGV en vigueur à sa date.
@@ -397,8 +397,8 @@ const copy: Localized<TermsOfSaleCopy> = {
       title: "Parties and purpose",
       p1: (legalNotice) => (
         <>
-          These Terms of Sale are entered into between EXP Capital
-          (“FiscalPlace”, “we”), publisher of fiscalplace.com, fully identified in the {legalNotice},
+          These Terms of Sale are entered into between FiscalPlace
+          (“we”), publisher of fiscalplace.com, fully identified in the {legalNotice},
           and any natural or legal person ordering a service (“you”, the “Client”). Placing an order
           constitutes acceptance of the Terms of Sale in force on that date.
         </>
