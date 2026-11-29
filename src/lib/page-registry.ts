@@ -27,6 +27,7 @@ export const PAGES: Record<RouteKey, () => Promise<PageModule>> = {
   serviceItin: () => import("@/components/pages/serviceItin"),
   serviceReliefAtSource: () => import("@/components/pages/serviceReliefAtSource"),
   serviceMonitoring: () => import("@/components/pages/serviceMonitoring"),
+  specificCases: () => import("@/components/pages/specificCases"),
   whiteLabel: () => import("@/components/pages/whiteLabel"),
   pricing: () => import("@/components/pages/pricing"),
   simulator: () => import("@/components/pages/simulator"),

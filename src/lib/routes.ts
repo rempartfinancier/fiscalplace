@@ -45,6 +45,11 @@ export const ROUTES = {
     en: ["services", "portfolio-monitoring"],
     section: "marketing",
   },
+  specificCases: {
+    fr: ["dossiers-specifiques"],
+    en: ["complex-claims"],
+    section: "marketing",
+  },
   whiteLabel: { fr: ["marque-blanche"], en: ["white-label"], section: "marketing" },
   pricing: { fr: ["tarifs"], en: ["pricing"], section: "marketing" },
   simulator: {
