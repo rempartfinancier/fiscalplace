@@ -346,7 +346,7 @@ const copy: Localized<TermsOfSaleCopy> = {
       p: [
         "La décision d'accorder ou de refuser un remboursement appartient exclusivement à chaque administration fiscale. FiscalPlace s'engage sur la qualité et la complétude du dossier déposé et sur la diligence de son suivi — une obligation de moyens — jamais sur la décision, ni sur son délai.",
         "Les montants affichés au diagnostic et dans le simulateur sont des estimations indicatives fondées sur les taux conventionnels publiés ; chaque dossier est vérifié avant dépôt. Les délais communiqués sont des fourchettes constatées, pas des engagements : certaines administrations dépassent douze mois d'instruction.",
-        "Sur un dossier standard, ce modèle a une contrepartie simple : si la demande échoue, vous ne devez aucune commission (article 4). Le risque d'échec est porté par nous, pas par vous. Sur un dossier spécifique, ce risque est partagé dans les conditions de l'article 4.",
+        "Sur un dossier standard, ce modèle a une contrepartie simple : si la demande échoue, vous ne devez aucune commission (article 4). Le risque d'échec est porté par nous, pas par vous. Sur un dossier spécifique, le précompte suit les règles de l'article 4.",
       ],
     },
     subscription: {
@@ -498,7 +498,7 @@ const copy: Localized<TermsOfSaleCopy> = {
         "Base: the fee is computed on the amount actually recovered, as stated in the administration's decision — never on the amount estimated at diagnostic or filing time.",
         "Marginal schedule: as with income-tax brackets, each slice of the recovered amount is charged at its own tier rate (article 3). A tier's rate therefore never applies to the whole amount.",
       ],
-      specificTitle: "Complex claims: upfront payment on the fee",
+      specificTitle: "Complex claims: upfront payment towards the fee",
       specific: (share) => [
         "Classification: where a claim cannot go through the standard route and needs a preliminary review before any filing (companies, holding structures, situations outside the standard route), FiscalPlace tells you so in writing and sends you a quote before any service is performed. Classification criteria: [EXACT CRITERIA FOR A COMPLEX CLAIM TO BE COMPLETED]. Until the quote is accepted, nothing is due.",
         `Upfront payment: on a complex claim, ${share} of the estimated fee is payable when the quote is accepted, before the preliminary review starts. The estimated fee is the article 3 schedule applied to the recoverable amount estimated in the quote; above the institutional-pricing threshold, it is the fee agreed in the quote.`,
@@ -553,7 +553,7 @@ const copy: Localized<TermsOfSaleCopy> = {
       p: [
         "The decision to grant or refuse a refund belongs exclusively to each tax administration. FiscalPlace commits to the quality and completeness of the file it submits and to diligent follow-up — a best-efforts obligation — never to the decision, nor to its timing.",
         "Amounts shown at diagnostic time and in the simulator are indicative estimates based on published treaty rates; every claim is verified before filing. Timelines we communicate are observed ranges, not commitments: some administrations take more than twelve months to process.",
-        "On a standard claim, this model has a simple counterpart: if the claim fails, you owe no fee (article 4). The risk of failure sits with us, not with you. On a complex claim, that risk is shared under the terms of article 4.",
+        "On a standard claim, this model has a simple counterpart: if the claim fails, you owe no fee (article 4). The risk of failure sits with us, not with you. On a complex claim, the upfront payment follows the rules of article 4.",
       ],
     },
     subscription: {

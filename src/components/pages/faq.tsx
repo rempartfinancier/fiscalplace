@@ -188,7 +188,7 @@ const copy: Localized<FaqCopy> = {
           },
           {
             question: "Qu'est-ce qu'un dossier spécifique, et pourquoi un précompte ?",
-            answer: `Certains dossiers (sociétés, structures de détention, situations hors parcours standard) demandent une étude préalable avant tout dépôt. Pour ceux-là, nous demandons un précompte de commission : ${vFr.upfrontShare} de la commission estimée selon le barème public, versés à l'acceptation d'un devis et déduits de la commission finale. Le solde n'est dû qu'au succès. La page « Dossiers spécifiques » détaille le déroulé, un exemple chiffré et les limites.`,
+            answer: `Certains dossiers (sociétés, structures de détention, situations hors parcours standard) demandent une étude préalable, menée avant de savoir si une demande peut être déposée. C'est ce travail que finance le précompte de commission : ${vFr.upfrontShare} de la commission estimée selon le barème public, versés à l'acceptation d'un devis et déduits de la commission finale. Le solde n'est dû qu'au succès. La page « Dossiers spécifiques » détaille le déroulé, un exemple chiffré et les limites.`,
           },
           {
             question: `Concrètement, sur ${vFr.exAmount} récupérés, vous prenez combien ?`,
@@ -373,7 +373,7 @@ const copy: Localized<FaqCopy> = {
           },
           {
             question: "Can a company or holding structure use the service?",
-            answer: `Yes. Entities have their own forms — W-8BEN-E on the US side (available as a ${vEn.w8benE} fixed-fee service), beneficial-ownership evidence elsewhere. Administrations scrutinise this point closely since the dividend-arbitrage scandals: expect somewhat more paperwork than an individual. Depending on the structure, the claim either goes through the standard route or is a complex claim, with a preliminary review and an upfront payment on the fee: we tell you which in writing, before any payment. Above ${vEn.instit} recovered, volume pricing is quoted case by case.`,
+            answer: `Yes. Entities have their own forms — W-8BEN-E on the US side (available as a ${vEn.w8benE} fixed-fee service), beneficial-ownership evidence elsewhere. Administrations scrutinise this point closely since the dividend-arbitrage scandals: expect somewhat more paperwork than an individual. Depending on the structure, the claim either goes through the standard route or is a complex claim, with a preliminary review and an upfront payment towards the fee: we tell you which in writing, before any payment. Above ${vEn.instit} recovered, volume pricing is quoted case by case.`,
           },
           {
             question: "Is there a minimum claim size?",
@@ -404,11 +404,11 @@ const copy: Localized<FaqCopy> = {
           },
           {
             question: "Are there hidden fees or paid options?",
-            answer: `The success fee covers the entire standard journey. Alongside it, fixed-fee services exist for one-off needs, all public: W-8BEN at ${vEn.w8ben} (${vEn.w8benE} for an entity), certificate of tax residence at ${vEn.resCert}, ITIN at ${vEn.itin} (deducted from the success fee if you upgrade to full recovery), priority handling at ${vEn.priority} for a claim close to its filing deadline. The multi-portfolio monitoring subscription (${vEn.subMonthly} per month or ${vEn.subYearly} per year) is optional. On a standard claim, no other fee exists; complex claims involve an upfront payment on the fee, covered in the next question.`,
+            answer: `The success fee covers the entire standard journey. Alongside it, fixed-fee services exist for one-off needs, all public: W-8BEN at ${vEn.w8ben} (${vEn.w8benE} for an entity), certificate of tax residence at ${vEn.resCert}, ITIN at ${vEn.itin} (deducted from the success fee if you upgrade to full recovery), priority handling at ${vEn.priority} for a claim close to its filing deadline. The multi-portfolio monitoring subscription (${vEn.subMonthly} per month or ${vEn.subYearly} per year) is optional. On a standard claim, no other fee exists; complex claims involve an upfront payment towards the fee, covered in the next question.`,
           },
           {
             question: "What is a complex claim, and why an upfront payment?",
-            answer: `Some claims (companies, holding structures, situations outside the standard route) need a preliminary review before anything is filed. For those, we ask for an upfront payment on our fee: ${vEn.upfrontShare} of the fee estimated under the public grid, paid when a quote is accepted and credited against the final fee. The balance is due on success only. The “Complex claims” page sets out the process, a worked example and the limits.`,
+            answer: `Some claims (companies, holding structures, situations outside the standard route) need a preliminary review, carried out before anyone knows whether a claim can be filed. That work is what the upfront payment towards our fee funds: ${vEn.upfrontShare} of the fee estimated under the public grid, paid when a quote is accepted and credited against the final fee. The balance is due on success only. The “Complex claims” page sets out the process, a worked example and the limits.`,
           },
           {
             question: `Concretely, on ${vEn.exAmount} recovered, how much do you take?`,

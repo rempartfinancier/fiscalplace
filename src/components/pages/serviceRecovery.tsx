@@ -126,8 +126,8 @@ const copy: Localized<Copy> = {
       kicker: "Service phare",
       h1: "Votre trop-perçu, récupéré de bout en bout",
       lede: (maxGap) =>
-        `Entre le taux prélevé à l'étranger et le taux prévu par la convention fiscale, l'écart atteint jusqu'à ${maxGap} du dividende selon le pays. Cet argent est à vous. Nous montons le dossier, le déposons et le suivons jusqu'au virement — vous ne payez que sur ce qui revient effectivement.`,
-      statFailLabel: "facturé si la demande échoue",
+        `Entre le taux prélevé à l'étranger et le taux prévu par la convention fiscale, l'écart atteint jusqu'à ${maxGap} du dividende selon le pays. Cet argent est à vous. Nous montons le dossier, le déposons et le suivons jusqu'au virement — sur un dossier standard, vous ne payez que sur ce qui revient effectivement.`,
+      statFailLabel: "facturé si un dossier standard échoue",
       statCountriesLabel: "pays couverts, formulaires inclus",
       statCapLabel: "plafond d'honoraires par dossier",
     },
@@ -155,7 +155,7 @@ const copy: Localized<Copy> = {
       },
       holding: {
         title: "Holding / PME",
-        desc: "Une société qui encaisse des dividendes étrangers subit les mêmes retenues excédentaires qu'un particulier — avec des montants supérieurs et un formalisme accru (W-8BEN-E, justificatifs de chaîne de détention). Nous gérons les deux.",
+        desc: "Une société qui encaisse des dividendes étrangers subit les mêmes retenues excédentaires qu'un particulier — avec des montants supérieurs et un formalisme accru (W-8BEN-E, justificatifs de chaîne de détention). Nous gérons les deux. Selon la structure, le dossier suit le parcours standard ou relève d'un dossier spécifique, avec étude préalable et précompte de commission : nous vous l'indiquons par écrit avant tout paiement.",
         signal: "W-8BEN-E et chaîne de détention inclus",
       },
     },
@@ -212,7 +212,7 @@ const copy: Localized<Copy> = {
       feeSub: (effectiveRate) => `taux effectif ${effectiveRate}`,
       netLabel: "Net versé pour vous",
       feeFootnote:
-        "Si rien n'est récupéré, rien n'est facturé. Montants indicatifs — chaque dossier est vérifié avant dépôt.",
+        "Sur un dossier standard, si rien n'est récupéré, rien n'est facturé. Montants indicatifs — chaque dossier est vérifié avant dépôt.",
     },
     price: {
       kicker: "Le prix",
@@ -318,8 +318,8 @@ const copy: Localized<Copy> = {
       kicker: "Flagship service",
       h1: "Your over-withheld tax, recovered end to end",
       lede: (maxGap) =>
-        `Between the rate withheld abroad and the rate the tax treaty allows, the gap reaches up to ${maxGap} of the dividend depending on the country. That money is yours. We build the claim, file it and follow it through to the bank transfer — you only pay on what actually comes back.`,
-      statFailLabel: "charged if the claim fails",
+        `Between the rate withheld abroad and the rate the tax treaty allows, the gap reaches up to ${maxGap} of the dividend depending on the country. That money is yours. We build the claim, file it and follow it through to the bank transfer — on a standard claim, you only pay on what actually comes back.`,
+      statFailLabel: "charged if a standard claim fails",
       statCountriesLabel: "countries covered, forms included",
       statCapLabel: "fee cap per claim",
     },
@@ -347,7 +347,7 @@ const copy: Localized<Copy> = {
       },
       holding: {
         title: "Holding company / SME",
-        desc: "A company cashing foreign dividends suffers the same excess withholding as an individual — with larger amounts and heavier formalities (W-8BEN-E, chain-of-custody evidence). We handle both.",
+        desc: "A company cashing foreign dividends suffers the same excess withholding as an individual — with larger amounts and heavier formalities (W-8BEN-E, chain-of-custody evidence). We handle both. Depending on the structure, the claim either goes through the standard route or is a complex claim, with a preliminary review and an upfront payment towards the fee: we tell you which in writing, before any payment.",
         signal: "W-8BEN-E and chain of custody included",
       },
     },
@@ -404,12 +404,12 @@ const copy: Localized<Copy> = {
       feeSub: (effectiveRate) => `effective rate ${effectiveRate}`,
       netLabel: "Net paid out to you",
       feeFootnote:
-        "If nothing is recovered, nothing is charged. Indicative amounts — every claim is verified before filing.",
+        "On a standard claim, if nothing is recovered, nothing is charged. Indicative amounts — every claim is verified before filing.",
     },
     price: {
       kicker: "The price",
       title: "Paid on results, on a public grid",
-      lede: "On a standard claim: no advance, no file fee, no mandatory subscription. Our fee is a degressive percentage of the recovered amount, computed bracket by bracket — like an income-tax scale: each slice is charged at its own rate. Complex claims (companies, holding structures) follow the same grid, with an upfront payment on the fee described on their own page.",
+      lede: "On a standard claim: no advance, no file fee, no mandatory subscription. Our fee is a degressive percentage of the recovered amount, computed bracket by bracket — like an income-tax scale: each slice is charged at its own rate. Complex claims (companies, holding structures) follow the same grid, with an upfront payment towards the fee described on their own page.",
       tierUpTo: (max) => `Up to ${max}`,
       tierBetween: (min, max) => `${min} to ${max}`,
       tierAbove: (min) => `Above ${min}`,
@@ -476,7 +476,7 @@ const copy: Localized<Copy> = {
       },
       advance: {
         q: "Do I ever have to pay anything upfront?",
-        a: "On a standard claim, no. Our fee is taken from the recovered amount, at the moment it is recovered. Fixed-price services ordered separately (W-8BEN, certificate of residence…) are paid at order time — end-to-end recovery costs nothing until money has come back. The one exception: complex claims (companies, holding structures, cases outside the standard route), where an upfront payment on the fee is requested by quote, before the preliminary review.",
+        a: "On a standard claim, no. Our fee is taken from the recovered amount, at the moment it is recovered. Fixed-price services ordered separately (W-8BEN, certificate of residence…) are paid at order time — end-to-end recovery costs nothing until money has come back. The one exception: complex claims (companies, holding structures, cases outside the standard route), where an upfront payment towards the fee is requested by quote, before the preliminary review.",
       },
       countries: {
         q: "Which countries do you cover?",

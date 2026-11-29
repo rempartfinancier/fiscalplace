@@ -126,7 +126,7 @@ const frContent: ArticleBlock[] = [
       ],
       [`Le minimum par dossier`, `${eur(PRICING.floorFee, "fr")} — publié`, `À demander expressément`],
       [`Le plafond de commission`, `${eur(PRICING.capFee, "fr")} — publié`, `Rarement prévu`],
-      [`Le coût en cas d'échec`, `Zéro sur un dossier standard (hors débours tiers à prix coûtant)`, `Variable — à vérifier par écrit`],
+      [`Le coût en cas d'échec`, `Zéro sur un dossier standard (hors débours tiers à prix coûtant)`, `Variable — à faire préciser par écrit`],
       [`Les débours (attestations, visas…)`, `Refacturés à prix coûtant, justificatifs fournis`, `Parfois margés`],
       [
         `La rétrocession à un apporteur`,

@@ -186,7 +186,7 @@ const copy: Localized<MonitoringCopy> = {
           body: "Aucune demande de remboursement ne part automatiquement : chaque alerte propose une action, la décision reste la vôtre. Un dépôt engage un mandat et des documents signés de votre main — il reste un choix explicite, dossier par dossier.",
         },
         {
-          title: "La récupération se paie séparément — et seulement au succès",
+          title: "La récupération se paie séparément — et, sur un dossier standard, seulement au succès",
           body: "L'abonnement couvre la veille, les alertes et le tableau consolidé. Quand vous déclenchez une récupération, elle suit le barème public de la commission au succès : sur un dossier standard, rien d'avance, rien en cas d'échec, et le forfait de veille ne s'y ajoute jamais en double.",
         },
         {
@@ -334,7 +334,7 @@ const copy: Localized<MonitoringCopy> = {
           body: "No refund claim goes out automatically: each alert proposes an action, and the decision stays yours. A filing involves a mandate and documents signed by your hand — it remains an explicit choice, claim by claim.",
         },
         {
-          title: "Recovery is paid separately — and only on success",
+          title: "Recovery is paid separately — and, on a standard claim, only on success",
           body: "The subscription covers the watch, the alerts and the consolidated dashboard. When you trigger a recovery, it follows the public success-fee schedule: on a standard claim, nothing upfront, nothing on failure, and the monitoring fee is never double-charged on top.",
         },
         {

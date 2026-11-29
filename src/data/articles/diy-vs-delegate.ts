@@ -293,7 +293,7 @@ const enContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `**On the delegation side**, here is our small print in large type: third-party disbursements (a custodian charging for its confirmation, say) are passed on **at cost**, never with a markup; the fee has a ${eur(PRICING.floorFee, "en")} floor per successful claim and a ${eur(PRICING.capFee, "en")} cap; and you remain responsible for the accuracy of the information you give us. Nothing else on a standard claim — no onboarding fee, no compulsory subscription, [the whole grid is public](${href("en", "pricing")}). Complex claims (companies, holding structures) involve an [upfront payment on the fee](${href("en", "specificCases")}), credited against the final fee.`,
+    text: `**On the delegation side**, here is our small print in large type: third-party disbursements (a custodian charging for its confirmation, say) are passed on **at cost**, never with a markup; the fee has a ${eur(PRICING.floorFee, "en")} floor per successful claim and a ${eur(PRICING.capFee, "en")} cap; and you remain responsible for the accuracy of the information you give us. Nothing else on a standard claim — no onboarding fee, no compulsory subscription, [the whole grid is public](${href("en", "pricing")}). Complex claims (companies, holding structures) involve an [upfront payment towards the fee](${href("en", "specificCases")}), credited against the final fee.`,
   },
   { type: "h2", text: `When DIY clearly wins: our ~€${DIY_FEE_THRESHOLD} threshold` },
   {

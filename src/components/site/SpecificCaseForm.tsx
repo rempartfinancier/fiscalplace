@@ -117,7 +117,7 @@ const copy: Localized<FormCopy> = {
       message: "Décrivez votre situation en une phrase au moins.",
       summary: "Le formulaire contient des erreurs : corrigez les champs signalés ci-dessus.",
     },
-    submit: "Envoyer ma demande d'étude",
+    submit: "Envoyer la description de mon dossier",
     sending: "Envoi en cours…",
     trust: "Aucun paiement sans devis accepté · Réponse écrite · FR / EN",
     privacyBefore: "Ces informations servent uniquement à répondre à votre demande. Voir notre",
@@ -125,8 +125,8 @@ const copy: Localized<FormCopy> = {
     privacyAfter: ".",
     sent: {
       badge: "Demande envoyée",
-      title: "Votre demande d'étude nous est bien parvenue",
-      body: "Nous la lisons et nous vous répondons par écrit : parcours standard, dossier spécifique avec devis, ou dossier que nous ne savons pas traiter. Rien n'est dû à ce stade.",
+      title: "Votre description nous est bien parvenue",
+      body: "Nous la lisons et nous vous répondons par écrit : parcours standard, dossier spécifique avec devis, ou dossier que nous ne sommes pas en mesure de traiter. Rien n'est dû à ce stade.",
       back: "Revenir au formulaire",
     },
     failed: {
@@ -182,7 +182,7 @@ const copy: Localized<FormCopy> = {
       message: "Describe your situation in at least one sentence.",
       summary: "The form has errors: please fix the highlighted fields above.",
     },
-    submit: "Send my review request",
+    submit: "Send my case description",
     sending: "Sending…",
     trust: "No payment without an accepted quote · Written reply · FR / EN",
     privacyBefore: "This information is used only to answer your request. See our",
@@ -190,7 +190,7 @@ const copy: Localized<FormCopy> = {
     privacyAfter: ".",
     sent: {
       badge: "Request sent",
-      title: "Your review request has reached us",
+      title: "Your description has reached us",
       body: "We read it and reply in writing: standard route, complex claim with a quote, or a case we cannot handle. Nothing is due at this stage.",
       back: "Back to the form",
     },

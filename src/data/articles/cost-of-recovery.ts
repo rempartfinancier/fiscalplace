@@ -138,7 +138,7 @@ const frContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `**L'exception : les dossiers spécifiques.** Quand un dossier doit être étudié avant de pouvoir être déposé (société, structure de détention, situation hors parcours standard), nous demandons un précompte de commission : ${pct(PRICING.upfrontShare, "fr")} de la commission estimée avec cette même grille, versés à l'acceptation d'un devis et déduits de la commission finale. Pour ${eur(SPECIFIC_CASE_EXAMPLE_ESTIMATE, "fr")} de montant récupérable estimé, cela représente ${eur(specificQuote.upfront, "fr")} sur ${eur(specificQuote.estimatedCommission.fee, "fr")} de commission estimée ; le solde n'est dû qu'au succès. En cas de succès, le total payé reste celui de la grille. [La page consacrée aux dossiers spécifiques](${href("fr", "specificCases")}) décrit le déroulé et les limites de ce modèle.`,
+    text: `**L'exception : les dossiers spécifiques.** Quand un dossier doit être étudié avant de pouvoir être déposé (société, structure de détention, situation hors parcours standard), nous demandons un précompte de commission : ${pct(PRICING.upfrontShare, "fr")} de la commission estimée avec cette même grille, versés à l'acceptation d'un devis et déduits de la commission finale. Pour ${eur(SPECIFIC_CASE_EXAMPLE_ESTIMATE, "fr")} de montant récupérable estimé, cela représente ${eur(specificQuote.upfront, "fr")} sur ${eur(specificQuote.estimatedCommission.fee, "fr")} de commission estimée ; le solde n'est dû qu'au succès. Dès que la commission finale atteint le montant du précompte, le total payé reste celui de la grille. [La page consacrée aux dossiers spécifiques](${href("fr", "specificCases")}) décrit le déroulé et les limites de ce modèle.`,
   },
   {
     type: "p",
@@ -252,7 +252,7 @@ const frContent: ArticleBlock[] = [
 const enContent: ArticleBlock[] = [
   {
     type: "p",
-    text: `Straight answer: three models coexist in this market. The success fee — often between 15 and 35% of the amount recovered, almost never displayed publicly —, the fixed fee per filing, and the hourly billing of tax lawyers. At FiscalPlace the grid is public: a degressive, **marginal-by-tranche** success fee from ${pct(tier1.rate, "en")} down to ${pct(tier4.rate, "en")}, a ${eur(PRICING.floorFee, "en")} floor, a ${eur(PRICING.capFee, "en")} cap — and nothing at all if the recovery of a standard claim fails. Complex claims (companies, holding structures) follow the same grid, with an upfront payment on the fee explained further down. The details, with four worked examples, follow.`,
+    text: `Straight answer: three models coexist in this market. The success fee — often between 15 and 35% of the amount recovered, almost never displayed publicly —, the fixed fee per filing, and the hourly billing of tax lawyers. At FiscalPlace the grid is public: a degressive, **marginal-by-tranche** success fee from ${pct(tier1.rate, "en")} down to ${pct(tier4.rate, "en")}, a ${eur(PRICING.floorFee, "en")} floor, a ${eur(PRICING.capFee, "en")} cap — and nothing at all if the recovery of a standard claim fails. Complex claims (companies, holding structures) follow the same grid, with an upfront payment towards the fee explained further down. The details, with four worked examples, follow.`,
   },
   {
     type: "p",
@@ -322,7 +322,7 @@ const enContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `**The exception: complex claims.** When a claim has to be reviewed before it can be filed (a company, a holding structure, a situation outside the standard route), we ask for an upfront payment on our fee: ${pct(PRICING.upfrontShare, "en")} of the fee estimated with this same grid, paid when a quote is accepted and credited against the final fee. For ${eur(SPECIFIC_CASE_EXAMPLE_ESTIMATE, "en")} of estimated recoverable amount, that is ${eur(specificQuote.upfront, "en")} out of an estimated fee of ${eur(specificQuote.estimatedCommission.fee, "en")}; the balance is due on success only. On success, the total paid is still the grid fee. [The complex-claims page](${href("en", "specificCases")}) sets out the process and the limits of this model.`,
+    text: `**The exception: complex claims.** When a claim has to be reviewed before it can be filed (a company, a holding structure, a situation outside the standard route), we ask for an upfront payment towards our fee: ${pct(PRICING.upfrontShare, "en")} of the fee estimated with this same grid, paid when a quote is accepted and credited against the final fee. For ${eur(SPECIFIC_CASE_EXAMPLE_ESTIMATE, "en")} of estimated recoverable amount, that is ${eur(specificQuote.upfront, "en")} out of an estimated fee of ${eur(specificQuote.estimatedCommission.fee, "en")}; the balance is due on success only. Once the final fee reaches the amount of the upfront payment, the total paid is still the grid fee. [The complex-claims page](${href("en", "specificCases")}) sets out the process and the limits of this model.`,
   },
   {
     type: "p",
@@ -405,7 +405,7 @@ const enContent: ArticleBlock[] = [
     items: [
       {
         question: `What do you pay if the recovery fails?`,
-        answer: `On a standard claim, nothing in fees: the commission only exists on amounts actually recovered, and the ${eur(PRICING.floorFee, "en")} floor applies to successful claims only. The one contractual exception: disbursements charged by third parties (custodian confirmations, for instance), passed on at cost. On a complex claim, an upfront payment on the fee was made before the preliminary review: the complex-claims page sets out its rules.`,
+        answer: `On a standard claim, nothing in fees: the commission only exists on amounts actually recovered, and the ${eur(PRICING.floorFee, "en")} floor applies to successful claims only. The one contractual exception: disbursements charged by third parties (custodian confirmations, for instance), passed on at cost. On a complex claim, an upfront payment towards the fee was made before the preliminary review: the complex-claims page sets out its rules.`,
       },
       {
         question: `Is the fee computed on the amount claimed or the amount recovered?`,

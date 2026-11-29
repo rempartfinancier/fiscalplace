@@ -247,7 +247,7 @@ const copy: Localized<Copy> = {
       kicker: "Complex claims",
       title: "A company, a holding structure, a non-standard case?",
       desc: (share) =>
-        `Some claims have to be reviewed before they can be filed. They follow the same grid, with an upfront payment on the fee: ${share} of the estimated fee, paid when a quote is accepted and credited against the final fee. The process, a worked example and the limits are on a dedicated page.`,
+        `Some claims have to be reviewed before they can be filed. They follow the same grid, with an upfront payment towards the fee: ${share} of the estimated fee, paid when a quote is accepted and credited against the final fee. The process, a worked example and the limits are on a dedicated page.`,
       cta: "See complex claims",
     },
     choose: {

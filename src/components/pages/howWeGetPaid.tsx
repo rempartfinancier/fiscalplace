@@ -125,7 +125,7 @@ const copy: Localized<PaidCopy> = {
     },
     success: {
       kicker: "Le principe",
-      title: "Dossier standard : payés au succès. Sinon, pas payés.",
+      title: "Sur un dossier standard, nous ne sommes payés qu'au succès.",
       lede: "Sur un dossier standard, notre commission n'existe que si de l'argent revient effectivement sur votre compte. Elle est dégressive et marginale par tranche, comme le barème de l'impôt sur le revenu : chaque tranche du montant récupéré est facturée à son propre taux.",
       caption: "Barème de la commission au succès, par tranche du montant récupéré",
       colTier: "Tranche du montant récupéré",
@@ -171,11 +171,11 @@ const copy: Localized<PaidCopy> = {
       upfront: (share) => `Précompte : ${share} de la commission estimée`,
       balance: "Solde, dû seulement au succès",
       example:
-        "En cas de succès, le total payé est celui du barème public : le précompte n'ajoute rien, il avance une partie du règlement.",
+        "Dès que la commission finale atteint le montant du précompte, le total payé est celui du barème public : le précompte n'ajoute rien, il avance une partie du règlement.",
       conflict:
-        "Avec un précompte, nous sommes payés en partie avant de savoir si la demande aboutira. Nous pourrions être tentés de classer comme « spécifique » un dossier qui ne l'est pas, ou d'accepter un dossier fragile.",
+        "Avec un précompte, nous encaissons une somme avant de savoir si la demande aboutira. Nous pourrions être tentés de classer comme « spécifique » un dossier qui ne l'est pas, ou d'accepter un dossier fragile.",
       counter: (rest) =>
-        `Le précompte ne s'ajoute pas au prix : ${rest} de la commission restent suspendus au succès. Et la qualification de votre dossier vous est donnée par écrit, devis à l'appui, avant tout paiement : vous pouvez la refuser sans rien devoir.`,
+        `Le précompte ne s'ajoute pas au prix : ${rest} de la commission estimée restent suspendus au succès. Et la qualification de votre dossier vous est donnée par écrit, devis à l'appui, avant tout paiement : vous pouvez la refuser sans rien devoir.`,
       failure: "Sort du précompte si la demande n'aboutit pas :",
       pending: "[SORT DU PRÉCOMPTE EN CAS D'ÉCHEC À COMPLÉTER]",
       link: "Le déroulé complet d'un dossier spécifique",
@@ -287,7 +287,7 @@ const copy: Localized<PaidCopy> = {
     },
     success: {
       kicker: "The principle",
-      title: "Standard claims: paid on success. Otherwise, not paid.",
+      title: "On a standard claim, we are only paid on success.",
       lede: "On a standard claim, our fee only exists if money actually lands back on your account. It is degressive and marginal by tranche, like income-tax brackets: each slice of the recovered amount is charged at its own rate.",
       caption: "Success-fee schedule, by slice of the recovered amount",
       colTier: "Slice of the recovered amount",
@@ -327,17 +327,17 @@ const copy: Localized<PaidCopy> = {
       kicker: "The exception",
       title: "Complex claims: part of the fee is asked upfront.",
       lede: (share, rest) =>
-        `Companies, holding structures, cases outside the standard route: when a claim needs a preliminary review before anything is filed, we ask for an upfront payment on our fee. It is ${share} of the fee estimated under the public grid, is paid when a quote is accepted, and is credited against the final fee. The remaining ${rest} is due only if the refund arrives.`,
+        `Companies, holding structures, cases outside the standard route: when a claim needs a preliminary review before anything is filed, we ask for an upfront payment towards our fee. It is ${share} of the fee estimated under the public grid, is paid when a quote is accepted, and is credited against the final fee. The remaining ${rest} is due only if the refund arrives.`,
       estimated: "Estimated recoverable amount",
       commission: "Estimated fee (public grid)",
       upfront: (share) => `Upfront payment: ${share} of the estimated fee`,
       balance: "Balance, due on success only",
       example:
-        "On success, the total you pay is the public-grid fee: the upfront payment adds nothing, it brings part of the payment forward.",
+        "Once the final fee reaches the amount of the upfront payment, the total you pay is the public-grid fee: the upfront payment adds nothing, it brings part of the payment forward.",
       conflict:
-        "With an upfront payment, we are partly paid before knowing whether the claim will succeed. We could be tempted to label a claim “complex” when it is not, or to take on a fragile one.",
+        "With an upfront payment, we collect an amount before knowing whether the claim will succeed. We could be tempted to label a claim “complex” when it is not, or to take on a fragile one.",
       counter: (rest) =>
-        `The upfront payment is not added to the price: ${rest} of the fee still hangs on success. And the classification of your claim is given to you in writing, with a quote, before any payment: you can decline it and owe nothing.`,
+        `The upfront payment is not added to the price: ${rest} of the estimated fee remains contingent on success. And the classification of your claim is given to you in writing, with a quote, before any payment: you can decline it and owe nothing.`,
       failure: "Treatment of the upfront payment if the claim fails:",
       pending: "[TREATMENT OF THE UPFRONT PAYMENT ON FAILURE TO BE COMPLETED]",
       link: "The full process for a complex claim",

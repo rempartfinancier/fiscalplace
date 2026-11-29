@@ -187,7 +187,7 @@ const copy: Localized<PricingCopy> = {
     },
     grid: {
       kicker: "Commission au succès",
-      title: "Une commission uniquement si l'argent revient",
+      title: "Sur un dossier standard, une commission uniquement si l'argent revient",
       lede: "Nous sommes payés en pourcentage du trop-perçu effectivement récupéré, selon un barème dégressif par tranches. Sur un dossier standard : pas de récupération, pas de commission.",
       tableCaption: "Barème de la commission au succès",
       colBracket: "Tranche du montant récupéré",
@@ -205,7 +205,7 @@ const copy: Localized<PricingCopy> = {
         `Quel que soit le montant récupéré, la commission d'un dossier ne dépasse jamais ${cap}. Au-delà d'un certain volume, notre travail n'augmente plus vraiment — votre facture non plus.`,
       instTitle: (threshold) => `Au-delà de ${threshold} récupérés : sur devis`,
       instText:
-        "Pour les volumes institutionnels et les family offices, une tarification volume remplace la grille. Avec celui des dossiers spécifiques, calculé sur la grille de cette page, c'est le seul devis qui existe chez nous — et il est écrit, chiffré et comparable, comme cette page.",
+        "Pour les volumes institutionnels et les family offices, une tarification volume remplace la grille. Ce devis et celui des dossiers spécifiques, calculé sur la grille de cette page, sont les seuls que nous établissons : écrits, chiffrés et comparables, comme cette page.",
       nwnfBadge: "No win, no fee",
       nwnfTitle: "Dossier standard échoué : facture à zéro. Vraiment zéro.",
       nwnfText:
@@ -300,7 +300,7 @@ const copy: Localized<PricingCopy> = {
         {
           question: "Quand suis-je prélevé ?",
           answer:
-            "Jamais d'avance sur un dossier de récupération standard. L'administration étrangère vous rembourse directement, sur votre compte ; une fois le remboursement encaissé, nous émettons la facture (commission et débours éventuels). Vous payez donc toujours après avoir reçu l'argent. Se règlent avant : les forfaits à l'unité et l'abonnement, à la commande, et le précompte des dossiers spécifiques, à l'acceptation du devis.",
+            "Jamais d'avance sur un dossier de récupération standard. L'administration étrangère vous rembourse directement, sur votre compte ; une fois le remboursement encaissé, nous émettons la facture (commission et débours éventuels). Sur un dossier standard, vous payez donc toujours après avoir reçu l'argent. Se règlent en revanche à l'avance : les forfaits à l'unité et l'abonnement, à la commande, et le précompte des dossiers spécifiques, à l'acceptation du devis.",
         },
         {
           question: "Plusieurs pays, est-ce plusieurs dossiers ?",
@@ -319,7 +319,7 @@ const copy: Localized<PricingCopy> = {
         {
           question: "Puis-je annuler un dossier en cours ?",
           answer:
-            "Avant le dépôt de la demande : oui, à tout moment, sans frais ni justification. Après le dépôt, vous pouvez révoquer notre mandat ; si le remboursement issu de la demande que nous avons déposée vous parvient ensuite, la commission de la grille reste due — c'est la contrepartie d'un travail payé uniquement au succès. Ces règles valent pour un dossier standard ; les dossiers spécifiques, pour lesquels un précompte a été versé, sont traités sur leur page.",
+            "Avant le dépôt de la demande : oui, à tout moment, sans frais ni justification. Après le dépôt, vous pouvez révoquer notre mandat ; si le remboursement issu de la demande que nous avons déposée vous parvient ensuite, la commission de la grille reste due — c'est la contrepartie d'un travail payé uniquement au succès. Ces règles valent pour un dossier standard ; les dossiers spécifiques, pour lesquels un précompte a été versé, sont régis par les conditions générales de vente.",
         },
         {
           question: "La grille peut-elle changer après ma signature ?",
@@ -353,7 +353,7 @@ const copy: Localized<PricingCopy> = {
     },
     grid: {
       kicker: "Success fee",
-      title: "A fee only when the money comes back",
+      title: "On a standard claim, a fee only when the money comes back",
       lede: "We are paid a percentage of the over-withholding actually recovered, on a degressive bracket scale. On a standard claim: no recovery, no fee.",
       tableCaption: "Success-fee scale",
       colBracket: "Bracket of the recovered amount",
@@ -371,7 +371,7 @@ const copy: Localized<PricingCopy> = {
         `Whatever the recovered amount, the fee on a single claim never exceeds ${cap}. Past a certain size, our work stops growing — and so does your invoice.`,
       instTitle: (threshold) => `Above ${threshold} recovered: individual quote`,
       instText:
-        "For institutional volumes and family offices, volume pricing replaces the grid. Together with the quote for complex claims, which is computed on this page's grid, it is the only quote we ever issue — and it comes written, itemised and comparable, like this page.",
+        "For institutional volumes and family offices, volume pricing replaces the grid. This quote and the one for complex claims, which is computed on this page's grid, are the only quotes we issue: written, itemised and comparable, like this page.",
       nwnfBadge: "No win, no fee",
       nwnfTitle: "Failed standard claim: a zero invoice. Actually zero.",
       nwnfText:
@@ -466,7 +466,7 @@ const copy: Localized<PricingCopy> = {
         {
           question: "When am I charged?",
           answer:
-            "Never upfront on a standard recovery claim. The foreign administration refunds you directly, to your own account; once the refund has landed, we issue the invoice (fee plus any disbursements). You always pay after receiving the money. Paid earlier: one-off fixed services and the subscription, at order, and the upfront payment on complex claims, when the quote is accepted.",
+            "Never upfront on a standard recovery claim. The foreign administration refunds you directly, to your own account; once the refund has landed, we issue the invoice (fee plus any disbursements). On a standard claim, you always pay after receiving the money. Paid in advance, by contrast: one-off fixed services and the subscription, at order, and the upfront payment on complex claims, when the quote is accepted.",
         },
         {
           question: "Do several countries mean several claims?",
@@ -485,7 +485,7 @@ const copy: Localized<PricingCopy> = {
         {
           question: "Can I cancel a claim in progress?",
           answer:
-            "Before the application is filed: yes, at any time, free of charge and without justification. After filing, you can revoke our mandate at any time; if the refund resulting from the application we filed later reaches you, the grid fee remains due — the counterpart of work paid only on success. These rules apply to a standard claim; complex claims, where an upfront payment has been made, are covered on their own page.",
+            "Before the application is filed: yes, at any time, free of charge and without justification. After filing, you can revoke our mandate at any time; if the refund resulting from the application we filed later reaches you, the grid fee remains due — the counterpart of work paid only on success. These rules apply to a standard claim; complex claims, where an upfront payment has been made, are governed by the terms of sale.",
         },
         {
           question: "Can the grid change after I sign?",

@@ -93,7 +93,7 @@ interface SpecificCopy {
   example: {
     kicker: string;
     title: string;
-    lede: string;
+    lede: (estimated: string) => string;
     quoteTitle: string;
     estimated: string;
     tierLine: (from: string, to: string, rate: string) => string;
@@ -145,17 +145,17 @@ const copy: Localized<SpecificCopy> = {
       kicker: "Dossiers spécifiques",
       h1: "Sociétés, structures, cas hors parcours standard : notre façon de travailler, et ce qu'elle coûte.",
       sub: (v) =>
-        `Certains dossiers doivent être étudiés avant de pouvoir être déposés. Pour ceux-là, nous demandons un précompte de commission : ${v.share} de la commission estimée, versés avant le début du travail et déduits de la commission finale. Les ${v.rest} restants ne sont dus qu'au succès. Les dossiers standard ne changent pas : rien n'y est demandé d'avance.`,
+        `Certains dossiers doivent être étudiés avant de pouvoir être déposés. Pour ceux-là, nous demandons un précompte de commission : ${v.share} de la commission estimée, versés avant le début du travail et déduits de la commission finale. Le reste de la commission n'est dû qu'au succès. Les dossiers standard ne changent pas : rien n'y est demandé d'avance.`,
       cta: "Décrire mon dossier",
       trust: "Aucun paiement sans devis accepté · Tarifs publics · FR / EN",
       tileUpfront: "de la commission estimée, demandés avant le début du travail",
       tileBalance: "de la commission estimée, dus seulement si l'argent revient",
-      tileExtra: "de supplément en cas de succès : le précompte est déduit de la commission",
+      tileExtra: "dû tant que vous n'avez pas accepté un devis écrit",
     },
     who: {
       kicker: "Pour qui",
       title: "À qui cette page s'adresse-t-elle ?",
-      lede: "Aux détenteurs dont le dossier ne peut pas suivre notre parcours standard tel quel. Le point commun de ces dossiers : il faut un travail d'analyse avant de savoir si une demande de remboursement est recevable, à quel titre, et auprès de qui.",
+      lede: "Aux détenteurs dont le dossier ne peut pas suivre notre parcours standard tel quel. Le point commun de ces dossiers : il faut un travail préalable, sur pièces, avant de savoir si une demande de remboursement peut être déposée, et auprès de quelle administration.",
       cards: [
         {
           title: "Les titres sont détenus par une société",
@@ -193,7 +193,7 @@ const copy: Localized<SpecificCopy> = {
         },
         {
           title: "Nous vous répondons par écrit",
-          body: "Trois réponses sont possibles. Votre dossier relève du parcours standard, et rien n'est à avancer. Il s'agit d'un dossier spécifique, et nous vous adressons un devis. Ou nous ne savons pas le traiter, et nous vous le disons.",
+          body: "Trois réponses sont possibles. Votre dossier relève du parcours standard, et rien n'est à avancer. Il s'agit d'un dossier spécifique, et nous vous adressons un devis. Ou nous ne sommes pas en mesure de le traiter, et nous vous le disons.",
         },
         {
           title: "Vous acceptez le devis et versez le précompte",
@@ -201,11 +201,11 @@ const copy: Localized<SpecificCopy> = {
         },
         {
           title: "Nous menons l'étude préalable",
-          body: "Elle se fait sur pièces : documents de la société ou de la structure, attestations de résidence fiscale, relevés du dépositaire. Elle établit qui peut demander le remboursement, sur quel fondement, auprès de quelle administration et avec quelles pièces.",
+          body: "Elle se fait sur pièces : documents de la société ou de la structure, attestations de résidence fiscale, relevés du dépositaire. Elle sert à réunir et à vérifier ce que l'administration du pays source exige pour instruire la demande : qui la présente, sur quel formulaire, avec quelles pièces.",
         },
         {
           title: "Nous déposons et suivons la demande",
-          body: "Formulaires, dépôt, relances, réponses aux demandes de pièces : le suivi est le même que pour un dossier standard, et vous le suivez de la même manière.",
+          body: "Formulaires, dépôt, relances, réponses aux demandes de pièces : le suivi est le même que pour un dossier standard.",
         },
         {
           title: "Le remboursement arrive, nous facturons le solde",
@@ -219,7 +219,7 @@ const copy: Localized<SpecificCopy> = {
     covers: {
       kicker: "Précompte",
       title: "Que couvre le précompte de commission ?",
-      lede: "Le travail qui précède le dépôt. Sur un dossier standard, ce travail est assez court pour que nous en supportions seuls le risque. Sur un dossier spécifique, il représente une analyse importante, menée avant même de savoir si la demande est recevable : nous vous demandons d'en porter une partie avec nous.",
+      lede: "Le travail qui précède le dépôt. Sur un dossier standard, ce travail est assez court pour que nous en supportions seuls le risque. Sur un dossier spécifique, il représente une analyse importante, menée avant même de savoir si la demande est recevable : le précompte en finance une partie.",
       isLabel: "Ce qu'il est",
       isItems: (v) => [
         `Une avance sur notre commission : ${v.share} de la commission estimée, calculée avec la grille publique.`,
@@ -228,7 +228,7 @@ const copy: Localized<SpecificCopy> = {
       ],
       isNotLabel: "Ce qu'il n'est pas",
       isNotItems: [
-        "Un supplément : en cas de succès, le total payé reste celui de la grille publique.",
+        "Un supplément : dès que la commission finale atteint le montant du précompte, le total payé est celui de la grille publique.",
         "Le prix d'une consultation fiscale ou d'un avis écrit sur votre situation.",
         "Une garantie de résultat : la décision appartient à l'administration étrangère.",
         "Une provision pour débours : traductions certifiées, apostilles et autres frais de tiers restent refacturés à prix coûtant, à part.",
@@ -237,7 +237,8 @@ const copy: Localized<SpecificCopy> = {
     example: {
       kicker: "Exemple chiffré",
       title: "Combien coûte un dossier spécifique ?",
-      lede: "Prenons un dossier dont le montant récupérable est estimé à l'ouverture. Les chiffres ci-dessous sortent de la même fonction de calcul que la grille publique : rien n'est arrondi à notre avantage.",
+      lede: (estimated) =>
+        `Prenons un dossier dont le montant récupérable est estimé à ${estimated} à l'ouverture. Les chiffres ci-dessous sortent de la même fonction de calcul que la grille publique : rien n'est arrondi à notre avantage.`,
       quoteTitle: "Ce que dit le devis",
       estimated: "Montant récupérable estimé",
       tierLine: (from, to, rate) => `Tranche ${from} → ${to} × ${rate}`,
@@ -263,7 +264,7 @@ const copy: Localized<SpecificCopy> = {
     limits: {
       kicker: "Limites",
       title: "Quelles sont les limites à connaître avant de nous écrire ?",
-      lede: "Un précompte change la répartition du risque entre vous et nous. Mieux vaut le lire ici que le découvrir dans un devis.",
+      lede: "Avec un précompte, vous versez une somme avant de connaître l'issue de la demande. Mieux vaut en lire les limites ici que les découvrir dans un devis.",
       pendingBadge: "Règle applicable",
       items: [
         {
@@ -284,13 +285,13 @@ const copy: Localized<SpecificCopy> = {
             "[SORT DE L'EXCÉDENT SI LA COMMISSION FINALE EST INFÉRIEURE AU PRÉCOMPTE VERSÉ À COMPLÉTER]",
         },
         {
-          title: "Le règlement du précompte",
+          title: "Comment se règle le précompte ?",
           body: "Le précompte se règle à l'acceptation du devis, avant le début de l'étude.",
           placeholder:
             "[MODE DE RÈGLEMENT, RÉGIME DE TVA ET CONDITIONS DE RÉTRACTATION DU PRÉCOMPTE À COMPLÉTER]",
         },
         {
-          title: "Les délais ne sont pas plus courts",
+          title: "Le précompte ne raccourcit pas les délais",
           body: "Une société ou une structure appelle souvent davantage de pièces qu'un particulier, et certaines administrations mettent plus de douze mois à répondre. Le précompte finance l'étude ; il n'accélère pas l'instruction.",
         },
       ],
@@ -311,15 +312,15 @@ const copy: Localized<SpecificCopy> = {
           question:
             "Pourquoi demander un précompte alors que vos dossiers standard sont payés uniquement au succès ?",
           answer:
-            "Parce que le travail n'est pas le même. Un dossier standard se prépare vite, et nous acceptons d'en supporter seuls le risque. Un dossier spécifique demande une étude sur pièces avant même de savoir si une demande est recevable. Le précompte partage ce risque ; il ne s'ajoute pas à la commission, il en est déduit.",
+            "Parce que le travail n'est pas le même. Un dossier standard se prépare vite, et nous en supportons seuls le risque. Un dossier spécifique demande une étude sur pièces avant même de savoir si une demande est recevable. Le précompte finance une partie de cette étude ; il ne s'ajoute pas à la commission, il en est déduit.",
         },
         {
           question: "Combien coûte un dossier spécifique au total ?",
-          answer: `En cas de succès, le même prix qu'un dossier standard : la commission de la grille publique, calculée sur le montant effectivement récupéré. Seul le calendrier change. Pour ${v.estimated} estimés, la commission estimée est de ${v.commission} : ${v.upfront} sont versés à l'acceptation du devis, et le solde n'est dû qu'après le remboursement. Au-delà de ${v.threshold} récupérés, la commission est fixée par devis, et le précompte représente la même part de cette commission.`,
+          answer: `Dès que la commission finale atteint le montant du précompte, le même prix qu'un dossier standard : la commission de la grille publique, calculée sur le montant effectivement récupéré. Ce qui change, c'est le moment du paiement. Pour ${v.estimated} estimés, la commission estimée est de ${v.commission} : ${v.upfront} sont versés à l'acceptation du devis, et le solde n'est dû qu'après le remboursement. Au-delà de ${v.threshold} récupérés, la commission est fixée par devis, et le précompte représente la même part de cette commission. Si la récupération est faible au point que la commission finale passe sous le précompte : [SORT DE L'EXCÉDENT SI LA COMMISSION FINALE EST INFÉRIEURE AU PRÉCOMPTE VERSÉ À COMPLÉTER]`,
         },
         {
           question: "Le précompte est-il remboursé si la demande échoue ?",
-          answer: `[SORT DU PRÉCOMPTE EN CAS D'ÉCHEC À COMPLÉTER] Ce qui est acquis : le solde, soit ${v.rest} de la commission estimée, n'est dû qu'en cas de remboursement, et la règle applicable au précompte figure dans le devis que vous acceptez avant tout paiement.`,
+          answer: `[SORT DU PRÉCOMPTE EN CAS D'ÉCHEC À COMPLÉTER] Ce qui est acquis : le solde, c'est-à-dire la commission finale moins le précompte, n'est dû qu'en cas de remboursement, et la règle applicable au précompte figure dans le devis que vous acceptez avant tout paiement.`,
         },
         {
           question: "Comment savoir si mon dossier est standard ou spécifique ?",
@@ -347,7 +348,7 @@ const copy: Localized<SpecificCopy> = {
       kicker: "À retenir",
       title: "L'essentiel avant de décider",
       body: (v) => [
-        `Un dossier spécifique coûte, en cas de succès, la même commission qu'un dossier standard. La différence tient au calendrier : ${v.share} de la commission estimée sont versés avant l'étude, le reste après le remboursement.`,
+        `Un dossier spécifique suit la même grille qu'un dossier standard. Ce qui change, c'est le moment du paiement : ${v.share} de la commission estimée sont versés avant l'étude, le reste après le remboursement. Le sort du précompte en cas d'échec figure dans votre devis.`,
         "Attendre a aussi un coût : chaque pays source fixe un délai au-delà duquel le trop-perçu n'est plus réclamable, et les années les plus anciennes sortent du délai les premières.",
         "La suite logique : relire la grille qui sert de base au calcul, puis décrire votre dossier. Nous vous dirons par écrit dans quel cas vous vous trouvez.",
       ],
@@ -359,22 +360,22 @@ const copy: Localized<SpecificCopy> = {
   en: {
     metaTitle: "Complex claims: companies, holding structures, non-standard cases",
     metaDescription:
-      "Company, holding structure or a case outside the standard route: preliminary review, upfront payment on the fee, balance due on success. The process, the worked cost and the limits, before you write to us.",
+      "Company, holding structure or a case outside the standard route: preliminary review, upfront payment towards the fee, balance due on success. The process, the worked cost and the limits, before you write to us.",
     hero: {
       kicker: "Complex claims",
       h1: "Companies, holding structures, non-standard cases: how we work, and what it costs.",
       sub: (v) =>
-        `Some claims have to be reviewed before they can be filed. For those, we ask for an upfront payment on our fee: ${v.share} of the estimated fee, paid before the work starts and credited against the final fee. The remaining ${v.rest} is due on success only. Standard claims do not change: nothing is asked upfront on them.`,
+        `Some claims have to be reviewed before they can be filed. For those, we ask for an upfront payment towards our fee: ${v.share} of the estimated fee, paid before the work starts and credited against the final fee. The rest of the fee is due on success only. Standard claims do not change: nothing is asked upfront on them.`,
       cta: "Describe my case",
       trust: "No payment without an accepted quote · Public pricing · FR / EN",
       tileUpfront: "of the estimated fee, asked before the work starts",
       tileBalance: "of the estimated fee, due only if the money comes back",
-      tileExtra: "extra on success: the upfront payment is credited against the fee",
+      tileExtra: "due until you have accepted a written quote",
     },
     who: {
       kicker: "Who it is for",
       title: "Who is this page for?",
-      lede: "Holders whose claim cannot go through our standard route as it stands. What these cases have in common: analysis is needed before anyone can say whether a refund claim is admissible, on what basis, and with which administration.",
+      lede: "Holders whose claim cannot go through our standard route as it stands. What these cases have in common: preliminary work on documents is needed before anyone can say whether a refund claim can be filed, and with which administration.",
       cards: [
         {
           title: "The shares are held by a company",
@@ -419,11 +420,11 @@ const copy: Localized<SpecificCopy> = {
         },
         {
           title: "We carry out the preliminary review",
-          body: "It is done on documents: the company's or structure's papers, certificates of tax residence, custodian statements. It establishes who can claim the refund, on what basis, with which administration and with which documents.",
+          body: "It is done on documents: the company's or structure's papers, certificates of tax residence, custodian statements. Its purpose is to gather and check what the source country's administration requires to process the claim: who files it, on which form, with which documents.",
         },
         {
           title: "We file and follow the claim",
-          body: "Forms, filing, follow-ups, answers to requests for documents: the follow-up is the same as for a standard claim, and you track it the same way.",
+          body: "Forms, filing, follow-ups, answers to requests for documents: the follow-up is the same as for a standard claim.",
         },
         {
           title: "The refund lands, we invoice the balance",
@@ -437,7 +438,7 @@ const copy: Localized<SpecificCopy> = {
     covers: {
       kicker: "Upfront payment",
       title: "What does the upfront payment cover?",
-      lede: "The work that comes before filing. On a standard claim that work is short enough for us to carry the risk alone. On a complex claim it is a substantial piece of analysis, done before anyone knows whether the claim is admissible: we ask you to carry part of it with us.",
+      lede: "The work that comes before filing. On a standard claim that work is short enough for us to carry the risk alone. On a complex claim it is a substantial piece of analysis, done before anyone knows whether the claim is admissible: the upfront payment funds part of it.",
       isLabel: "What it is",
       isItems: (v) => [
         `An advance on our fee: ${v.share} of the estimated fee, computed with the public grid.`,
@@ -446,7 +447,7 @@ const copy: Localized<SpecificCopy> = {
       ],
       isNotLabel: "What it is not",
       isNotItems: [
-        "A surcharge: on success, the total you pay is still the public-grid fee.",
+        "A surcharge: once the final fee reaches the amount of the upfront payment, the total you pay is the public-grid fee.",
         "The price of a tax consultation or of a written opinion on your situation.",
         "A guarantee of outcome: the decision belongs to the foreign administration.",
         "A retainer for disbursements: certified translations, apostilles and other third-party costs are still passed on at cost, separately.",
@@ -455,7 +456,8 @@ const copy: Localized<SpecificCopy> = {
     example: {
       kicker: "Worked example",
       title: "How much does a complex claim cost?",
-      lede: "Take a claim whose recoverable amount is estimated when it is opened. The figures below come from the same calculation as the public grid: nothing is rounded in our favour.",
+      lede: (estimated) =>
+        `Take a claim whose recoverable amount is estimated at ${estimated} when it is opened. The figures below come from the same calculation as the public grid: nothing is rounded in our favour.`,
       quoteTitle: "What the quote says",
       estimated: "Estimated recoverable amount",
       tierLine: (from, to, rate) => `Tranche ${from} → ${to} × ${rate}`,
@@ -481,7 +483,7 @@ const copy: Localized<SpecificCopy> = {
     limits: {
       kicker: "Limits",
       title: "What should you know before writing to us?",
-      lede: "An upfront payment changes how risk is shared between you and us. Better to read it here than to find it in a quote.",
+      lede: "With an upfront payment, you pay an amount before the outcome of the claim is known. Better to read the limits here than to find them in a quote.",
       pendingBadge: "Applicable rule",
       items: [
         {
@@ -502,13 +504,13 @@ const copy: Localized<SpecificCopy> = {
             "[TREATMENT OF THE EXCESS IF THE FINAL FEE IS LOWER THAN THE UPFRONT PAYMENT MADE TO BE COMPLETED]",
         },
         {
-          title: "How the upfront payment is made",
+          title: "How is the upfront payment made?",
           body: "The upfront payment is made when the quote is accepted, before the review starts.",
           placeholder:
             "[PAYMENT METHOD, VAT TREATMENT AND WITHDRAWAL TERMS FOR THE UPFRONT PAYMENT TO BE COMPLETED]",
         },
         {
-          title: "Timelines are no shorter",
+          title: "The upfront payment does not shorten timelines",
           body: "A company or a structure often calls for more documents than an individual, and some administrations take more than twelve months to answer. The upfront payment funds the review; it does not speed up processing.",
         },
       ],
@@ -529,15 +531,15 @@ const copy: Localized<SpecificCopy> = {
           question:
             "Why ask for an upfront payment when your standard claims are paid on success only?",
           answer:
-            "Because the work is not the same. A standard claim is quick to prepare, and we accept carrying the risk alone. A complex claim needs a review on documents before anyone knows whether a claim is admissible. The upfront payment shares that risk; it is not added to the fee, it is credited against it.",
+            "Because the work is not the same. A standard claim is quick to prepare, and we carry the risk alone. A complex claim needs a review on documents before anyone knows whether a claim is admissible. The upfront payment funds part of that review; it is not added to the fee, it is credited against it.",
         },
         {
           question: "How much does a complex claim cost in total?",
-          answer: `On success, the same price as a standard claim: the public-grid fee, computed on the amount actually recovered. Only the timing changes. For ${v.estimated} estimated, the estimated fee is ${v.commission}: ${v.upfront} is paid when the quote is accepted, and the balance is due only after the refund. Above ${v.threshold} recovered, the fee is set by quote, and the upfront payment is the same share of that fee.`,
+          answer: `Once the final fee reaches the amount of the upfront payment, the same price as a standard claim: the public-grid fee, computed on the amount actually recovered. What changes is when you pay. For ${v.estimated} estimated, the estimated fee is ${v.commission}: ${v.upfront} is paid when the quote is accepted, and the balance is due only after the refund. Above ${v.threshold} recovered, the fee is set by quote, and the upfront payment is the same share of that fee. If the recovery is so low that the final fee falls below the upfront payment: [TREATMENT OF THE EXCESS IF THE FINAL FEE IS LOWER THAN THE UPFRONT PAYMENT MADE TO BE COMPLETED]`,
         },
         {
           question: "Is the upfront payment refunded if the claim fails?",
-          answer: `[TREATMENT OF THE UPFRONT PAYMENT ON FAILURE TO BE COMPLETED] What is settled: the balance, ${v.rest} of the estimated fee, is due only if a refund is paid, and the rule that applies to the upfront payment is written in the quote you accept before any payment.`,
+          answer: `[TREATMENT OF THE UPFRONT PAYMENT ON FAILURE TO BE COMPLETED] What is settled: the balance, meaning the final fee less the upfront payment, is due only if a refund is paid, and the rule that applies to the upfront payment is written in the quote you accept before any payment.`,
         },
         {
           question: "How do I know whether my claim is standard or complex?",
@@ -565,8 +567,8 @@ const copy: Localized<SpecificCopy> = {
       kicker: "Key points",
       title: "What to remember before deciding",
       body: (v) => [
-        `On success, a complex claim costs the same fee as a standard claim. The difference is timing: ${v.share} of the estimated fee is paid before the review, the rest after the refund.`,
-        "Waiting has a cost too: each source country sets a deadline after which over-withheld tax can no longer be claimed, and the oldest years fall out of time first.",
+        `A complex claim follows the same grid as a standard claim. What changes is when you pay: ${v.share} of the estimated fee is paid before the review, the rest after the refund. What happens to the upfront payment on failure is written in your quote.`,
+        "Waiting has a cost too: each source country sets a deadline after which over-withheld tax can no longer be claimed, and the oldest years become time-barred first.",
         "The logical next step: reread the grid the calculation is based on, then describe your case. We will tell you in writing which situation you are in.",
       ],
       pricingLink: "The full pricing grid",
@@ -782,7 +784,7 @@ export default function Page({ locale }: { locale: Locale }) {
           <SectionHeading
             kicker={t.example.kicker}
             title={t.example.title}
-            lede={t.example.lede}
+            lede={t.example.lede(v.estimated)}
           />
           <div className="mt-8 max-w-2xl rounded-[6px] border border-rule bg-white p-5 sm:p-6">
             <p className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-mine">
