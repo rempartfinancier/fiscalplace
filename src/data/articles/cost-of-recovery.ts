@@ -1,7 +1,12 @@
 import { formatCurrency, formatPercent, type Locale } from "@/lib/i18n";
 import { articleHref, countryHref, href } from "@/lib/routes";
 import { getCountryById, recoveryGap, treatyRateFor } from "@/data/countries";
-import { PRICING, computeCommission } from "@/config/pricing";
+import {
+  PRICING,
+  SPECIFIC_CASE_EXAMPLE_ESTIMATE,
+  computeCommission,
+  computeUpfront,
+} from "@/config/pricing";
 import type { Article, ArticleBlock } from "./types";
 
 /**
@@ -22,6 +27,9 @@ const pct = (rate: number, locale: Locale) => formatPercent(rate, locale, 3);
 const pct1 = (rate: number, locale: Locale) => formatPercent(rate, locale, 1);
 
 const [tier1, tier2, tier3, tier4] = PRICING.successFeeTiers;
+
+/** Hybrid model (specific cases): upfront share of the estimated commission — computed, never restated. */
+const specificQuote = computeUpfront(SPECIFIC_CASE_EXAMPLE_ESTIMATE);
 
 /** Worked examples shown in the fee table — computed, never restated. */
 const EXAMPLE_AMOUNTS = [1_115, 2_840, 30_000, 100_000];
@@ -60,7 +68,7 @@ const W8BEN_SLUG = { fr: "w-8ben-mode-demploi", en: "w-8ben-explained" } as cons
 const frContent: ArticleBlock[] = [
   {
     type: "p",
-    text: `Réponse directe : trois modèles coexistent sur ce marché. La commission au succès — souvent entre 15 et 35 % du montant récupéré, presque jamais affichée publiquement —, le forfait par démarche, et la facturation au temps passé des avocats fiscalistes. Chez FiscalPlace, la grille est publique : commission dégressive et **marginale par tranche**, de ${pct(tier1.rate, "fr")} à ${pct(tier4.rate, "fr")}, plancher de ${eur(PRICING.floorFee, "fr")}, plafond de ${eur(PRICING.capFee, "fr")} — et rien du tout si la récupération échoue. Le détail, avec quatre exemples calculés, suit.`,
+    text: `Réponse directe : trois modèles coexistent sur ce marché. La commission au succès — souvent entre 15 et 35 % du montant récupéré, presque jamais affichée publiquement —, le forfait par démarche, et la facturation au temps passé des avocats fiscalistes. Chez FiscalPlace, la grille est publique : commission dégressive et **marginale par tranche**, de ${pct(tier1.rate, "fr")} à ${pct(tier4.rate, "fr")}, plancher de ${eur(PRICING.floorFee, "fr")}, plafond de ${eur(PRICING.capFee, "fr")} — et rien du tout si la récupération d'un dossier standard échoue. Les dossiers spécifiques (sociétés, structures) suivent la même grille, avec un précompte de commission expliqué plus bas. Le détail, avec quatre exemples calculés, suit.`,
   },
   {
     type: "p",
@@ -103,7 +111,7 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `Comment fonctionne notre grille : dégressive, marginale, publiée` },
   {
     type: "p",
-    text: `Notre commission au succès fonctionne comme le barème de l'impôt sur le revenu : chaque tranche du montant récupéré est facturée au taux de sa tranche — le taux d'une tranche supérieure ne s'applique jamais à l'ensemble. Et elle n'est due que sur les montants **effectivement récupérés** : dossier rejeté, prescription atteinte, administration qui ne répond pas — vous ne payez rien.`,
+    text: `Notre commission au succès fonctionne comme le barème de l'impôt sur le revenu : chaque tranche du montant récupéré est facturée au taux de sa tranche — le taux d'une tranche supérieure ne s'applique jamais à l'ensemble. Et elle n'est due que sur les montants **effectivement récupérés** : dossier rejeté, prescription atteinte, administration qui ne répond pas — sur un dossier standard, vous ne payez rien.`,
   },
   {
     type: "table",
@@ -122,11 +130,15 @@ const frContent: ArticleBlock[] = [
   {
     type: "ul",
     items: [
-      `**Plancher : ${eur(PRICING.floorFee, "fr")}** par dossier abouti — jamais facturé d'avance, jamais facturé en cas d'échec.`,
+      `**Plancher : ${eur(PRICING.floorFee, "fr")}** par dossier abouti — sur un dossier standard, jamais facturé d'avance, jamais facturé en cas d'échec.`,
       `**Plafond : ${eur(PRICING.capFee, "fr")}** par dossier, quel que soit le montant récupéré.`,
       `**Débours refacturés à prix coûtant** (attestations de dépositaires, visas de formulaires…), justificatifs à l'appui, sans marge.`,
       `**Au-delà de ${eur(PRICING.institutionalThreshold, "fr")} récupérés : devis institutionnel** — à cette échelle, le sur-mesure redevient légitime, et nous le disons plutôt que de l'habiller.`,
     ],
+  },
+  {
+    type: "p",
+    text: `**L'exception : les dossiers spécifiques.** Quand un dossier doit être étudié avant de pouvoir être déposé (société, structure de détention, situation hors parcours standard), nous demandons un précompte de commission : ${pct(PRICING.upfrontShare, "fr")} de la commission estimée avec cette même grille, versés à l'acceptation d'un devis et déduits de la commission finale. Pour ${eur(SPECIFIC_CASE_EXAMPLE_ESTIMATE, "fr")} de montant récupérable estimé, cela représente ${eur(specificQuote.upfront, "fr")} sur ${eur(specificQuote.estimatedCommission.fee, "fr")} de commission estimée ; le solde n'est dû qu'au succès. En cas de succès, le total payé reste celui de la grille. [La page consacrée aux dossiers spécifiques](${href("fr", "specificCases")}) décrit le déroulé et les limites de ce modèle.`,
   },
   {
     type: "p",
@@ -173,7 +185,7 @@ const frContent: ArticleBlock[] = [
     items: [
       `**Les minimums non affichés.** Un « 15 % au succès » assorti d'un minimum caché de plusieurs centaines d'euros absorbe l'intégralité d'une petite récupération. Le nôtre existe aussi — ${eur(PRICING.floorFee, "fr")} — mais il est publié, et le simulateur vous prévient avant tout engagement.`,
       `**Les débours gonflés.** Attestations de dépositaires, traductions, visas de formulaires : refacturés « avec frais de coordination », ils peuvent doubler. Exigez le prix coûtant, pièces justificatives à l'appui.`,
-      `**Les frais de dossier d'entrée.** Payés d'avance et conservés même si la demande échoue : c'est l'exact inverse d'un modèle au succès.`,
+      `**Les sommes demandées d'avance.** Frais de dossier, provision, acompte : demandez par écrit si la somme s'ajoute à la commission ou s'en déduit, et ce qu'elle devient si la demande échoue. Nous en demandons une nous aussi, sur les seuls dossiers spécifiques : un précompte de ${pct(PRICING.upfrontShare, "fr")} de la commission estimée, déduit de la commission finale.`,
       `**La définition du « succès ».** Commission sur le montant demandé ou sur le montant obtenu ? Avant ou après débours ? Chaque mot pèse au moment de la facture.`,
       `**Les clauses d'exclusivité pluriannuelles.** Certains mandats verrouillent toutes vos récupérations futures, pays et années confondus. Les nôtres se limitent aux dossiers que vous nous confiez.`,
     ],
@@ -182,7 +194,7 @@ const frContent: ArticleBlock[] = [
     type: "callout",
     tone: "warning",
     title: `La question qui démasque`,
-    text: `Demandez par écrit : « Quelle serait votre facture totale, débours compris, si vous récupérez ${eur(2_840, "fr")} ? » Chez nous, la réponse tient en une ligne : ${eur(Math.round(c2840.fee * 100) / 100, "fr")} (barème marginal), zéro si échec. Un prestataire sérieux sait répondre avec la même précision.`,
+    text: `Demandez par écrit : « Quelle serait votre facture totale, débours compris, si vous récupérez ${eur(2_840, "fr")} ? » Chez nous, pour un dossier standard, la réponse tient en une ligne : ${eur(Math.round(c2840.fee * 100) / 100, "fr")} (barème marginal), zéro si échec. Un prestataire sérieux sait répondre avec la même précision.`,
   },
   { type: "h2", text: `Combien coûte vraiment le do-it-yourself ?` },
   {
@@ -209,7 +221,7 @@ const frContent: ArticleBlock[] = [
     items: [
       {
         question: `Que payez-vous si la récupération échoue ?`,
-        answer: `Rien en honoraires : la commission n'existe que sur les montants effectivement récupérés, et le plancher de ${eur(PRICING.floorFee, "fr")} ne s'applique qu'aux dossiers aboutis. Seule exception, prévue au contrat : les débours facturés par des tiers (attestations de dépositaires, par exemple), refacturés à prix coûtant.`,
+        answer: `Sur un dossier standard, rien en honoraires : la commission n'existe que sur les montants effectivement récupérés, et le plancher de ${eur(PRICING.floorFee, "fr")} ne s'applique qu'aux dossiers aboutis. Seule exception, prévue au contrat : les débours facturés par des tiers (attestations de dépositaires, par exemple), refacturés à prix coûtant. Sur un dossier spécifique, un précompte de commission a été versé avant l'étude préalable : la page consacrée à ces dossiers en décrit les règles.`,
       },
       {
         question: `La commission porte-t-elle sur le montant demandé ou sur le montant récupéré ?`,
@@ -240,7 +252,7 @@ const frContent: ArticleBlock[] = [
 const enContent: ArticleBlock[] = [
   {
     type: "p",
-    text: `Straight answer: three models coexist in this market. The success fee — often between 15 and 35% of the amount recovered, almost never displayed publicly —, the fixed fee per filing, and the hourly billing of tax lawyers. At FiscalPlace the grid is public: a degressive, **marginal-by-tranche** success fee from ${pct(tier1.rate, "en")} down to ${pct(tier4.rate, "en")}, a ${eur(PRICING.floorFee, "en")} floor, a ${eur(PRICING.capFee, "en")} cap — and nothing at all if the recovery fails. The details, with four worked examples, follow.`,
+    text: `Straight answer: three models coexist in this market. The success fee — often between 15 and 35% of the amount recovered, almost never displayed publicly —, the fixed fee per filing, and the hourly billing of tax lawyers. At FiscalPlace the grid is public: a degressive, **marginal-by-tranche** success fee from ${pct(tier1.rate, "en")} down to ${pct(tier4.rate, "en")}, a ${eur(PRICING.floorFee, "en")} floor, a ${eur(PRICING.capFee, "en")} cap — and nothing at all if the recovery of a standard claim fails. Complex claims (companies, holding structures) follow the same grid, with an upfront payment on the fee explained further down. The details, with four worked examples, follow.`,
   },
   {
     type: "p",
@@ -283,7 +295,7 @@ const enContent: ArticleBlock[] = [
   { type: "h2", text: `How our grid works: degressive, marginal, published` },
   {
     type: "p",
-    text: `Our success fee works like income-tax brackets: each slice of the recovered amount is charged at its own tier's rate — a higher tier's rate never applies to the whole. And it is only due on amounts **actually recovered**: claim rejected, deadline expired, administration gone silent — you pay nothing.`,
+    text: `Our success fee works like income-tax brackets: each slice of the recovered amount is charged at its own tier's rate — a higher tier's rate never applies to the whole. And it is only due on amounts **actually recovered**: claim rejected, deadline expired, administration gone silent — on a standard claim, you pay nothing.`,
   },
   {
     type: "table",
@@ -302,11 +314,15 @@ const enContent: ArticleBlock[] = [
   {
     type: "ul",
     items: [
-      `**Floor: ${eur(PRICING.floorFee, "en")}** per successful claim — never charged upfront, never charged on failure.`,
+      `**Floor: ${eur(PRICING.floorFee, "en")}** per successful claim — on a standard claim, never charged upfront, never charged on failure.`,
       `**Cap: ${eur(PRICING.capFee, "en")}** per claim, whatever the recovery.`,
       `**Disbursements passed on at cost** (custodian confirmations, form certification fees…), receipts attached, no markup.`,
       `**Above ${eur(PRICING.institutionalThreshold, "en")} recovered: institutional quote** — at that scale bespoke pricing becomes legitimate again, and we say so rather than dressing it up.`,
     ],
+  },
+  {
+    type: "p",
+    text: `**The exception: complex claims.** When a claim has to be reviewed before it can be filed (a company, a holding structure, a situation outside the standard route), we ask for an upfront payment on our fee: ${pct(PRICING.upfrontShare, "en")} of the fee estimated with this same grid, paid when a quote is accepted and credited against the final fee. For ${eur(SPECIFIC_CASE_EXAMPLE_ESTIMATE, "en")} of estimated recoverable amount, that is ${eur(specificQuote.upfront, "en")} out of an estimated fee of ${eur(specificQuote.estimatedCommission.fee, "en")}; the balance is due on success only. On success, the total paid is still the grid fee. [The complex-claims page](${href("en", "specificCases")}) sets out the process and the limits of this model.`,
   },
   {
     type: "p",
@@ -353,7 +369,7 @@ const enContent: ArticleBlock[] = [
     items: [
       `**Undisclosed minimums.** A "15% success fee" paired with a hidden minimum of several hundred euros swallows a small recovery whole. Ours exists too — ${eur(PRICING.floorFee, "en")} — but it is published, and the simulator warns you before you commit to anything.`,
       `**Inflated disbursements.** Custodian confirmations, translations, form certifications: passed on "with coordination fees", they can double. Demand cost price, receipts attached.`,
-      `**Upfront file-opening fees.** Paid in advance and kept even if the claim fails: the exact opposite of a success-based model.`,
+      `**Amounts asked upfront.** File-opening fee, retainer, deposit: ask in writing whether the amount comes on top of the fee or is credited against it, and what happens to it if the claim fails. We ask for one too, on complex claims only: an upfront payment of ${pct(PRICING.upfrontShare, "en")} of the estimated fee, credited against the final fee.`,
       `**The definition of "success".** Fee on the amount claimed or the amount obtained? Before or after disbursements? Every word matters when the invoice arrives.`,
       `**Multi-year exclusivity clauses.** Some mandates lock in all your future recoveries, every country and every year. Ours are limited to the claims you actually entrust to us.`,
     ],
@@ -362,7 +378,7 @@ const enContent: ArticleBlock[] = [
     type: "callout",
     tone: "warning",
     title: `The question that unmasks`,
-    text: `Ask in writing: "What would your total invoice be, disbursements included, if you recover ${eur(2_840, "en")}?" Our answer fits on one line: ${eur(Math.round(c2840.fee * 100) / 100, "en")} (marginal scale), zero on failure. A serious provider can answer with the same precision.`,
+    text: `Ask in writing: "What would your total invoice be, disbursements included, if you recover ${eur(2_840, "en")}?" For a standard claim, our answer fits on one line: ${eur(Math.round(c2840.fee * 100) / 100, "en")} (marginal scale), zero on failure. A serious provider can answer with the same precision.`,
   },
   { type: "h2", text: `What does doing it yourself really cost?` },
   {
@@ -389,7 +405,7 @@ const enContent: ArticleBlock[] = [
     items: [
       {
         question: `What do you pay if the recovery fails?`,
-        answer: `Nothing in fees: the commission only exists on amounts actually recovered, and the ${eur(PRICING.floorFee, "en")} floor applies to successful claims only. The one contractual exception: disbursements charged by third parties (custodian confirmations, for instance), passed on at cost.`,
+        answer: `On a standard claim, nothing in fees: the commission only exists on amounts actually recovered, and the ${eur(PRICING.floorFee, "en")} floor applies to successful claims only. The one contractual exception: disbursements charged by third parties (custodian confirmations, for instance), passed on at cost. On a complex claim, an upfront payment on the fee was made before the preliminary review: the complex-claims page sets out its rules.`,
       },
       {
         question: `Is the fee computed on the amount claimed or the amount recovered?`,
@@ -432,7 +448,7 @@ export const costOfRecovery: Article = {
     fr: "Commission au succès, forfait ou facturation horaire : les trois modèles du marché, leurs fourchettes réelles, notre grille marginale avec quatre exemples calculés — et les coûts cachés à débusquer, do-it-yourself compris.",
     en: "Success fee, fixed fee or hourly billing: the market's three models, their real ranges, our marginal grid with four worked examples — and the hidden costs to hunt down, do-it-yourself included.",
   },
-  updated: "2025-03-11",
+  updated: "2026-11-29",
   readingMinutes: 9,
   content: { fr: frContent, en: enContent },
   relatedCountries: ["CH", "DE", "CA"],

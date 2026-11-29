@@ -119,7 +119,7 @@ const copy: Localized<WhiteLabelCopy> = {
         title: "Vous recommandez, nous opérons, vous suivez tout.",
         points: (pct) => [
           "Un lien de parrainage tracé, propre à votre cabinet : chaque client qui ouvre un dossier par ce lien vous est attribué automatiquement.",
-          `Rétrocession de ${pct} de la commission que nous encaissons effectivement sur les dossiers apportés. Pas de récupération, pas de commission — et donc pas de rétrocession.`,
+          `Rétrocession de ${pct} de la commission que nous encaissons effectivement sur les dossiers apportés. Sur un dossier standard, pas de récupération, pas de commission — et donc pas de rétrocession.`,
           "Reporting complet dans votre espace partenaire : dossiers apportés, statut de chaque demande, commissions encaissées, rétrocessions dues et versées.",
         ],
         note: "Aucun coût d'entrée, aucun engagement de volume.",
@@ -243,7 +243,7 @@ const copy: Localized<WhiteLabelCopy> = {
         title: "You recommend, we operate, you see everything.",
         points: (pct) => [
           "A tracked referral link, unique to your firm: every client who opens a claim through it is attributed to you automatically.",
-          `A rebate of ${pct} of the fee we actually collect on referred claims. No recovery, no fee — and therefore no rebate.`,
+          `A rebate of ${pct} of the fee we actually collect on referred claims. On a standard claim, no recovery, no fee — and therefore no rebate.`,
           "Full reporting in your partner area: referred claims, the status of each filing, fees collected, rebates due and paid.",
         ],
         note: "No entry cost, no volume commitment.",

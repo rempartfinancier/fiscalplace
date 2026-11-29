@@ -120,7 +120,7 @@ const frContent: ArticleBlock[] = [
       [`Suivi des prescriptions`, `À votre charge, pays par pays`, `Calculé et surveillé pour chaque dossier`],
       [`Relances et correspondance`, `À votre charge, dans la langue de l'administration`, `Prises en charge via le mandat`],
       [`Plusieurs pays`, `Effort multiplié : autres formulaires, autres règles`, `Même mandat, même processus`],
-      [`En cas d'échec`, `Temps perdu, pas d'autre coût`, `Ni commission ni honoraires — seuls d'éventuels débours tiers, à prix coûtant`],
+      [`En cas d'échec`, `Temps perdu, pas d'autre coût`, `Dossier standard : ni commission ni honoraires — seuls d'éventuels débours tiers, à prix coûtant`],
     ],
   },
   { type: "h2", text: `Les coûts cachés — des deux côtés` },
@@ -130,7 +130,7 @@ const frContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `**Côté délégation**, voici nos petites lignes, en gros caractères : les débours facturés par des tiers (une attestation de dépositaire payante, par exemple) sont refacturés **à prix coûtant**, jamais avec une marge ; la commission a un plancher de ${eur(PRICING.floorFee, "fr")} par dossier abouti et un plafond de ${eur(PRICING.capFee, "fr")} ; et vous restez responsable de l'exactitude des informations que vous nous transmettez. Rien d'autre — pas de frais d'entrée, pas d'abonnement obligatoire, [toute la grille est publique](${href("fr", "pricing")}).`,
+    text: `**Côté délégation**, voici nos petites lignes, en gros caractères : les débours facturés par des tiers (une attestation de dépositaire payante, par exemple) sont refacturés **à prix coûtant**, jamais avec une marge ; la commission a un plancher de ${eur(PRICING.floorFee, "fr")} par dossier abouti et un plafond de ${eur(PRICING.capFee, "fr")} ; et vous restez responsable de l'exactitude des informations que vous nous transmettez. Rien d'autre sur un dossier standard — pas de frais d'entrée, pas d'abonnement obligatoire, [toute la grille est publique](${href("fr", "pricing")}). Les dossiers spécifiques (sociétés, structures) donnent lieu à un [précompte de commission](${href("fr", "specificCases")}), déduit de la commission finale.`,
   },
   { type: "h2", text: `Quand le DIY gagne clairement : notre seuil des ~${DIY_FEE_THRESHOLD} €` },
   {
@@ -283,7 +283,7 @@ const enContent: ArticleBlock[] = [
       [`Deadline tracking`, `On you, country by country`, `Computed and monitored per claim`],
       [`Follow-ups and correspondence`, `On you, in the administration's language`, `Handled under the mandate`],
       [`Multiple countries`, `Effort multiplies: different forms, different rules`, `Same mandate, same process`],
-      [`If the claim fails`, `Time lost, no other cost`, `No fee of any kind — only third-party disbursements, at cost, where they arise`],
+      [`If the claim fails`, `Time lost, no other cost`, `Standard claim: no fee of any kind — only third-party disbursements, at cost, where they arise`],
     ],
   },
   { type: "h2", text: `The hidden costs — on both sides` },
@@ -293,7 +293,7 @@ const enContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `**On the delegation side**, here is our small print in large type: third-party disbursements (a custodian charging for its confirmation, say) are passed on **at cost**, never with a markup; the fee has a ${eur(PRICING.floorFee, "en")} floor per successful claim and a ${eur(PRICING.capFee, "en")} cap; and you remain responsible for the accuracy of the information you give us. Nothing else — no onboarding fee, no compulsory subscription, [the whole grid is public](${href("en", "pricing")}).`,
+    text: `**On the delegation side**, here is our small print in large type: third-party disbursements (a custodian charging for its confirmation, say) are passed on **at cost**, never with a markup; the fee has a ${eur(PRICING.floorFee, "en")} floor per successful claim and a ${eur(PRICING.capFee, "en")} cap; and you remain responsible for the accuracy of the information you give us. Nothing else on a standard claim — no onboarding fee, no compulsory subscription, [the whole grid is public](${href("en", "pricing")}). Complex claims (companies, holding structures) involve an [upfront payment on the fee](${href("en", "specificCases")}), credited against the final fee.`,
   },
   { type: "h2", text: `When DIY clearly wins: our ~€${DIY_FEE_THRESHOLD} threshold` },
   {

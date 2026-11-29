@@ -86,7 +86,7 @@ const frContent: ArticleBlock[] = [
     treatyRef: `Taux effectif : ${pct(commission.effectiveRate, "fr")}`,
     recoverLabel: `Net perçu si vous engagez la démarche`,
     recoverAmount: eur(commission.net, "fr"),
-    footnote: `Contre ${eur(0, "fr")} de net perçu si le dossier n'est jamais déposé et que le délai de prescription s'écoule. Commission au succès uniquement : ${eur(PRICING.floorFee, "fr")} minimum par dossier abouti, jamais facturée si rien n'est récupéré, plafonnée à ${eur(PRICING.capFee, "fr")}.`,
+    footnote: `Contre ${eur(0, "fr")} de net perçu si le dossier n'est jamais déposé et que le délai de prescription s'écoule. Dossier standard, commission au succès uniquement : ${eur(PRICING.floorFee, "fr")} minimum par dossier abouti, jamais facturée si rien n'est récupéré, plafonnée à ${eur(PRICING.capFee, "fr")}.`,
   },
   {
     type: "p",
@@ -121,7 +121,7 @@ const frContent: ArticleBlock[] = [
       },
       {
         question: `Que se passe-t-il si le dossier n'aboutit pas ?`,
-        answer: `Aucune commission n'est due : le principe « no win, no fee » s'applique intégralement. Le seul coût de l'inaction reste celui du trop-perçu qui, lui, continue de courir vers sa prescription pendant que vous hésitez.`,
+        answer: `Sur un dossier standard comme celui-ci, aucune commission n'est due : le principe « no win, no fee » s'applique intégralement. Le seul coût de l'inaction reste celui du trop-perçu qui, lui, continue de courir vers sa prescription pendant que vous hésitez.`,
       },
     ],
   },
@@ -180,7 +180,7 @@ const enContent: ArticleBlock[] = [
     treatyRef: `Effective rate: ${pct(commission.effectiveRate, "en")}`,
     recoverLabel: `Net proceeds if you file the claim`,
     recoverAmount: eur(commission.net, "en"),
-    footnote: `Versus ${eur(0, "en")} net if the file is never opened and the statute of limitations runs out. Success fee only: ${eur(PRICING.floorFee, "en")} minimum per successful file, never charged if nothing is recovered, capped at ${eur(PRICING.capFee, "en")}.`,
+    footnote: `Versus ${eur(0, "en")} net if the file is never opened and the statute of limitations runs out. Standard claim, success fee only: ${eur(PRICING.floorFee, "en")} minimum per successful file, never charged if nothing is recovered, capped at ${eur(PRICING.capFee, "en")}.`,
   },
   {
     type: "p",
@@ -215,7 +215,7 @@ const enContent: ArticleBlock[] = [
       },
       {
         question: `What happens if the file doesn't succeed?`,
-        answer: `No commission is due: the "no win, no fee" principle applies in full. The only real cost of inaction is the over-withholding itself, which keeps running toward its deadline while you hesitate.`,
+        answer: `On a standard claim like this one, no commission is due: the "no win, no fee" principle applies in full. The only real cost of inaction is the over-withholding itself, which keeps running toward its deadline while you hesitate.`,
       },
     ],
   },

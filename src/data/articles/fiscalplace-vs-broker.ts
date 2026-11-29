@@ -86,7 +86,7 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `Notre positionnement : le spécialiste des investisseurs en direct` },
   {
     type: "p",
-    text: `FiscalPlace est construit pour les particuliers et les petites structures qui investissent en direct : diagnostic self-service par le [simulateur](${href("fr", "simulator")}), [grille de commission 100 % publique](${href("fr", "pricing")}) — marginale par tranche, de ${topRate.fr} à ${bottomRate.fr} selon le montant récupéré, plancher ${eur(PRICING.floorFee, "fr")}, plafond ${eur(PRICING.capFee, "fr")} — et une règle sans exception : pas de récupération, pas de commission. Au-delà de ${eur(PRICING.institutionalThreshold, "fr")} récupérés, le dossier bascule sur devis : à ce niveau, vous ressemblez déjà à un client institutionnel, et nous vous le dirons.`,
+    text: `FiscalPlace est construit pour les particuliers et les petites structures qui investissent en direct : diagnostic self-service par le [simulateur](${href("fr", "simulator")}), [grille de commission 100 % publique](${href("fr", "pricing")}) — marginale par tranche, de ${topRate.fr} à ${bottomRate.fr} selon le montant récupéré, plancher ${eur(PRICING.floorFee, "fr")}, plafond ${eur(PRICING.capFee, "fr")} — et, sur un dossier standard, une règle simple : pas de récupération, pas de commission. Au-delà de ${eur(PRICING.institutionalThreshold, "fr")} récupérés, le dossier bascule sur devis : à ce niveau, vous ressemblez déjà à un client institutionnel, et nous vous le dirons.`,
   },
   {
     type: "p",
@@ -228,7 +228,7 @@ const enContent: ArticleBlock[] = [
   { type: "h2", text: `Our positioning: the direct investor's specialist` },
   {
     type: "p",
-    text: `FiscalPlace is built for individuals and small structures investing directly: self-service diagnosis through the [simulator](${href("en", "simulator")}), a [100% public fee grid](${href("en", "pricing")}) — marginal by tranche, from ${topRate.en} down to ${bottomRate.en} depending on the amount recovered, with a ${eur(PRICING.floorFee, "en")} floor and a ${eur(PRICING.capFee, "en")} cap — and one rule with no exceptions: no recovery, no fee. Above ${eur(PRICING.institutionalThreshold, "en")} recovered, the file moves to a bespoke quote: at that level you already look like an institutional client, and we will say so.`,
+    text: `FiscalPlace is built for individuals and small structures investing directly: self-service diagnosis through the [simulator](${href("en", "simulator")}), a [100% public fee grid](${href("en", "pricing")}) — marginal by tranche, from ${topRate.en} down to ${bottomRate.en} depending on the amount recovered, with a ${eur(PRICING.floorFee, "en")} floor and a ${eur(PRICING.capFee, "en")} cap — and, on a standard claim, one simple rule: no recovery, no fee. Above ${eur(PRICING.institutionalThreshold, "en")} recovered, the file moves to a bespoke quote: at that level you already look like an institutional client, and we will say so.`,
   },
   {
     type: "p",

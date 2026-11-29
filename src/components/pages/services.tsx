@@ -78,7 +78,7 @@ const copy: Localized<Copy> = {
     hero: {
       kicker: "Services",
       h1: "Nos services, à la carte ou de bout en bout",
-      lede: "Un seul métier : faire revenir l'argent sur-prélevé sur vos dividendes étrangers. Confiez-nous le dossier complet — payé uniquement au résultat — ou commandez la démarche précise qui vous manque, à prix fixe affiché.",
+      lede: "Un seul métier : faire revenir l'argent sur-prélevé sur vos dividendes étrangers. Confiez-nous le dossier complet — payé uniquement au résultat sur un dossier standard — ou commandez la démarche précise qui vous manque, à prix fixe affiché.",
     },
     flagship: {
       badge: "No win, no fee",
@@ -154,7 +154,7 @@ const copy: Localized<Copy> = {
       items: [
         {
           q: "Vous avez déjà été sur-prélevé sur des dividendes passés",
-          a: "C'est le dossier type de la récupération de A à Z : nous chiffrons le trop-perçu pays par pays, montons la demande et la suivons jusqu'au virement. Payé uniquement au résultat.",
+          a: "C'est le dossier type de la récupération de A à Z : nous chiffrons le trop-perçu pays par pays, montons la demande et la suivons jusqu'au virement. Sur un dossier standard, payé uniquement au résultat.",
           linkLabel: "Récupération de A à Z",
         },
         {
@@ -181,7 +181,7 @@ const copy: Localized<Copy> = {
     hero: {
       kicker: "Services",
       h1: "Our services, à la carte or end to end",
-      lede: "One job only: getting back the money over-withheld from your foreign dividends. Hand us the whole claim — paid only on results — or order the exact single task you need, at a posted fixed price.",
+      lede: "One job only: getting back the money over-withheld from your foreign dividends. Hand us the whole claim — paid only on results on a standard claim — or order the exact single task you need, at a posted fixed price.",
     },
     flagship: {
       badge: "No win, no fee",
@@ -257,7 +257,7 @@ const copy: Localized<Copy> = {
       items: [
         {
           q: "You have already been over-taxed on past dividends",
-          a: "That is the textbook end-to-end recovery case: we quantify the overpayment country by country, build the claim and follow it through to the bank transfer. You only pay on results.",
+          a: "That is the textbook end-to-end recovery case: we quantify the overpayment country by country, build the claim and follow it through to the bank transfer. On a standard claim, you only pay on results.",
           linkLabel: "End-to-end recovery",
         },
         {

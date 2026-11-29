@@ -350,7 +350,7 @@ const copy: Localized<MonitoringCopy> = {
       items: ({ revShare }) => [
         {
           title: "Withholding-tax recovery",
-          body: "The alert has fired and the amount is worth it: the recovery claim launches straight from your dashboard, with the documents already identified. Success fee only, public schedule.",
+          body: "The alert has fired and the amount is worth it: the recovery claim launches straight from your dashboard, with the documents already identified. Success fee, public schedule.",
           linkLabel: "The recovery service",
         },
         {

@@ -208,7 +208,7 @@ const copy: Localized<HomeCopy> = {
         },
         {
           title: "Vous recevez le net",
-          body: "Le remboursement tombe, notre commission est prélevée à ce moment-là — jamais avant — et le solde vous est reversé. Dans votre registre, la ligne passe du hachuré or au vert plein : soldée.",
+          body: "Le remboursement tombe, notre commission est prélevée à ce moment-là, et le solde vous est reversé. Dans votre registre, la ligne passe du hachuré or au vert plein : soldée.",
         },
       ],
       honesty:
@@ -240,7 +240,7 @@ const copy: Localized<HomeCopy> = {
       tierBetween: (a, b) => `De ${a} à ${b}`,
       tierAbove: (a) => `Au-delà de ${a}`,
       guarantees: (floor, cap) =>
-        `Plancher de ${floor} par dossier abouti, plafond de ${cap} par dossier — et rien du tout si la démarche n'aboutit pas.`,
+        `Plancher de ${floor} par dossier abouti, plafond de ${cap} par dossier — et, sur un dossier standard, rien du tout si la démarche n'aboutit pas.`,
       exampleKicker: "Exemple chiffré",
       exRecovered: "Trop-perçu récupéré",
       exRecoveredSub: "Barème public · marginal par tranche",
@@ -333,7 +333,7 @@ const copy: Localized<HomeCopy> = {
         },
         {
           title: "You receive the net",
-          body: "The refund lands, our fee is taken at that moment — never before — and the balance is paid out to you. In your ledger, the line turns from gold hatching to solid green: settled.",
+          body: "The refund lands, our fee is taken at that moment, and the balance is paid out to you. In your ledger, the line turns from gold hatching to solid green: settled.",
         },
       ],
       honesty:
@@ -364,7 +364,7 @@ const copy: Localized<HomeCopy> = {
       tierBetween: (a, b) => `${a} to ${b}`,
       tierAbove: (a) => `Above ${a}`,
       guarantees: (floor, cap) =>
-        `A ${floor} minimum per successful claim, a ${cap} cap per claim — and nothing at all if the claim fails.`,
+        `A ${floor} minimum per successful claim, a ${cap} cap per claim — and, on a standard claim, nothing at all if the claim fails.`,
       exampleKicker: "Worked example",
       exRecovered: "Over-withholding recovered",
       exRecoveredSub: "Public grid · marginal by tranche",

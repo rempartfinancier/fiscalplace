@@ -112,7 +112,7 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `Notre pari inverse : tout publier, même ce qui nous dessert` },
   {
     type: "p",
-    text: `Notre grille complète est en ligne : barème marginal par tranche, plancher de ${eur(PRICING.floorFee, "fr")}, plafond de ${eur(PRICING.capFee, "fr")}, forfaits fixes, abonnement, débours à prix coûtant — et jusqu'à la rétrocession de ${pct(PRICING.partnerRevShare, "fr")} versée aux conseillers qui nous recommandent, une ligne que presque personne ne révèle. Le détail chiffré vit sur [la page tarifs](${href("fr", "pricing")}) et le raisonnement complet dans [comment nous sommes payés](${href("fr", "howWeGetPaid")}).`,
+    text: `Notre grille complète est en ligne : barème marginal par tranche, plancher de ${eur(PRICING.floorFee, "fr")}, plafond de ${eur(PRICING.capFee, "fr")}, forfaits fixes, abonnement, précompte des dossiers spécifiques, débours à prix coûtant — et jusqu'à la rétrocession de ${pct(PRICING.partnerRevShare, "fr")} versée aux conseillers qui nous recommandent, une ligne que presque personne ne révèle. Le détail chiffré vit sur [la page tarifs](${href("fr", "pricing")}) et le raisonnement complet dans [comment nous sommes payés](${href("fr", "howWeGetPaid")}).`,
   },
   {
     type: "table",
@@ -126,7 +126,7 @@ const frContent: ArticleBlock[] = [
       ],
       [`Le minimum par dossier`, `${eur(PRICING.floorFee, "fr")} — publié`, `À demander expressément`],
       [`Le plafond de commission`, `${eur(PRICING.capFee, "fr")} — publié`, `Rarement prévu`],
-      [`Le coût en cas d'échec`, `Zéro (hors débours tiers à prix coûtant)`, `Variable — à vérifier par écrit`],
+      [`Le coût en cas d'échec`, `Zéro sur un dossier standard (hors débours tiers à prix coûtant)`, `Variable — à vérifier par écrit`],
       [`Les débours (attestations, visas…)`, `Refacturés à prix coûtant, justificatifs fournis`, `Parfois margés`],
       [
         `La rétrocession à un apporteur`,
@@ -167,7 +167,7 @@ const frContent: ArticleBlock[] = [
       `**Le taux est-il plat ou marginal ?** Un pourcentage plat et un barème marginal ne donnent pas du tout la même facture selon le montant — le tableau ci-dessus le prouve dans les deux sens.`,
       `**Quel est le minimum par dossier**, et s'applique-t-il aux dossiers qui échouent ?`,
       `**Existe-t-il un plafond de commission ?** Sans plafond, un gros dossier peut coûter très cher pour le même travail.`,
-      `**Des frais sont-ils dus d'avance ou en cas d'échec ?** « Au succès » doit vouloir dire : rien sinon.`,
+      `**Une somme est-elle due d'avance ou en cas d'échec ?** Si oui, faites-vous préciser par écrit son montant, si elle se déduit de la commission et ce qu'elle devient en cas d'échec. Nous en demandons une sur les seuls dossiers spécifiques : la question vaut aussi pour nous.`,
       `**Les débours** (attestations de dépositaires, visas de formulaires, traductions) **sont-ils refacturés à prix coûtant**, justificatifs à l'appui ?`,
       `**Un intermédiaire touche-t-il une rétrocession** sur votre dossier, et de combien ?`,
     ],
@@ -253,7 +253,7 @@ const enContent: ArticleBlock[] = [
   { type: "h2", text: `Our reverse bet: publish everything, even what works against us` },
   {
     type: "p",
-    text: `Our complete grid is online: the marginal scale by tranche, the ${eur(PRICING.floorFee, "en")} floor, the ${eur(PRICING.capFee, "en")} cap, fixed-fee services, the subscription, disbursements at cost — down to the ${pct(PRICING.partnerRevShare, "en")} revenue share paid to the advisers who refer us, a line almost nobody discloses. The full figures live on [the pricing page](${href("en", "pricing")}) and the full reasoning in [how we get paid](${href("en", "howWeGetPaid")}).`,
+    text: `Our complete grid is online: the marginal scale by tranche, the ${eur(PRICING.floorFee, "en")} floor, the ${eur(PRICING.capFee, "en")} cap, fixed-fee services, the subscription, the upfront payment on complex claims, disbursements at cost — down to the ${pct(PRICING.partnerRevShare, "en")} revenue share paid to the advisers who refer us, a line almost nobody discloses. The full figures live on [the pricing page](${href("en", "pricing")}) and the full reasoning in [how we get paid](${href("en", "howWeGetPaid")}).`,
   },
   {
     type: "table",
@@ -267,7 +267,7 @@ const enContent: ArticleBlock[] = [
       ],
       [`The minimum per claim`, `${eur(PRICING.floorFee, "en")} — published`, `Must be asked for explicitly`],
       [`The fee cap`, `${eur(PRICING.capFee, "en")} — published`, `Rarely offered`],
-      [`The cost on failure`, `Zero (excluding third-party disbursements at cost)`, `Variable — get it in writing`],
+      [`The cost on failure`, `Zero on a standard claim (excluding third-party disbursements at cost)`, `Variable — get it in writing`],
       [`Disbursements (confirmations, stamps…)`, `Passed on at cost, receipts provided`, `Sometimes marked up`],
       [
         `The referral fee (revenue share)`,
@@ -308,7 +308,7 @@ const enContent: ArticleBlock[] = [
       `**Is the rate flat or marginal?** A flat percentage and a marginal scale produce very different invoices depending on the amount — the table above proves it in both directions.`,
       `**What is the minimum per claim**, and does it apply to claims that fail?`,
       `**Is there a fee cap?** Without one, a large claim can cost a great deal for the same work.`,
-      `**Are any fees due upfront or on failure?** "Success-based" must mean: nothing otherwise.`,
+      `**Is any amount due upfront or on failure?** If so, get it in writing: how much, whether it is credited against the fee, and what happens to it on failure. We ask for one on complex claims only: the question applies to us too.`,
       `**Are disbursements** (custodian confirmations, form certifications, translations) **passed on at cost**, receipts attached?`,
       `**Does an intermediary earn a referral fee** on your claim, and how much?`,
     ],
@@ -366,7 +366,7 @@ export const whyNoPublicPricing: Article = {
     fr: "L'« ostrich marketing » appliqué à la récupération de retenue à la source : les vraies raisons de l'opacité tarifaire, ce qu'elle coûte à l'acheteur, notre pari de la grille publiée — et ses limites assumées, chiffres à l'appui.",
     en: "Ostrich marketing applied to withholding tax recovery: the real reasons behind pricing opacity, what it costs the buyer, our published-grid bet — and its openly owned limits, numbers included.",
   },
-  updated: "2025-02-19",
+  updated: "2026-11-29",
   readingMinutes: 8,
   content: { fr: frContent, en: enContent },
   relatedCountries: ["CH", "CA"],

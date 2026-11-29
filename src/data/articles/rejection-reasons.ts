@@ -30,7 +30,7 @@ const frContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `Une chose à garder en tête en lisant : notre [commission au succès](${href("fr", "pricing")}) n'est due que sur les montants effectivement récupérés. Un rejet définitif ne vous coûte rien — c'est nous qui portons ce risque. La prévention décrite ci-dessous n'est donc pas un argument marketing : c'est notre modèle économique.`,
+    text: `Une chose à garder en tête en lisant : notre [commission au succès](${href("fr", "pricing")}) n'est due que sur les montants effectivement récupérés. Sur un dossier standard, un rejet définitif ne vous coûte rien — c'est nous qui portons ce risque. La prévention décrite ci-dessous n'est donc pas un argument marketing : c'est notre modèle économique.`,
   },
   {
     type: "ol",
@@ -120,7 +120,7 @@ const frContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `**Si ça arrive quand même.** On documente la propriété économique : dates d'acquisition, absence de prêt de titres, réalité des flux. Parfois, l'administration maintient son refus. Dans ce cas, notre règle s'applique sans discussion : pas de récupération, pas de commission.`,
+    text: `**Si ça arrive quand même.** On documente la propriété économique : dates d'acquisition, absence de prêt de titres, réalité des flux. Parfois, l'administration maintient son refus. Dans ce cas, sur un dossier standard, notre règle s'applique sans discussion : pas de récupération, pas de commission.`,
   },
   { type: "h2", text: `7. Réponse tardive à une demande de pièces complémentaires` },
   {
@@ -170,11 +170,11 @@ const frContent: ArticleBlock[] = [
       },
       {
         question: `Combien vous coûte un dossier rejeté ?`,
-        answer: `Rien en commission : elle n'est due que sur les montants effectivement récupérés. Un redépôt après correction ne génère aucun frais supplémentaire de notre part — la commission ne s'applique qu'une fois, sur ce qui aboutit. Seule exception, prévue au contrat : les débours facturés par des tiers (attestations de dépositaires, par exemple), refacturés à prix coûtant.`,
+        answer: `Sur un dossier standard, rien en commission : elle n'est due que sur les montants effectivement récupérés. Un redépôt après correction ne génère aucun frais supplémentaire de notre part — la commission ne s'applique qu'une fois, sur ce qui aboutit. Seule exception, prévue au contrat : les débours facturés par des tiers (attestations de dépositaires, par exemple), refacturés à prix coûtant.`,
       },
       {
         question: `Pouvez-vous garantir l'acceptation d'un dossier ?`,
-        answer: `Non, et personne ne le peut : la décision appartient à l'administration étrangère. Ce que nous garantissons, c'est le mode de facturation — pas de récupération, pas de commission. Dans ce métier, une « garantie de résultat » est un signal d'alarme, pas un argument.`,
+        answer: `Non, et personne ne le peut : la décision appartient à l'administration étrangère. Ce que nous garantissons, c'est le mode de facturation, écrit avant tout engagement : sur un dossier standard, pas de récupération, pas de commission. Dans ce métier, une « garantie de résultat » est un signal d'alarme, pas un argument.`,
       },
       {
         question: `Un dossier rejeté une fois part-il avec un handicap ?`,
@@ -196,7 +196,7 @@ const enContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `One thing to keep in mind as you read: our [success fee](${href("en", "pricing")}) is only due on amounts actually recovered. A final rejection costs you nothing — we carry that risk. So the prevention work described below is not a marketing line: it is our business model.`,
+    text: `One thing to keep in mind as you read: our [success fee](${href("en", "pricing")}) is only due on amounts actually recovered. On a standard claim, a final rejection costs you nothing — we carry that risk. So the prevention work described below is not a marketing line: it is our business model.`,
   },
   {
     type: "ol",
@@ -286,7 +286,7 @@ const enContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `**If it happens anyway.** We document economic ownership: acquisition dates, absence of securities lending, the reality of the cash flows. Sometimes the administration upholds its refusal. In that case our rule applies, no argument: no recovery, no fee.`,
+    text: `**If it happens anyway.** We document economic ownership: acquisition dates, absence of securities lending, the reality of the cash flows. Sometimes the administration upholds its refusal. In that case, on a standard claim, our rule applies, no argument: no recovery, no fee.`,
   },
   { type: "h2", text: `7. Replying too late to a follow-up request` },
   {
@@ -336,11 +336,11 @@ const enContent: ArticleBlock[] = [
       },
       {
         question: `What does a rejected claim cost you?`,
-        answer: `Nothing in fees: our commission is only due on amounts actually recovered. Refiling after a correction triggers no extra charge from us — the fee applies once, on what succeeds. The one contractual exception: third-party disbursements (custodian confirmations, for example), passed on at cost.`,
+        answer: `On a standard claim, nothing in fees: our commission is only due on amounts actually recovered. Refiling after a correction triggers no extra charge from us — the fee applies once, on what succeeds. The one contractual exception: third-party disbursements (custodian confirmations, for example), passed on at cost.`,
       },
       {
         question: `Can you guarantee a claim will be accepted?`,
-        answer: `No, and nobody can: the decision belongs to the foreign administration. What we do guarantee is how we charge — no recovery, no fee. In this trade, a "guaranteed outcome" is a red flag, not a selling point.`,
+        answer: `No, and nobody can: the decision belongs to the foreign administration. What we do guarantee is how we charge, set out in writing before any commitment: on a standard claim, no recovery, no fee. In this trade, a "guaranteed outcome" is a red flag, not a selling point.`,
       },
       {
         question: `Does a previously rejected claim start with a handicap?`,

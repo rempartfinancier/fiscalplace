@@ -192,7 +192,7 @@ const frContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `Retenez l'essentiel : votre courtier n'est pas votre adversaire, mais personne dans la chaîne n'est payé pour comparer le taux prélevé au taux conventionnel — désormais, vous savez le faire vous-même en cinq minutes. Chaque année qui passe sans vérification, une année de trop-perçu se rapproche de la prescription. La suite logique prend deux minutes : passez votre relevé au simulateur. Et s'il y a effectivement quelque chose à récupérer, notre [grille au succès](${href("fr", "pricing")}) s'applique uniquement sur ce qui aboutit — rien en cas d'échec.`,
+    text: `Retenez l'essentiel : votre courtier n'est pas votre adversaire, mais personne dans la chaîne n'est payé pour comparer le taux prélevé au taux conventionnel — désormais, vous savez le faire vous-même en cinq minutes. Chaque année qui passe sans vérification, une année de trop-perçu se rapproche de la prescription. La suite logique prend deux minutes : passez votre relevé au simulateur. Et s'il y a effectivement quelque chose à récupérer, notre [grille au succès](${href("fr", "pricing")}) s'applique uniquement sur ce qui aboutit — rien en cas d'échec sur un dossier standard.`,
   },
   { type: "h2", text: `Vos questions sur le rôle du courtier` },
   {
@@ -220,7 +220,7 @@ const frContent: ArticleBlock[] = [
       },
       {
         question: `Vérifier tout cela est-il vraiment gratuit ?`,
-        answer: `Oui : la vérification en cinq minutes ci-dessus, le simulateur et le calculateur de prescription sont gratuits et sans création de compte. Vous ne payez que si nous récupérons effectivement quelque chose — ou si vous choisissez un forfait ponctuel (W-8BEN à ${eur(PRICING.fixedServices.w8ben, "fr")}, par exemple), annoncé avant toute commande.`,
+        answer: `Oui : la vérification en cinq minutes ci-dessus, le simulateur et le calculateur de prescription sont gratuits et sans création de compte. Sur un dossier standard, vous ne payez que si nous récupérons effectivement quelque chose — ou si vous choisissez un forfait ponctuel (W-8BEN à ${eur(PRICING.fixedServices.w8ben, "fr")}, par exemple), annoncé avant toute commande.`,
       },
     ],
   },
@@ -362,7 +362,7 @@ const enContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `The takeaway: your broker is not your adversary, but nobody in the chain is paid to compare the withheld rate with the treaty rate — and you now know how to do it yourself in five minutes. Every year that passes unchecked, another year of over-withholding drifts towards its deadline. The logical next step takes two minutes: run your statement through the simulator. And if there really is something to recover, our [success-fee grid](${href("en", "pricing")}) applies only to what succeeds — nothing on failure.`,
+    text: `The takeaway: your broker is not your adversary, but nobody in the chain is paid to compare the withheld rate with the treaty rate — and you now know how to do it yourself in five minutes. Every year that passes unchecked, another year of over-withholding drifts towards its deadline. The logical next step takes two minutes: run your statement through the simulator. And if there really is something to recover, our [success-fee grid](${href("en", "pricing")}) applies only to what succeeds — nothing on failure on a standard claim.`,
   },
   { type: "h2", text: `Your questions about the broker's role` },
   {
@@ -390,7 +390,7 @@ const enContent: ArticleBlock[] = [
       },
       {
         question: `Is checking all of this really free?`,
-        answer: `Yes: the five-minute check above, the simulator and the deadline calculator are free and require no account. You only pay if we actually recover something — or if you choose a one-off fixed-fee service (the W-8BEN at ${eur(PRICING.fixedServices.w8ben, "en")}, for instance), always announced before any order.`,
+        answer: `Yes: the five-minute check above, the simulator and the deadline calculator are free and require no account. On a standard claim, you only pay if we actually recover something — or if you choose a one-off fixed-fee service (the W-8BEN at ${eur(PRICING.fixedServices.w8ben, "en")}, for instance), always announced before any order.`,
       },
     ],
   },

@@ -261,7 +261,7 @@ const copy: Localized<FaqCopy> = {
           {
             question: "Où arrive l'argent remboursé ?",
             answer:
-              "Sur le compte bancaire désigné dans la demande de remboursement — le vôtre. Le circuit exact varie selon l'administration et il est fixé noir sur blanc au moment du dépôt, visible dans votre dossier. Notre commission est facturée à ce moment-là seulement : une fois le remboursement effectivement reçu, jamais avant.",
+              "Sur le compte bancaire désigné dans la demande de remboursement — le vôtre. Le circuit exact varie selon l'administration et il est fixé noir sur blanc au moment du dépôt, visible dans votre dossier. Sur un dossier standard, notre commission est facturée à ce moment-là seulement : une fois le remboursement effectivement reçu, jamais avant.",
           },
           {
             question: "Que se passe-t-il si l'administration rejette la demande ?",
@@ -481,7 +481,7 @@ const copy: Localized<FaqCopy> = {
           {
             question: "Where does the refunded money arrive?",
             answer:
-              "In the bank account designated in the refund claim — yours. The exact circuit varies by administration and is set out in black and white at filing time, visible in your claim. Our fee is invoiced only at that point: once the refund is actually received, never before.",
+              "In the bank account designated in the refund claim — yours. The exact circuit varies by administration and is set out in black and white at filing time, visible in your claim. On a standard claim, our fee is invoiced only at that point: once the refund is actually received, never before.",
           },
           {
             question: "What happens if the administration rejects the claim?",

@@ -87,7 +87,7 @@ const frContent: ArticleBlock[] = [
     type: "callout",
     tone: "warning",
     title: `Le test anti-vendeur de rêve`,
-    text: `Demandez à n'importe quel prestataire : « que se passe-t-il si mon dossier ne contient que du Royaume-Uni, des Pays-Bas et des ETF ? ». La bonne réponse est « rien à déposer, donc rien à facturer ». Toute autre réponse vous renseigne sur le modèle d'affaires. Le nôtre est public : commission au succès uniquement — un dossier vide ne nous rapporte rien, et notre [simulateur](${href("fr", "simulator")}) vous le dit gratuitement, avant tout engagement.`,
+    text: `Demandez à n'importe quel prestataire : « que se passe-t-il si mon dossier ne contient que du Royaume-Uni, des Pays-Bas et des ETF ? ». La bonne réponse est « rien à déposer, donc rien à facturer ». Toute autre réponse vous renseigne sur le modèle d'affaires. Le nôtre est public : sur un dossier standard, commission au succès uniquement — un dossier vide ne nous rapporte rien, et notre [simulateur](${href("fr", "simulator")}) vous le dit gratuitement, avant tout engagement.`,
   },
   { type: "h2", text: `Ce qu'il faut faire de vos « zéros »` },
   {
@@ -108,7 +108,7 @@ const frContent: ArticleBlock[] = [
       },
       {
         question: `Pourquoi dites-vous publiquement où il n'y a rien à gagner ?`,
-        answer: `Parce que notre modèle ne fonctionne que sur la confiance : nous sommes payés uniquement au succès, un dossier vide nous coûte du temps sans rien rapporter, et un client qui découvre l'inutilité d'un dossier après coup ne revient jamais. Dire « zéro » quand c'est zéro est notre meilleur argument commercial pour les cas où il y a vraiment de l'argent.`,
+        answer: `Parce que notre modèle ne fonctionne que sur la confiance : sur un dossier standard, nous sommes payés uniquement au succès, un dossier vide nous coûte du temps sans rien rapporter, et un client qui découvre l'inutilité d'un dossier après coup ne revient jamais. Dire « zéro » quand c'est zéro est notre meilleur argument commercial pour les cas où il y a vraiment de l'argent.`,
       },
       {
         question: `Un ETF de distribution ne me donne-t-il vraiment aucun droit ?`,
@@ -187,7 +187,7 @@ const enContent: ArticleBlock[] = [
     type: "callout",
     tone: "warning",
     title: `The dream-seller test`,
-    text: `Ask any provider: "what happens if my file only contains the UK, the Netherlands and ETFs?". The right answer is "nothing to file, so nothing to bill". Any other answer tells you about the business model. Ours is public: success fee only — an empty file earns us nothing, and our [simulator](${href("en", "simulator")}) tells you for free, before any commitment.`,
+    text: `Ask any provider: "what happens if my file only contains the UK, the Netherlands and ETFs?". The right answer is "nothing to file, so nothing to bill". Any other answer tells you about the business model. Ours is public: on a standard claim, success fee only — an empty file earns us nothing, and our [simulator](${href("en", "simulator")}) tells you for free, before any commitment.`,
   },
   { type: "h2", text: `What to do with your "zeros"` },
   {
@@ -208,7 +208,7 @@ const enContent: ArticleBlock[] = [
       },
       {
         question: `Why do you say publicly where there is nothing to gain?`,
-        answer: `Because our model only works on trust: we are paid on success only, an empty file costs us time and earns nothing, and a client who discovers a pointless file after the fact never comes back. Saying "zero" when it is zero is our best sales argument for the cases where there genuinely is money.`,
+        answer: `Because our model only works on trust: on a standard claim we are paid on success only, an empty file costs us time and earns nothing, and a client who discovers a pointless file after the fact never comes back. Saying "zero" when it is zero is our best sales argument for the cases where there genuinely is money.`,
       },
       {
         question: `Does a distributing ETF really give me no claim at all?`,
@@ -240,8 +240,8 @@ export const nothingToRecover: Article = {
     en: "The countries where there is nothing to recover (and why we tell you)",
   },
   description: {
-    fr: `Royaume-Uni, Pays-Bas, France vue de l'étranger, dividendes américains sous W-8BEN valide, ETF : la liste honnête des zéros — par un prestataire payé uniquement au succès, qui n'a donc aucun intérêt à vous les cacher.`,
-    en: `The UK, the Netherlands, France seen from abroad, US dividends under a valid W-8BEN, ETFs: the honest list of the zeros — from a provider paid on success only, with no interest in hiding them.`,
+    fr: `Royaume-Uni, Pays-Bas, France vue de l'étranger, dividendes américains sous W-8BEN valide, ETF : la liste honnête des zéros — par un prestataire payé au succès, qui n'a donc aucun intérêt à vous les cacher.`,
+    en: `The UK, the Netherlands, France seen from abroad, US dividends under a valid W-8BEN, ETFs: the honest list of the zeros — from a provider paid on success, with no interest in hiding them.`,
   },
   updated: "2025-10-21",
   readingMinutes: 8,

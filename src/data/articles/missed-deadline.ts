@@ -102,7 +102,7 @@ const frContent: ArticleBlock[] = [
     type: "callout",
     tone: "warning",
     title: `Le test du prestataire honnête`,
-    text: `Si un intermédiaire vous promet de récupérer des années prescrites — surtout contre des frais payables d'avance — méfiez-vous. Notre modèle est la [commission au succès](${href("fr", "howWeGetPaid")}) : nous n'avons aucun intérêt à déposer un dossier perdu d'avance, nous travaillerions gratuitement. Un prestataire payé d'avance, lui, gagne de l'argent même quand votre dossier est sans espoir.`,
+    text: `Si un intermédiaire vous promet de récupérer des années prescrites — surtout contre des frais payables d'avance — méfiez-vous. Sur un dossier standard, notre modèle est la [commission au succès](${href("fr", "howWeGetPaid")}) : nous n'avons aucun intérêt à déposer un dossier perdu d'avance, nous travaillerions gratuitement. Un prestataire payé intégralement d'avance, lui, gagne de l'argent même quand votre dossier est sans espoir.`,
   },
   { type: "h2", text: `Quels sont les délais de prescription pays par pays ?` },
   {
@@ -232,7 +232,7 @@ const enContent: ArticleBlock[] = [
     type: "callout",
     tone: "warning",
     title: `The honest-provider test`,
-    text: `If an intermediary promises to recover time-barred years — especially for fees payable upfront — be suspicious. Our model is the [success fee](${href("en", "howWeGetPaid")}): we have no interest in filing a hopeless claim, since we would be working for free. A provider paid upfront, on the other hand, makes money even when your file has no chance.`,
+    text: `If an intermediary promises to recover time-barred years — especially for fees payable upfront — be suspicious. On a standard claim, our model is the [success fee](${href("en", "howWeGetPaid")}): we have no interest in filing a hopeless claim, since we would be working for free. A provider paid entirely upfront, on the other hand, makes money even when your file has no chance.`,
   },
   { type: "h2", text: `What are the statutes of limitations, country by country?` },
   {
