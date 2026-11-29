@@ -281,7 +281,7 @@ const copy: Localized<SpecificCopy> = {
           title: "Le montant estimé n'est pas le montant obtenu",
           body: "Le précompte est calculé sur une estimation ; la commission finale, sur ce qui est réellement remboursé. Si la commission finale dépasse le précompte, celui-ci est déduit en totalité.",
           placeholder:
-            "[RÈGLE APPLICABLE SI LA COMMISSION FINALE EST INFÉRIEURE AU PRÉCOMPTE VERSÉ À COMPLÉTER]",
+            "[SORT DE L'EXCÉDENT SI LA COMMISSION FINALE EST INFÉRIEURE AU PRÉCOMPTE VERSÉ À COMPLÉTER]",
         },
         {
           title: "Le règlement du précompte",
@@ -499,7 +499,7 @@ const copy: Localized<SpecificCopy> = {
           title: "The estimated amount is not the amount obtained",
           body: "The upfront payment is computed on an estimate; the final fee, on what is actually refunded. If the final fee exceeds the upfront payment, the whole upfront payment is credited.",
           placeholder:
-            "[RULE APPLICABLE IF THE FINAL FEE IS LOWER THAN THE UPFRONT PAYMENT MADE TO BE COMPLETED]",
+            "[TREATMENT OF THE EXCESS IF THE FINAL FEE IS LOWER THAN THE UPFRONT PAYMENT MADE TO BE COMPLETED]",
         },
         {
           title: "How the upfront payment is made",

@@ -236,7 +236,7 @@ Garde-fou suggéré : un particulier détenant ses titres en direct, sur un pays
 
 - `[CRITÈRES EXACTS D'UN DOSSIER SPÉCIFIQUE À COMPLÉTER]` — page dédiée, CGV art. 4.
 - `[SORT DU PRÉCOMPTE EN CAS D'ÉCHEC À COMPLÉTER]` et ses variantes (étude concluant à l'irrecevabilité, rejet définitif, révocation du mandat) — page dédiée, tarifs, « comment nous sommes payés », CGV art. 4 et 6.
-- `[RÈGLE APPLICABLE SI LA COMMISSION FINALE EST INFÉRIEURE AU PRÉCOMPTE VERSÉ À COMPLÉTER]` — page dédiée, CGV art. 4.
+- `[SORT DE L'EXCÉDENT SI LA COMMISSION FINALE EST INFÉRIEURE AU PRÉCOMPTE VERSÉ À COMPLÉTER]` — page dédiée, CGV art. 4.
 - `[MODE DE RÈGLEMENT, RÉGIME DE TVA ET CONDITIONS DE RÉTRACTATION DU PRÉCOMPTE À COMPLÉTER]` — page dédiée ; déclinés dans les CGV (art. 4 et rétractation).
 Chaque placeholder a son équivalent anglais. Liste à jour : `grep -rhoE "\[[A-ZÀÉÈ][^]]{8,}\]" src/ | sort -u`.
 
