@@ -96,7 +96,7 @@ const fr: CommonStrings = {
     ratesNote:
       "Les taux et délais affichés sur ce site sont indicatifs, revus régulièrement, et vérifiés dossier par dossier avant tout dépôt.",
     langLabel: "Langue",
-    copyrightLine: "© 2026 FiscalPlace",
+    copyrightLine: "© 2026 FiscalPlace. Tous droits réservés.",
   },
   cta: {
     simulate: "Calculer mon trop-perçu",
@@ -159,7 +159,7 @@ const en: CommonStrings = {
     ratesNote:
       "Rates and deadlines shown on this site are indicative, reviewed regularly, and verified claim by claim before any filing.",
     langLabel: "Language",
-    copyrightLine: "© 2026 FiscalPlace",
+    copyrightLine: "© 2026 FiscalPlace. All rights reserved.",
   },
   cta: {
     simulate: "Calculate my refund",
