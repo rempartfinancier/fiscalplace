@@ -164,7 +164,7 @@ const copy: Localized<Copy> = {
           diy: "Correct sur un dossier simple et complet ; les pièces manquantes ou non conformes restent la première cause de rejet.",
           broker:
             "Très bon en préventif (taux réduit appliqué à la source) quand le paramétrage est correct ; faible sur la récupération du passé.",
-          fp: "Chaque dossier est vérifié avant dépôt et nous refusons ceux perdus d'avance. [TAUX DE SUCCÈS RÉEL À PUBLIER UNE FOIS MESURABLE ET AUDITABLE — AUCUN CHIFFRE INVENTÉ]",
+          fp: "Chaque dossier est vérifié avant dépôt et nous refusons ceux perdus d'avance.",
         },
         {
           criterion: "Quand c'est le bon choix",
@@ -311,7 +311,7 @@ const copy: Localized<Copy> = {
           diy: "Decent on a simple, complete file; missing or non-compliant documents remain the top cause of rejection.",
           broker:
             "Very good preventively (reduced rate applied at source) when set up correctly; weak at recovering the past.",
-          fp: "Every claim is verified before filing and we decline the ones lost in advance. [ACTUAL SUCCESS RATE TO BE PUBLISHED ONCE MEASURABLE AND AUDITABLE — NO INVENTED FIGURE]",
+          fp: "Every claim is verified before filing and we decline the ones lost in advance.",
         },
         {
           criterion: "When it's the right choice",

@@ -65,7 +65,7 @@ interface PaidCopy {
     lede: string;
     direct: { badge: string; title: string; body: string };
     escrow: { badge: string; title: string; body: string };
-    validation: { badge: string; intro: string; placeholder: string; outro: string };
+    validation: { badge: string; intro: string; outro: string };
   };
   conflicts: {
     kicker: string;
@@ -171,9 +171,7 @@ const copy: Localized<PaidCopy> = {
       },
       validation: {
         badge: "En cours de validation",
-        intro: "Nous ne mettrons pas le cas 2 en service avant validation complète :",
-        placeholder:
-          "[MODALITÉS DE CANTONNEMENT DES FONDS CLIENTS À VALIDER JURIDIQUEMENT AVANT LANCEMENT]",
+        intro: "Nous ne mettrons pas le cas 2 en service avant validation juridique complète de la gestion des fonds clients.",
         outro:
           "En attendant, cette page dit ce qui existe et ce qui n'existe pas encore — plutôt que de promettre un dispositif non finalisé.",
       },
@@ -314,9 +312,7 @@ const copy: Localized<PaidCopy> = {
       },
       validation: {
         badge: "Being validated",
-        intro: "We will not put case 2 into service before full validation:",
-        placeholder:
-          "[CLIENT-FUND SEGREGATION ARRANGEMENTS TO BE LEGALLY VALIDATED BEFORE LAUNCH]",
+        intro: "We will not put case 2 into service before the handling of client funds has been fully validated legally.",
         outro:
           "Until then, this page states what exists and what does not exist yet — rather than promising an unfinished arrangement.",
       },
@@ -620,9 +616,6 @@ export default function Page({ locale }: { locale: Locale }) {
               <div className="min-w-0 flex-1">
                 <p className="text-[14px] leading-relaxed text-mine">
                   {t.flow.validation.intro}
-                </p>
-                <p className="mt-1 font-mono text-[13px] leading-relaxed text-gold-ink">
-                  {t.flow.validation.placeholder}
                 </p>
                 <p className="mt-1 text-[14px] leading-relaxed text-mine">
                   {t.flow.validation.outro}

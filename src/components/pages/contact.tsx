@@ -25,7 +25,6 @@ interface ContactCopy {
   lede: string;
   channels: {
     email: { title: string; body: string };
-    mail: { title: string; body: string; placeholder: string };
     phone: { title: string; body: string; placeholder: string };
   };
   scope: {
@@ -57,11 +56,6 @@ const copy: Localized<ContactCopy> = {
       email: {
         title: "Par email",
         body: "Si vous préférez votre messagerie au formulaire — même adresse, même promesse de réponse sous 2 jours ouvrés.",
-      },
-      mail: {
-        title: "Par courrier",
-        body: "Pour les documents qui l'exigent uniquement : rien ne circule plus vite ni plus sûrement que l'espace client.",
-        placeholder: "[ADRESSE DU SIÈGE À COMPLÉTER]",
       },
       phone: {
         title: "Par téléphone",
@@ -115,11 +109,6 @@ const copy: Localized<ContactCopy> = {
       email: {
         title: "By email",
         body: "If you prefer your inbox to the form — same address, same 2-business-day reply promise.",
-      },
-      mail: {
-        title: "By post",
-        body: "Only for documents that require it: nothing travels faster or more safely than the client area.",
-        placeholder: "[REGISTERED OFFICE ADDRESS TO BE COMPLETED]",
       },
       phone: {
         title: "By phone",
@@ -211,17 +200,6 @@ export default function Page({ locale }: { locale: Locale }) {
                 </p>
                 <p className="mt-2 text-[15px] leading-relaxed text-mine">
                   {t.channels.email.body}
-                </p>
-              </Card>
-              <Card className="p-5">
-                <h2 className="font-display text-lg font-semibold text-ink">
-                  {t.channels.mail.title}
-                </h2>
-                <p className="mt-1 font-mono text-[13px] text-mine">
-                  {t.channels.mail.placeholder}
-                </p>
-                <p className="mt-2 text-[15px] leading-relaxed text-mine">
-                  {t.channels.mail.body}
                 </p>
               </Card>
               <Card className="p-5">

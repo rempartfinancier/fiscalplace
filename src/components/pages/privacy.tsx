@@ -235,7 +235,7 @@ const copy: Localized<PrivacyCopy> = {
       title: "Destinataires",
       p: [
         "Les administrations fiscales des pays concernés par vos demandes : c'est l'objet même du mandat que vous nous confiez. Ne leur sont transmises que les données que leur procédure de remboursement exige.",
-        "Des prestataires techniques agissant pour notre compte et sous contrat : vérification d'identité, signature électronique, paiement, hébergement. [PRESTATAIRES KYC / SIGNATURE / PAIEMENT À CONFIRMER — la liste nominative sera publiée sur cette page.]",
+        "Des prestataires techniques agissant pour notre compte et sous contrat : vérification d'identité, signature électronique, paiement, hébergement. La liste nominative de ces prestataires sera publiée sur cette page avant l'ouverture commerciale.",
         "Le cas échéant, nos conseils soumis au secret professionnel (avocats, experts-comptables) et les autorités lorsque la loi l'exige.",
         "Vos données ne sont ni vendues, ni louées, ni transmises à des tiers à des fins publicitaires.",
       ],
@@ -310,7 +310,7 @@ const copy: Localized<PrivacyCopy> = {
     dpo: {
       title: "Délégué à la protection des données",
       p: [
-        "La désignation formelle d'un délégué à la protection des données est en cours d'évaluation : [DPO OU RÉFÉRENT PROTECTION DES DONNÉES À DÉSIGNER LE CAS ÉCHÉANT]. Dans l'intervalle, toutes les demandes relatives aux données sont traitées via le point de contact indiqué à l'article 1, avec le même sérieux et les mêmes délais.",
+        "La désignation formelle d'un délégué à la protection des données est en cours d'évaluation. Dans l'intervalle, toutes les demandes relatives aux données sont traitées via le point de contact indiqué à l'article 1, avec le même sérieux et les mêmes délais.",
       ],
     },
     cnil: {
@@ -418,7 +418,7 @@ const copy: Localized<PrivacyCopy> = {
       title: "Recipients",
       p: [
         "The tax administrations of the countries covered by your claims: that is the very purpose of the mandate you give us. They receive only the data their refund procedure requires.",
-        "Technical providers acting on our behalf under contract: identity verification, electronic signature, payment, hosting. [KYC / SIGNATURE / PAYMENT PROVIDERS TO BE CONFIRMED — the named list will be published on this page.]",
+        "Technical providers acting on our behalf under contract: identity verification, electronic signature, payment, hosting. The named list of these providers will be published on this page before commercial launch.",
         "Where relevant, our advisers bound by professional secrecy (lawyers, accountants) and the authorities where the law requires it.",
         "Your data is never sold, rented, or passed to third parties for advertising purposes.",
       ],
@@ -492,7 +492,7 @@ const copy: Localized<PrivacyCopy> = {
     dpo: {
       title: "Data protection officer",
       p: [
-        "The formal appointment of a data protection officer is under assessment: [DPO OR DATA-PROTECTION CONTACT TO BE APPOINTED WHERE REQUIRED]. In the meantime, all data requests are handled through the contact point in article 1, with the same rigour and the same deadlines.",
+        "The formal appointment of a data protection officer is under assessment. In the meantime, all data requests are handled through the contact point in article 1, with the same rigour and the same deadlines.",
       ],
     },
     cnil: {

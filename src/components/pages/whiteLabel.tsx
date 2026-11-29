@@ -57,7 +57,6 @@ interface WhiteLabelCopy {
       title: string;
       points: string[];
       contractIntro: string;
-      contractPlaceholder: string;
     };
   };
   split: {
@@ -133,9 +132,7 @@ const copy: Localized<WhiteLabelCopy> = {
           "Votre client conserve un interlocuteur unique : vous.",
         ],
         contractIntro:
-          "Le périmètre exact (responsabilités, mentions au client, facturation) sera contractualisé :",
-        contractPlaceholder:
-          "[CONDITIONS CONTRACTUELLES DE MARQUE BLANCHE À VALIDER JURIDIQUEMENT]",
+          "Le périmètre exact (responsabilités, mentions au client, facturation) sera contractualisé avec chaque partenaire, après validation juridique.",
       },
     },
     split: {
@@ -184,7 +181,7 @@ const copy: Localized<WhiteLabelCopy> = {
           question:
             "L'apport d'affaires est-il compatible avec mes obligations réglementaires ?",
           answer:
-            "Nous vous fournissons le détail nécessaire à l'information de vos clients, et la rémunération d'apport est documentée publiquement sur cette page. [STATUT RÉGLEMENTAIRE DE L'APPORT D'AFFAIRES À VALIDER] : le cadre exact (information du client, compatibilité avec votre statut) sera précisé avec notre conseil juridique avant la signature des premières conventions — nous préférons vous le dire plutôt que de l'affirmer trop tôt.",
+            "Nous vous fournissons le détail nécessaire à l'information de vos clients, et la rémunération d'apport est documentée publiquement sur cette page. Le cadre exact (information du client, compatibilité avec votre statut) sera précisé avec notre conseil juridique avant la signature des premières conventions — nous préférons vous le dire plutôt que de l'affirmer trop tôt.",
         },
         {
           question: "Mon client saura-t-il que je perçois une rétrocession ?",
@@ -257,9 +254,7 @@ const copy: Localized<WhiteLabelCopy> = {
           "Your client keeps a single point of contact: you.",
         ],
         contractIntro:
-          "The exact scope (responsibilities, client disclosures, invoicing) will be set by contract:",
-        contractPlaceholder:
-          "[WHITE-LABEL CONTRACT TERMS TO BE LEGALLY VALIDATED]",
+          "The exact scope (responsibilities, client disclosures, invoicing) will be set by contract with each partner, after legal validation.",
       },
     },
     split: {
@@ -307,7 +302,7 @@ const copy: Localized<WhiteLabelCopy> = {
         {
           question: "Is the referral arrangement compatible with my regulatory obligations?",
           answer:
-            "We provide the detail you need to inform your clients, and the referral remuneration is documented publicly on this page. [REGULATORY STATUS OF THE REFERRAL ARRANGEMENT TO BE VALIDATED]: the exact framework (client disclosure, compatibility with your status) will be settled with our legal counsel before the first agreements are signed — we would rather tell you that than overstate it.",
+            "We provide the detail you need to inform your clients, and the referral remuneration is documented publicly on this page. The exact framework (client disclosure, compatibility with your status) will be settled with our legal counsel before the first agreements are signed — we would rather tell you that than overstate it.",
         },
         {
           question: "Will my client know I receive a rebate?",
@@ -487,9 +482,6 @@ export default function Page({ locale }: { locale: Locale }) {
               <div className="mt-4 rounded-[4px] bg-tint-gold px-3 py-2.5">
                 <p className="text-[13px] leading-relaxed text-mine">
                   {t.formulas.whiteLabel.contractIntro}
-                </p>
-                <p className="mt-1 font-mono text-[13px] leading-relaxed text-gold-ink">
-                  {t.formulas.whiteLabel.contractPlaceholder}
                 </p>
               </div>
             </Card>

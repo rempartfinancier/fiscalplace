@@ -10,7 +10,7 @@ import { Badge, Button, ButtonLink, Card, TrustLine } from "@/components/ui/prim
 /**
  * Login form — client component. There is no auth backend at launch: the form
  * validates, then honestly explains that real accounts are not open yet
- * [OUVERTURE DES COMPTES RÉELS À LA MISE EN PRODUCTION] and routes the visitor
+ * and routes the visitor
  * to the public demo instead of leaving a dead end.
  */
 
@@ -28,7 +28,6 @@ interface FormCopy {
     badge: string;
     title: string;
     body: string;
-    placeholder: string;
     demoNote: string;
     demoCta: string;
     back: string;
@@ -50,7 +49,6 @@ const copy: Localized<FormCopy> = {
       badge: "Pas encore ouvert",
       title: "Les connexions ouvriront avec les premiers dossiers",
       body: "Ce formulaire fonctionne, mais aucun compte client réel n'existe encore : la création de comptes ouvrira à la mise en production, en même temps que les premiers dossiers.",
-      placeholder: "[OUVERTURE DES COMPTES RÉELS À LA MISE EN PRODUCTION]",
       demoNote:
         "En attendant, le compte de démonstration montre exactement ce que vous verrez une fois connecté — dossiers, documents, messages, facturation — avec des données fictives.",
       demoCta: "Explorer le compte de démonstration",
@@ -71,7 +69,6 @@ const copy: Localized<FormCopy> = {
       badge: "Not open yet",
       title: "Logins will open with the first claims",
       body: "This form works, but no real client account exists yet: account creation opens at go-live, together with the first claims.",
-      placeholder: "[REAL ACCOUNT OPENING AT PRODUCTION LAUNCH]",
       demoNote:
         "In the meantime, the demo account shows exactly what you will see once logged in — claims, documents, messages, billing — with fictitious data.",
       demoCta: "Explore the demo account",
@@ -131,7 +128,6 @@ export function LoginForm({ locale }: { locale: Locale }) {
         <p className="mt-3 max-w-[62ch] text-[15px] leading-relaxed text-mine">
           {t.notOpen.body}
         </p>
-        <p className="mt-2 font-mono text-xs text-mine">{t.notOpen.placeholder}</p>
         <p className="mt-4 max-w-[62ch] text-[15px] leading-relaxed text-mine">
           {t.notOpen.demoNote}
         </p>

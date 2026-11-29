@@ -125,7 +125,7 @@ const copy: Localized<BillingCopy> = {
       "Montants en euros. Les commissions suivent la grille publique en vigueur au jour du versement ; les débours sont refacturés à prix coûtant, ligne à ligne.",
     payment: {
       title: "Moyen de paiement",
-      method: "[MOYEN DE PAIEMENT DE DÉMONSTRATION]",
+      method: "Moyen de paiement de démonstration",
       body: "Cette carte ne sert qu'aux services à prix fixe et à l'abonnement de suivi. La commission au succès, elle, est déduite du versement : elle ne passe jamais par ce moyen de paiement.",
       edit: "Modifier",
       editUnavailable: "Modification indisponible en démonstration",
@@ -177,7 +177,7 @@ const copy: Localized<BillingCopy> = {
       "Amounts in euros. Fees follow the public grid in force on the payout date; disbursements are re-invoiced at cost, line by line.",
     payment: {
       title: "Payment method",
-      method: "[DEMO PAYMENT METHOD]",
+      method: "Demo payment method",
       body: "This card is only used for fixed-fee services and the monitoring subscription. The success fee is deducted from the payout: it never touches this payment method.",
       edit: "Edit",
       editUnavailable: "Editing not available in the demo",

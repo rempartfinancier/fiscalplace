@@ -227,7 +227,7 @@ const copy: Localized<OnboardingCopy> = {
         "Avant d'agir auprès d'une administration fiscale en votre nom, la réglementation nous impose de vérifier votre identité. Voici exactement ce qui se passerait en réel :",
       realSteps: [
         "Vous photographiez ou chargez une pièce d'identité (carte nationale d'identité ou passeport) — quelques minutes, depuis votre téléphone.",
-        "Un prestataire spécialisé, [NOM DU PRESTATAIRE KYC RÉEL], vérifie automatiquement le document et effectue le filtrage sanctions et personnes politiquement exposées (PEP).",
+        "Un prestataire spécialisé d'identification vérifie automatiquement le document et effectue le filtrage sanctions et personnes politiquement exposées (PEP).",
         "Les cas ambigus ne sont jamais tranchés par la machine : un membre de notre équipe les revoit un par un.",
       ],
       howLink: "Pourquoi cette vérification ? Voir comment ça marche",
@@ -402,7 +402,7 @@ const copy: Localized<OnboardingCopy> = {
         "Before acting with a foreign tax administration on your behalf, regulations require us to verify your identity. Here is exactly what would happen for real:",
       realSteps: [
         "You photograph or upload an ID document (national ID card or passport) — a few minutes, from your phone.",
-        "A specialised provider, [REAL KYC PROVIDER NAME], checks the document automatically and runs sanctions and politically-exposed-person (PEP) screening.",
+        "A specialised identity-verification provider checks the document automatically and runs sanctions and politically-exposed-person (PEP) screening.",
         "Ambiguous cases are never decided by the machine: a member of our team reviews them one by one.",
       ],
       howLink: "Why this check? See how it works",

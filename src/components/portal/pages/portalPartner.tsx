@@ -59,7 +59,6 @@ interface PartnerCopy {
   payout: {
     title: string;
     body: string;
-    placeholder: string;
   };
   whiteLabel: {
     title: string;
@@ -116,12 +115,11 @@ const copy: Localized<PartnerCopy> = {
     payout: {
       title: "Versement des rétrocessions",
       body: "Les rétrocessions sont versées trimestriellement, sur présentation de votre facture, une fois les commissions correspondantes effectivement encaissées par FiscalPlace. Aucune avance, aucun minimum caché.",
-      placeholder: "[MODALITÉS DE FACTURATION PARTENAIRE À VALIDER]",
     },
     whiteLabel: {
       title: "Marque blanche : votre identité, nos écrans",
       body: "Le même portail de suivi, présenté aux couleurs de votre cabinet : vos clients suivent leurs dossiers chez vous, FiscalPlace opère en coulisses.",
-      mockLogo: "[LOGO DU CABINET]",
+      mockLogo: "Logo du cabinet",
       mockOperated: "opéré par FiscalPlace",
       cta: "Découvrir l'offre marque blanche",
     },
@@ -172,12 +170,11 @@ const copy: Localized<PartnerCopy> = {
     payout: {
       title: "Commission payouts",
       body: "Referral commissions are paid quarterly, against your invoice, once the corresponding fees have actually been collected by FiscalPlace. No advance, no hidden minimum.",
-      placeholder: "[PARTNER INVOICING TERMS TO BE CONFIRMED]",
     },
     whiteLabel: {
       title: "White label: your identity, our screens",
       body: "The same tracking portal, presented under your firm's brand: your clients follow their claims with you, FiscalPlace operates behind the scenes.",
-      mockLogo: "[YOUR FIRM'S LOGO]",
+      mockLogo: "Your firm's logo",
       mockOperated: "operated by FiscalPlace",
       cta: "Explore the white-label offer",
     },
@@ -379,9 +376,6 @@ export default function Page({ locale }: { locale: Locale }) {
         <Card className="p-5 sm:p-6">
           <h2 className="font-display text-xl font-semibold text-ink">{t.payout.title}</h2>
           <p className="mt-2 text-[15px] leading-relaxed text-mine">{t.payout.body}</p>
-          <p className="mt-3 inline-block rounded-[4px] bg-tint-gold px-2.5 py-1 font-mono text-xs text-gold-ink">
-            {t.payout.placeholder}
-          </p>
         </Card>
         <Card className="p-5 sm:p-6">
           <Badge tone="neutral">{t.ethics.badge}</Badge>

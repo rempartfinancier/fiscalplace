@@ -206,8 +206,8 @@ const copy: Localized<TermsOfUseCopy> = {
     law: {
       title: "Droit applicable et médiation de la consommation",
       p: [
-        "Les CGU sont soumises au droit français [DROIT APPLICABLE À VALIDER PAR CONSEIL JURIDIQUE], sans préjudice des dispositions impératives protégeant les consommateurs de leur pays de résidence.",
-        "Si vous êtes consommateur et qu'un litige n'est pas résolu directement avec nous, vous pouvez recourir gratuitement à un médiateur de la consommation : [MÉDIATEUR DE LA CONSOMMATION À DÉSIGNER — coordonnées et modalités de saisine à publier ici]. À défaut de résolution amiable, les tribunaux compétents sont saisis dans les conditions de droit commun.",
+        "Les CGU sont soumises au droit français, sans préjudice des dispositions impératives protégeant les consommateurs de leur pays de résidence.",
+        "Si vous êtes consommateur et qu'un litige n'est pas résolu directement avec nous, vous pouvez recourir gratuitement à un médiateur de la consommation ; ses coordonnées et les modalités de saisine seront publiées ici avant l'ouverture commerciale. À défaut de résolution amiable, les tribunaux compétents sont saisis dans les conditions de droit commun.",
       ],
     },
     contact: {
@@ -308,8 +308,8 @@ const copy: Localized<TermsOfUseCopy> = {
     law: {
       title: "Governing law and consumer mediation",
       p: [
-        "These Terms of Use are governed by French law [GOVERNING LAW TO BE VALIDATED BY LEGAL COUNSEL], without prejudice to the mandatory consumer-protection rules of your country of residence.",
-        "If you are a consumer and a dispute is not resolved directly with us, you may refer it free of charge to a consumer mediator: [CONSUMER MEDIATOR TO BE APPOINTED — contact details and referral process to be published here]. Failing amicable resolution, the competent courts have jurisdiction under ordinary rules.",
+        "These Terms of Use are governed by French law, without prejudice to the mandatory consumer-protection rules of your country of residence.",
+        "If you are a consumer and a dispute is not resolved directly with us, you may refer it free of charge to a consumer mediator; its contact details and referral process will be published here before commercial launch. Failing amicable resolution, the competent courts have jurisdiction under ordinary rules.",
       ],
     },
     contact: {

@@ -51,7 +51,6 @@ interface SecurityCopy {
     kicker: string;
     title: string;
     body: string;
-    emailNote: string;
     promise: string;
   };
   honesty: {
@@ -84,7 +83,7 @@ const copy: Localized<SecurityCopy> = {
         },
         {
           title: "Hébergement dans l'Union européenne",
-          body: "Vos données et documents sont hébergés dans l'UE, chez [PRESTATAIRE D'HÉBERGEMENT UE À CONFIRMER], sous juridiction RGPD. Aucune copie de production n'est stockée hors de l'Union européenne.",
+          body: "Vos données et documents sont hébergés dans l'UE, chez un hébergeur situé dans l'UE, sous juridiction RGPD. Aucune copie de production n'est stockée hors de l'Union européenne.",
         },
         {
           title: "Accès cloisonnés, moindre privilège",
@@ -92,11 +91,11 @@ const copy: Localized<SecurityCopy> = {
         },
         {
           title: "Identité vérifiée, sanctions filtrées",
-          body: "Avant tout dépôt en votre nom, votre identité est vérifiée et confrontée aux listes de sanctions et de personnes politiquement exposées (PEP) par un prestataire spécialisé : [PRESTATAIRE KYC À CHOISIR]. C'est ce qui empêche qu'un tiers réclame votre remboursement à votre place.",
+          body: "Avant tout dépôt en votre nom, votre identité est vérifiée et confrontée aux listes de sanctions et de personnes politiquement exposées (PEP) par un prestataire spécialisé d'identification. C'est ce qui empêche qu'un tiers réclame votre remboursement à votre place.",
         },
         {
           title: "Signature électronique probante",
-          body: "Les mandats se signent électroniquement via [PRESTATAIRE DE SIGNATURE À CHOISIR], avec horodatage et dossier de preuve. L'exemplaire signé reste consultable à tout moment dans vos documents — vous n'avez jamais à nous croire sur ce que vous avez signé.",
+          body: "Les mandats se signent électroniquement via un prestataire de signature électronique, avec horodatage et dossier de preuve. L'exemplaire signé reste consultable à tout moment dans vos documents — vous n'avez jamais à nous croire sur ce que vous avez signé.",
         },
         {
           title: "Chaque décision automatisée, journalisée",
@@ -144,7 +143,6 @@ const copy: Localized<SecurityCopy> = {
       kicker: "Signalement",
       title: "Vous avez trouvé une faille ?",
       body: "Écrivez-nous directement : décrivez ce que vous avez observé, sans exploiter la faille au-delà de la démonstration et sans accéder aux données d'autres utilisateurs.",
-      emailNote: "[ADRESSE DE CONTACT SÉCURITÉ À CONFIGURER AVANT LA MISE EN PRODUCTION]",
       promise:
         "Notre engagement : un accusé de réception rapide, une correction priorisée, un retour sur ce qui a été fait — et aucune poursuite contre la recherche de bonne foi.",
     },
@@ -176,7 +174,7 @@ const copy: Localized<SecurityCopy> = {
         },
         {
           title: "Hosting in the European Union",
-          body: "Your data and documents are hosted in the EU, with [EU HOSTING PROVIDER TO BE CONFIRMED], under GDPR jurisdiction. No production copy is stored outside the European Union.",
+          body: "Your data and documents are hosted in the EU, with a hosting provider located in the EU, under GDPR jurisdiction. No production copy is stored outside the European Union.",
         },
         {
           title: "Partitioned access, least privilege",
@@ -184,11 +182,11 @@ const copy: Localized<SecurityCopy> = {
         },
         {
           title: "Identity verified, sanctions screened",
-          body: "Before any filing in your name, your identity is verified and checked against sanctions and politically-exposed-persons (PEP) lists by a specialised provider: [KYC PROVIDER TO BE CHOSEN]. This is what prevents a third party from claiming your refund in your place.",
+          body: "Before any filing in your name, your identity is verified and checked against sanctions and politically-exposed-persons (PEP) lists by a specialised identity-verification provider. This is what prevents a third party from claiming your refund in your place.",
         },
         {
           title: "Evidentiary electronic signature",
-          body: "Mandates are signed electronically through [E-SIGNATURE PROVIDER TO BE CHOSEN], with time-stamping and an evidence file. The signed copy stays available in your documents at all times — you never have to take our word for what you signed.",
+          body: "Mandates are signed electronically through an electronic-signature provider, with time-stamping and an evidence file. The signed copy stays available in your documents at all times — you never have to take our word for what you signed.",
         },
         {
           title: "Every automated decision, logged",
@@ -236,7 +234,6 @@ const copy: Localized<SecurityCopy> = {
       kicker: "Disclosure",
       title: "Found a vulnerability?",
       body: "Write to us directly: describe what you observed, without exploiting the flaw beyond demonstration and without accessing other users' data.",
-      emailNote: "[SECURITY CONTACT ADDRESS TO BE CONFIGURED BEFORE PRODUCTION LAUNCH]",
       promise:
         "Our commitment: a prompt acknowledgement, a prioritised fix, feedback on what was done — and no legal action against good-faith research.",
     },
@@ -380,7 +377,6 @@ export default function Page({ locale }: { locale: Locale }) {
                   {SECURITY_EMAIL}
                 </a>
               </p>
-              <p className="mt-1 font-mono text-xs text-mine">{t.disclosure.emailNote}</p>
               <p className="mt-4 max-w-[62ch] text-[15px] leading-relaxed text-mine">
                 {t.disclosure.promise}
               </p>

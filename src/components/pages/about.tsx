@@ -40,28 +40,18 @@ interface AboutCopy {
       problemsLink: string;
     };
   };
-  team: {
-    kicker: string;
-    title: string;
-    lede: string;
-    photoPlaceholder: string;
-    members: { role: string; placeholder: string }[];
-    note: string;
-  };
   figures: {
     kicker: string;
     title: string;
     lede: string;
     slots: string[];
     emptyValue: string;
-    placeholder: string;
     facts: (countries: string, floor: string) => string;
   };
   company: {
     kicker: string;
     title: string;
     lede: string;
-    rows: { label: string; value: string }[];
     note: string;
     legalLink: string;
   };
@@ -103,27 +93,6 @@ const copy: Localized<AboutCopy> = {
         problemsLink: "Ce qui peut mal tourner, et comment on le traite",
       },
     },
-    team: {
-      kicker: "L'équipe",
-      title: "On vous montre qui nous sommes.",
-      lede: "Vous nous confiez des mandats fiscaux, des relevés de courtage et des remboursements en transit : cela ne se fait pas avec un logo anonyme. Cette section présentera les personnes réelles qui traitent vos dossiers — leurs visages, leurs parcours, leurs responsabilités.",
-      photoPlaceholder: "[PHOTO]",
-      members: [
-        {
-          role: "Fondateur",
-          placeholder: "[NOM ET BIO RÉELS DU FONDATEUR À AJOUTER]",
-        },
-        {
-          role: "Opérations fiscales",
-          placeholder: "[NOM ET BIO RÉELS DE L'ÉQUIPE À AJOUTER]",
-        },
-        {
-          role: "Produit & automatisation",
-          placeholder: "[NOM ET BIO RÉELS DE L'ÉQUIPE À AJOUTER]",
-        },
-      ],
-      note: "Aucun visage d'illustration, aucun nom inventé : cette section restera en placeholder plutôt que fausse.",
-    },
     figures: {
       kicker: "Nos chiffres",
       title: "Les compteurs sont à zéro — et nous préférons vous le dire.",
@@ -134,20 +103,14 @@ const copy: Localized<AboutCopy> = {
         "Délai médian constaté",
       ],
       emptyValue: "—",
-      placeholder: "[CHIFFRES DE LANCEMENT À PUBLIER APRÈS LES PREMIERS DOSSIERS]",
       facts: (countries, floor) =>
         `Ce qui est déjà vérifiable aujourd'hui : ${countries} fiches pays documentées et datées, un barème public du premier au dernier euro, et une commission plancher de ${floor} facturée uniquement au succès.`,
     },
     company: {
       kicker: "L'entreprise",
       title: "Qui vous avez en face, juridiquement.",
-      lede: "Les informations d'immatriculation seront complétées avant l'ouverture commerciale — nous ne publions pas de données juridiques provisoires.",
-      rows: [
-        { label: "Forme juridique", value: "[FORME JURIDIQUE À COMPLÉTER]" },
-        { label: "SIREN", value: "[SIREN À COMPLÉTER]" },
-        { label: "Siège social", value: "[SIÈGE SOCIAL À COMPLÉTER]" },
-      ],
-      note: "Ces informations figureront aussi, en version complète, dans les mentions légales.",
+      lede: "Nous ne publions pas de données juridiques provisoires : les informations d'immatriculation figureront dans les mentions légales dès l'ouverture commerciale.",
+      note: "L'éditeur du site et ses coordonnées sont détaillés dans les mentions légales.",
       legalLink: "Consulter les mentions légales",
     },
     finalCta: {
@@ -186,27 +149,6 @@ const copy: Localized<AboutCopy> = {
         problemsLink: "What can go wrong, and how we handle it",
       },
     },
-    team: {
-      kicker: "The team",
-      title: "We show you who we are.",
-      lede: "You entrust us with tax mandates, brokerage statements and refunds in transit: that does not happen with an anonymous logo. This section will introduce the real people handling your claims — their faces, their backgrounds, their responsibilities.",
-      photoPlaceholder: "[PHOTO]",
-      members: [
-        {
-          role: "Founder",
-          placeholder: "[REAL FOUNDER NAME AND BIO TO BE ADDED]",
-        },
-        {
-          role: "Tax operations",
-          placeholder: "[REAL TEAM MEMBER NAME AND BIO TO BE ADDED]",
-        },
-        {
-          role: "Product & automation",
-          placeholder: "[REAL TEAM MEMBER NAME AND BIO TO BE ADDED]",
-        },
-      ],
-      note: "No stock faces, no invented names: this section stays a placeholder rather than a fake.",
-    },
     figures: {
       kicker: "Our numbers",
       title: "The counters read zero — and we would rather tell you.",
@@ -217,20 +159,14 @@ const copy: Localized<AboutCopy> = {
         "Median observed processing time",
       ],
       emptyValue: "—",
-      placeholder: "[LAUNCH FIGURES TO BE PUBLISHED AFTER THE FIRST CLAIMS]",
       facts: (countries, floor) =>
         `What is already verifiable today: ${countries} documented, dated country guides, a fee schedule public down to the last euro, and a ${floor} minimum fee charged only on success.`,
     },
     company: {
       kicker: "The company",
       title: "Who you are dealing with, legally.",
-      lede: "Registration details will be completed before commercial launch — we do not publish provisional legal data.",
-      rows: [
-        { label: "Legal form", value: "[LEGAL FORM TO BE COMPLETED]" },
-        { label: "SIREN", value: "[SIREN TO BE COMPLETED]" },
-        { label: "Registered office", value: "[REGISTERED OFFICE TO BE COMPLETED]" },
-      ],
-      note: "This information will also appear, in full, in the legal notice.",
+      lede: "We do not publish provisional legal data: registration details will appear in the legal notice at commercial launch.",
+      note: "The site publisher and its contact details are set out in the legal notice.",
       legalLink: "Read the legal notice",
     },
     finalCta: {
@@ -340,36 +276,6 @@ export default function Page({ locale }: { locale: Locale }) {
       </section>
 
       {/* ---------------------------------------------------------- */}
-      {/* TEAM — placeholder cards only, no invented people           */}
-      {/* ---------------------------------------------------------- */}
-      <section>
-        <Container wide className="py-14 sm:py-16">
-          <SectionHeading kicker={t.team.kicker} title={t.team.title} lede={t.team.lede} />
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {t.team.members.map((member) => (
-              <Card key={member.role} className="p-5">
-                <div
-                  className="flex h-40 items-center justify-center rounded-[4px] border border-dashed border-rule bg-paper"
-                  aria-hidden="true"
-                >
-                  <span className="font-mono text-xs text-mine">
-                    {t.team.photoPlaceholder}
-                  </span>
-                </div>
-                <p className="mt-4 font-mono text-xs font-medium uppercase tracking-wide text-mine">
-                  {member.role}
-                </p>
-                <p className="mt-2 font-mono text-[13px] leading-relaxed text-gold-ink">
-                  {member.placeholder}
-                </p>
-              </Card>
-            ))}
-          </div>
-          <p className="mt-5 font-mono text-[13px] text-mine">{t.team.note}</p>
-        </Container>
-      </section>
-
-      {/* ---------------------------------------------------------- */}
       {/* FIGURES — zero invented traction                            */}
       {/* ---------------------------------------------------------- */}
       <section className="border-y border-rule bg-white">
@@ -390,11 +296,6 @@ export default function Page({ locale }: { locale: Locale }) {
                 </div>
               ))}
             </div>
-            <div className="mt-6 rounded-[4px] bg-tint-gold px-3 py-2.5">
-              <p className="font-mono text-[13px] leading-relaxed text-gold-ink">
-                {t.figures.placeholder}
-              </p>
-            </div>
           </Card>
           <p className="mt-5 max-w-[75ch] text-[15px] leading-relaxed text-mine">
             {t.figures.facts(String(COUNTRIES.length), floor)}
@@ -403,7 +304,7 @@ export default function Page({ locale }: { locale: Locale }) {
       </section>
 
       {/* ---------------------------------------------------------- */}
-      {/* THE COMPANY — clean legal placeholders                      */}
+      {/* THE COMPANY — pointer to the legal notice                      */}
       {/* ---------------------------------------------------------- */}
       <section>
         <Container className="py-14 sm:py-16">
@@ -413,22 +314,7 @@ export default function Page({ locale }: { locale: Locale }) {
             lede={t.company.lede}
           />
           <Card className="mt-8 max-w-2xl p-6">
-            <dl className="space-y-4">
-              {t.company.rows.map((row) => (
-                <div
-                  key={row.label}
-                  className="grid gap-1 sm:grid-cols-[180px_1fr] sm:gap-4"
-                >
-                  <dt className="font-mono text-xs font-medium uppercase tracking-wide text-mine">
-                    {row.label}
-                  </dt>
-                  <dd className="font-mono text-[13px] leading-relaxed text-gold-ink">
-                    {row.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-5 border-t border-rule pt-4">
+            <div>
               <p className="text-[13px] leading-relaxed text-mine">{t.company.note}</p>
               <Link
                 href={href(locale, "legalNotice")}

@@ -208,7 +208,7 @@ const copy: Localized<HomeCopy> = {
         },
         {
           title: "Vous recevez le net",
-          body: "Le remboursement tombe, notre commission est prélevée à ce moment-là — jamais avant — et le solde vous est reversé. Dans votre registre, la ligne passe du hachuré or au vert plein : soldée.",
+          body: "Le remboursement tombe, notre commission est prélevée à ce moment-là — jamais avant — et le solde vous est reversé. Dans votre registre, la ligne passe de l'or hachuré au vert uni : c'est réglé.",
         },
       ],
       honesty:
@@ -227,11 +227,11 @@ const copy: Localized<HomeCopy> = {
       smallBody: (floor) =>
         `« Dossier trop petit » est la réponse habituelle du secteur sous plusieurs milliers d'euros. Notre chaîne de traitement automatisée — lecture des relevés, contrôles, génération des formulaires — abaisse notre seuil de rentabilité : quelques centaines d'euros de trop-perçu justifient déjà un dépôt, avec une commission plancher de ${floor}, facturée uniquement en cas de succès.`,
       compareLink:
-        "Comparer FiscalPlace aux alternatives — y compris ne rien faire",
+        "Comparer FiscalPlace aux alternatives, dont celle de ne rien réclamer",
     },
     pricing: {
       kicker: "Tarifs",
-      title: "Le barème est public. Le voici.",
+      title: "Nos tarifs sont publics, les voici.",
       lede: "Commission au succès uniquement, dégressive et marginale par tranche — comme le barème de l'impôt sur le revenu : chaque tranche du montant récupéré est facturée à son propre taux.",
       caption: "Barème de la commission au succès, par tranche du montant récupéré",
       colTier: "Tranche du montant récupéré",
@@ -252,7 +252,7 @@ const copy: Localized<HomeCopy> = {
     },
     honest: {
       kicker: "Transparence",
-      title: "Ce qu'on vous dit aussi quand ça ne vaut pas le coup.",
+      title: "Nous vous disons aussi quand ça n'en vaut pas la peine.",
       lede: "Un dossier qui ne vous rapporte rien ne devrait jamais vous être vendu. Trois cas fréquents où notre réponse est : ne déposez pas.",
       gbTitle: "Actions britanniques ordinaires",
       gbBody:
@@ -269,7 +269,7 @@ const copy: Localized<HomeCopy> = {
     },
     resources: {
       kicker: "Ressources",
-      title: "Les questions que vous vous posez vraiment, traitées à fond.",
+      title: "Les questions que vous vous posez, avec des réponses complètes.",
       lede: "Prix, échecs, comparaisons, classements : nous publions ce que le secteur préfère laisser flou.",
       readMin: (minutes) => `${minutes} min de lecture`,
       allLink: "Toutes les ressources",
@@ -333,7 +333,7 @@ const copy: Localized<HomeCopy> = {
         },
         {
           title: "You receive the net",
-          body: "The refund lands, our fee is taken at that moment — never before — and the balance is paid out to you. In your ledger, the line turns from gold hatching to solid green: settled.",
+          body: "The refund lands, our fee is taken at that moment — never before — and the balance is paid out to you. In your ledger, the line goes from hatched gold to plain green: it's settled.",
         },
       ],
       honesty:
@@ -351,11 +351,11 @@ const copy: Localized<HomeCopy> = {
       smallBody: (floor) =>
         `“Too small to bother” is the industry's standard answer below several thousand euros. Our automated pipeline — statement parsing, checks, form generation — lowers our break-even point: a few hundred euros of over-withholding already justifies filing, with a ${floor} minimum fee charged only on success.`,
       compareLink:
-        "Compare FiscalPlace with the alternatives — including doing nothing",
+        "Compare FiscalPlace with the alternatives, including not claiming at all",
     },
     pricing: {
       kicker: "Pricing",
-      title: "The fee schedule is public. Here it is.",
+      title: "Our fees are public. Here they are.",
       lede: "A success fee only, degressive and marginal by tranche — like income-tax brackets: each slice of the recovered amount is charged at its own rate.",
       caption: "Success-fee schedule, by slice of the recovered amount",
       colTier: "Slice of the recovered amount",
@@ -376,7 +376,7 @@ const copy: Localized<HomeCopy> = {
     },
     honest: {
       kicker: "Transparency",
-      title: "What we also tell you when it is not worth it.",
+      title: "We also tell you when it isn't worth it.",
       lede: "A claim that earns you nothing should never be sold to you. Three frequent cases where our answer is: do not file.",
       gbTitle: "Ordinary UK shares",
       gbBody:
@@ -393,7 +393,7 @@ const copy: Localized<HomeCopy> = {
     },
     resources: {
       kicker: "Resources",
-      title: "The questions you actually ask, answered in full.",
+      title: "The questions you're asking, with full answers.",
       lede: "Costs, failures, comparisons, rankings: we publish what the industry prefers to keep vague.",
       readMin: (minutes) => `${minutes} min read`,
       allLink: "All resources",

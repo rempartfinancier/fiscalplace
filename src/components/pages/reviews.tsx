@@ -8,7 +8,6 @@ import {
   Container,
   ButtonLink,
   Card,
-  Badge,
   SectionHeading,
   TrustLine,
 } from "@/components/ui/primitives";
@@ -16,8 +15,8 @@ import {
 /**
  * REVIEWS — the anti-fake-review page.
  * Hard guardrail (conventions §5): ZERO invented testimonials. The page ships
- * the finished structure (policy, verified-review card layout, third-party
- * platform slot) with explicit placeholders, and openly says why it is empty.
+ * the policy and what is already verifiable, and openly says why there is
+ * no review yet.
  */
 
 interface ReviewsCopy {
@@ -37,19 +36,6 @@ interface ReviewsCopy {
     counterValue: string;
     title: string;
     body: string;
-  };
-  grid: {
-    kicker: string;
-    title: string;
-    verifiedBadge: string;
-    ratingPlaceholder: string;
-    quotePlaceholder: string;
-    namePlaceholder: string;
-    datePlaceholder: string;
-    countryLabel: string;
-    countryPlaceholder: string;
-    amountLabel: string;
-    amountPlaceholder: string;
   };
   verify: {
     kicker: string;
@@ -94,7 +80,7 @@ const copy: Localized<ReviewsCopy> = {
         },
         {
           title: "Collecte et authentification par un tiers indépendant",
-          body: "Le recueil des avis et la vérification « client réel » passeront par une plateforme d'avis tierce, consultable hors de nos pages : [PLATEFORME D'AVIS TIERS À CHOISIR : EX. TRUSTPILOT — DÉCISION HUMAINE].",
+          body: "Le recueil des avis et la vérification « client réel » passeront par une plateforme d'avis tierce, consultable hors de nos pages.",
         },
       ],
     },
@@ -102,21 +88,7 @@ const copy: Localized<ReviewsCopy> = {
       counterLabel: "Avis publiés à ce jour",
       counterValue: "0",
       title: "Zéro avis affiché, et c'est volontaire",
-      body: "FiscalPlace est en lancement : aucun client réel n'a encore été remboursé, donc aucun avis réel n'existe. Plutôt que d'acheter des étoiles ou d'inventer des prénoms, nous publions la maquette exacte des futurs avis — note, date, pays du dossier, montant — et la laissons vide jusqu'aux premiers dossiers clôturés.",
-    },
-    grid: {
-      kicker: "L'emplacement",
-      title: "À quoi ressemblera chaque avis publié ici",
-      verifiedBadge: "Avis vérifié",
-      ratingPlaceholder: "[NOTE] / 5",
-      quotePlaceholder:
-        "[TÉMOIGNAGE CLIENT RÉEL À INTÉGRER APRÈS LES PREMIERS DOSSIERS CLÔTURÉS]",
-      namePlaceholder: "[PRÉNOM ET INITIALE]",
-      datePlaceholder: "[DATE DE L'AVIS]",
-      countryLabel: "Pays du dossier :",
-      countryPlaceholder: "[PAYS]",
-      amountLabel: "Montant récupéré :",
-      amountPlaceholder: "[MONTANT]",
+      body: "FiscalPlace est en lancement : aucun client réel n'a encore été remboursé, donc aucun avis réel n'existe. Plutôt que d'acheter des étoiles ou d'inventer des prénoms, nous préférons attendre : les premiers avis seront publiés ici dès que les premiers dossiers seront clôturés.",
     },
     verify: {
       kicker: "En attendant",
@@ -175,7 +147,7 @@ const copy: Localized<ReviewsCopy> = {
         },
         {
           title: "Collection and authentication by an independent third party",
-          body: "Review collection and “real client” verification will run through a third-party review platform, checkable outside our own pages: [THIRD-PARTY REVIEW PLATFORM TO BE CHOSEN: E.G. TRUSTPILOT — HUMAN DECISION].",
+          body: "Review collection and “real client” verification will run through a third-party review platform, checkable outside our own pages.",
         },
       ],
     },
@@ -183,21 +155,7 @@ const copy: Localized<ReviewsCopy> = {
       counterLabel: "Reviews published to date",
       counterValue: "0",
       title: "Zero reviews shown — on purpose",
-      body: "FiscalPlace is launching: no real client has been refunded yet, so no real review exists. Rather than buying stars or inventing first names, we publish the exact template of future reviews — rating, date, claim country, amount — and leave it empty until the first claims close.",
-    },
-    grid: {
-      kicker: "The slot",
-      title: "What every review published here will look like",
-      verifiedBadge: "Verified review",
-      ratingPlaceholder: "[RATING] / 5",
-      quotePlaceholder:
-        "[REAL CLIENT TESTIMONIAL — TO BE ADDED AFTER THE FIRST CLOSED CLAIMS]",
-      namePlaceholder: "[FIRST NAME AND INITIAL]",
-      datePlaceholder: "[REVIEW DATE]",
-      countryLabel: "Claim country:",
-      countryPlaceholder: "[COUNTRY]",
-      amountLabel: "Amount recovered:",
-      amountPlaceholder: "[AMOUNT]",
+      body: "FiscalPlace is launching: no real client has been refunded yet, so no real review exists. Rather than buying stars or inventing first names, we would rather wait: the first reviews will be published here once the first claims have closed.",
     },
     verify: {
       kicker: "In the meantime",
@@ -232,9 +190,6 @@ export function getMeta(locale: Locale): PageMeta {
   const t = copy[locale];
   return { title: t.metaTitle, description: t.metaDescription };
 }
-
-/** Three identical, honest slots: the layout is final, the content is awaited. */
-const REVIEW_SLOTS = [0, 1, 2] as const;
 
 export default function Page({ locale }: { locale: Locale }) {
   const t = copy[locale];
@@ -284,7 +239,7 @@ export default function Page({ locale }: { locale: Locale }) {
       </section>
 
       {/* -------------------------------------------------------------- */}
-      {/* HONEST STATE + REVIEW SLOTS                                     */}
+      {/* HONEST STATE                                                   */}
       {/* -------------------------------------------------------------- */}
       <section>
         <Container className="py-14 sm:py-16">
@@ -304,37 +259,6 @@ export default function Page({ locale }: { locale: Locale }) {
               {t.state.body}
             </p>
           </Card>
-
-          <SectionHeading className="mt-12" kicker={t.grid.kicker} title={t.grid.title} />
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {REVIEW_SLOTS.map((slot) => (
-              <Card as="article" key={slot} className="flex flex-col p-5">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="inline-flex items-baseline gap-2">
-                    <span aria-hidden="true" className="text-mine">
-                      ☆☆☆☆☆
-                    </span>
-                    <span className="font-mono text-xs text-mine">
-                      {t.grid.ratingPlaceholder}
-                    </span>
-                  </span>
-                  <Badge tone="neutral">{t.grid.verifiedBadge}</Badge>
-                </div>
-                <blockquote className="mt-4 flex-1 rounded-[4px] bg-paper px-3 py-3 text-[15px] leading-relaxed text-mine">
-                  {t.grid.quotePlaceholder}
-                </blockquote>
-                <footer className="mt-4 border-t border-rule pt-3">
-                  <p className="font-mono text-xs text-mine">
-                    {t.grid.namePlaceholder} · {t.grid.datePlaceholder}
-                  </p>
-                  <p className="mt-1 font-mono text-xs text-mine">
-                    {t.grid.countryLabel} {t.grid.countryPlaceholder} ·{" "}
-                    {t.grid.amountLabel} {t.grid.amountPlaceholder}
-                  </p>
-                </footer>
-              </Card>
-            ))}
-          </div>
         </Container>
       </section>
 

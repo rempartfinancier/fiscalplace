@@ -316,7 +316,7 @@ const copy: Localized<FaqCopy> = {
           {
             question: "Comment ouvrir un vrai compte ?",
             answer:
-              "La création de comptes réels ouvrira au lancement commercial [DATE D'OUVERTURE DES COMPTES À ANNONCER]. D'ici là, trois choses sont déjà possibles : chiffrer votre trop-perçu avec le simulateur (sans compte), explorer la démo pour voir le produit exact, et nous poser une question sur votre situation via le formulaire de contact — réponse sous 2 jours ouvrés.",
+              "La création de comptes réels ouvrira au lancement commercial, dont la date sera annoncée sur ce site. D'ici là, trois choses sont déjà possibles : chiffrer votre trop-perçu avec le simulateur (sans compte), explorer la démo pour voir le produit exact, et nous poser une question sur votre situation via le formulaire de contact — réponse sous 2 jours ouvrés.",
           },
         ],
         links: [
@@ -531,7 +531,7 @@ const copy: Localized<FaqCopy> = {
           {
             question: "How do I open a real account?",
             answer:
-              "Real account creation opens at commercial launch [ACCOUNT OPENING DATE TO BE ANNOUNCED]. Until then, three things are already possible: put a number on your over-withholding with the simulator (no account), explore the demo to see the exact product, and ask us a question about your situation through the contact form — answered within 2 business days.",
+              "Real account creation opens at commercial launch, the date of which will be announced on this site. Until then, three things are already possible: put a number on your over-withholding with the simulator (no account), explore the demo to see the exact product, and ask us a question about your situation through the contact form — answered within 2 business days.",
           },
         ],
         links: [
