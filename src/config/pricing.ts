@@ -145,6 +145,13 @@ export function computeCommission(recovered: number): CommissionResult {
 
 const toCents = (n: number) => Math.round(n * 100) / 100;
 
+/**
+ * Illustrative estimated recovery used by EVERY worked example of the hybrid
+ * model (specific-cases page, pricing page, "how we get paid", CGV), so the
+ * site never shows two different examples. Not a price, not a threshold.
+ */
+export const SPECIFIC_CASE_EXAMPLE_ESTIMATE = 20_000;
+
 export interface UpfrontResult {
   /** Commission the public grid yields on the ESTIMATED recovery. */
   estimatedCommission: CommissionResult;

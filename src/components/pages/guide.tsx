@@ -124,7 +124,7 @@ const copy: Localized<GuideCopy> = {
     ],
     bridge: {
       title: "If you would rather delegate the filing itself",
-      body: "Once the documents are gathered, the next step is filing the claim with each administration and following it through — typically several months to over a year, in the source country's language, with a risk of rejection if the file is incomplete. That is exactly the step we take on under direct mandate, on a success-fee basis only.",
+      body: "Once the documents are gathered, the next step is filing the claim with each administration and following it through — typically several months to over a year, in the source country's language, with a risk of rejection if the file is incomplete. That is exactly the step we take on under direct mandate, on a success-fee basis.",
       pricingLink: "See pricing",
       contactLink: "Contact us",
     },

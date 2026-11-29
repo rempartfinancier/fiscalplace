@@ -60,6 +60,7 @@ interface Copy {
     monitoring: { title: string; priceNote: (yearly: string) => string; desc: string };
   };
   whiteLabel: { kicker: string; title: string; desc: (revShare: string) => string; cta: string };
+  specific: { kicker: string; title: string; desc: (share: string) => string; cta: string };
   choose: {
     kicker: string;
     title: string;
@@ -82,7 +83,7 @@ const copy: Localized<Copy> = {
     flagship: {
       badge: "No win, no fee",
       title: "Récupération de A à Z",
-      desc: "Diagnostic, documents, mandat, formulaires, dépôt, relances, réconciliation, versement : nous prenons tout en charge, pour chaque pays concerné. Vous ne payez rien d'avance — un pourcentage dégressif s'applique au montant récupéré, et uniquement à lui.",
+      desc: "Diagnostic, documents, mandat, formulaires, dépôt, relances, réconciliation, versement : nous prenons tout en charge, pour chaque pays concerné. Sur un dossier standard, vous ne payez rien d'avance — un pourcentage dégressif s'applique au montant récupéré, et uniquement à lui.",
       bullets: [
         "Diagnostic gratuit, ligne à ligne — même s'il conclut qu'il n'y a rien à récupérer",
         "Honoraires prélevés uniquement sur les sommes effectivement récupérées",
@@ -139,6 +140,13 @@ const copy: Localized<Copy> = {
         `Proposez la récupération sous votre propre marque : portail à vos couleurs, suivi consolidé de tous vos clients, et ${revShare} des honoraires de résultat reversés sur chaque dossier apporté. Vos clients récupèrent leur argent, vous gardez la relation.`,
       cta: "Découvrir la marque blanche",
     },
+    specific: {
+      kicker: "Dossiers spécifiques",
+      title: "Société, structure, cas hors parcours standard ?",
+      desc: (share) =>
+        `Certains dossiers doivent être étudiés avant de pouvoir être déposés. Ils suivent la même grille, avec un précompte de commission : ${share} de la commission estimée, versés à l'acceptation d'un devis et déduits de la commission finale. Le déroulé, un exemple chiffré et les limites sont sur une page dédiée.`,
+      cta: "Voir les dossiers spécifiques",
+    },
     choose: {
       kicker: "Aide au choix",
       title: "Vous ne savez pas par où commencer ?",
@@ -178,7 +186,7 @@ const copy: Localized<Copy> = {
     flagship: {
       badge: "No win, no fee",
       title: "End-to-end recovery",
-      desc: "Diagnostic, documents, mandate, forms, filing, follow-ups, reconciliation, payout: we handle everything, for every country involved. You pay nothing upfront — a degressive percentage applies to the recovered amount, and to nothing else.",
+      desc: "Diagnostic, documents, mandate, forms, filing, follow-ups, reconciliation, payout: we handle everything, for every country involved. On a standard claim, you pay nothing upfront — a degressive percentage applies to the recovered amount, and to nothing else.",
       bullets: [
         "Free line-by-line diagnostic — even when it concludes there is nothing to recover",
         "Fees taken only from amounts actually recovered",
@@ -234,6 +242,13 @@ const copy: Localized<Copy> = {
       desc: (revShare) =>
         `Offer recovery under your own brand: a portal in your colours, consolidated tracking across all your clients, and ${revShare} of the success fee paid back to you on every referred claim. Your clients get their money back; you keep the relationship.`,
       cta: "Explore the white-label offer",
+    },
+    specific: {
+      kicker: "Complex claims",
+      title: "A company, a holding structure, a non-standard case?",
+      desc: (share) =>
+        `Some claims have to be reviewed before they can be filed. They follow the same grid, with an upfront payment on the fee: ${share} of the estimated fee, paid when a quote is accepted and credited against the final fee. The process, a worked example and the limits are on a dedicated page.`,
+      cta: "See complex claims",
     },
     choose: {
       kicker: "Where to start",
@@ -469,6 +484,30 @@ export default function Page({ locale }: { locale: Locale }) {
               <div className="mt-5">
                 <ButtonLink href={href(locale, "whiteLabel")} variant="secondary">
                   {t.whiteLabel.cta}
+                </ButtonLink>
+              </div>
+            </div>
+          </Card>
+        </Container>
+      </section>
+
+      {/* Specific cases — hybrid model */}
+      <section className="pb-14 sm:pb-16">
+        <Container>
+          <Card className="p-6 sm:p-8">
+            <div className="max-w-[75ch]">
+              <p className="mb-2 font-mono text-xs font-medium uppercase tracking-[0.08em] text-mine">
+                {t.specific.kicker}
+              </p>
+              <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">
+                {t.specific.title}
+              </h2>
+              <p className="mt-3 text-[16px] leading-relaxed text-mine">
+                {t.specific.desc(formatPercent(PRICING.upfrontShare, locale))}
+              </p>
+              <div className="mt-5">
+                <ButtonLink href={href(locale, "specificCases")} variant="secondary">
+                  {t.specific.cta}
                 </ButtonLink>
               </div>
             </div>

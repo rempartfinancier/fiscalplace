@@ -198,7 +198,7 @@ const copy: Localized<WhiteLabelCopy> = {
         {
           question: "Et si le dossier d'un client apporté échoue ?",
           answer:
-            "Il ne paie rien, nous n'encaissons rien, et vous ne touchez rien : la commission n'existe qu'au succès, la rétrocession non plus. Personne dans la chaîne n'a intérêt à déposer un dossier voué à l'échec — c'est le but.",
+            "Sur un dossier standard, il ne paie rien, nous n'encaissons rien, et vous ne touchez rien : la commission n'existe qu'au succès, la rétrocession non plus. Personne dans la chaîne n'a intérêt à déposer un dossier voué à l'échec — c'est le but.",
         },
       ],
     },
@@ -321,7 +321,7 @@ const copy: Localized<WhiteLabelCopy> = {
         {
           question: "What if a referred client's claim fails?",
           answer:
-            "They pay nothing, we collect nothing, and you receive nothing: the fee only exists on success, and so does the rebate. Nobody in the chain has an incentive to file a doomed claim — which is the point.",
+            "On a standard claim, they pay nothing, we collect nothing, and you receive nothing: the fee only exists on success, and so does the rebate. Nobody in the chain has an incentive to file a doomed claim — which is the point.",
         },
       ],
     },

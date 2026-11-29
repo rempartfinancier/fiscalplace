@@ -111,7 +111,7 @@ const copy: Localized<Copy> = {
         },
         {
           value: formatCurrency(0, "fr"),
-          label: "à avancer — la commission n'existe qu'au succès",
+          label: "à avancer sur un dossier standard — la commission n'existe qu'au succès",
         },
         {
           value: formatCurrency(threshold, "fr"),
@@ -189,7 +189,7 @@ const copy: Localized<Copy> = {
           title: "Le rejet",
           what: "Pièce jugée insuffisante, chaîne de détention incomplète, défaut de forme : le rejet existe, chez nous comme partout.",
           response:
-            "Nous analysons le motif, corrigeons et redéposons quand le dossier reste défendable, contestons quand le rejet nous paraît infondé. S'il est définitif, vous ne payez rien : c'est le principe de la commission au succès.",
+            "Nous analysons le motif, corrigeons et redéposons quand le dossier reste défendable, contestons quand le rejet nous paraît infondé. S'il est définitif, un dossier standard ne vous coûte rien : c'est le principe de la commission au succès.",
         },
         {
           title: "La prescription",
@@ -288,7 +288,7 @@ const copy: Localized<Copy> = {
         },
         {
           value: formatCurrency(0, "en"),
-          label: "upfront — the fee only exists on success",
+          label: "upfront on a standard claim — the fee only exists on success",
         },
         {
           value: formatCurrency(threshold, "en"),
@@ -366,7 +366,7 @@ const copy: Localized<Copy> = {
           title: "The rejection",
           what: "A document deemed insufficient, an incomplete chain of custody, a formal defect: rejections happen — to us as to everyone.",
           response:
-            "We analyse the reasoning, fix and refile when the claim remains defensible, and contest when the rejection looks unfounded. If it is final, you pay nothing: that is what success-only fees mean.",
+            "We analyse the reasoning, fix and refile when the claim remains defensible, and contest when the rejection looks unfounded. If it is final, a standard claim costs you nothing: that is what success-only fees mean.",
         },
         {
           title: "The statute of limitations",

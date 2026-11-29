@@ -69,6 +69,7 @@ function values(locale: Locale) {
     priority: c(PRICING.fixedServices.priorityHandling),
     subMonthly: c(PRICING.subscription.monthly),
     subYearly: c(PRICING.subscription.yearly),
+    upfrontShare: p(PRICING.upfrontShare, 0),
     humanReview: c(PRICING.humanReviewThreshold),
     smallThreshold: c(SMALL_CLAIM_ADVICE_THRESHOLD),
     chStat: p(CH.statutoryRate),
@@ -152,7 +153,7 @@ const copy: Localized<FaqCopy> = {
           },
           {
             question: "Une société ou une holding peut-elle utiliser le service ?",
-            answer: `Oui. Les entités suivent le même parcours avec des formulaires propres — W-8BEN-E côté américain (proposé en forfait à ${vFr.w8benE}), preuves de bénéficiaire effectif ailleurs. Les administrations examinent ce point de près depuis les scandales d'arbitrage de dividendes : prévoyez un peu plus de justificatifs qu'un particulier. Au-delà de ${vFr.instit} récupérés, une tarification volume se discute au cas par cas.`,
+            answer: `Oui. Les entités ont leurs formulaires propres — W-8BEN-E côté américain (proposé en forfait à ${vFr.w8benE}), preuves de bénéficiaire effectif ailleurs. Les administrations examinent ce point de près depuis les scandales d'arbitrage de dividendes : prévoyez un peu plus de justificatifs qu'un particulier. Selon la structure, le dossier suit le parcours standard ou relève d'un dossier spécifique, avec étude préalable et précompte de commission : nous vous l'indiquons par écrit avant tout paiement. Au-delà de ${vFr.instit} récupérés, une tarification volume se discute au cas par cas.`,
           },
           {
             question: "Y a-t-il un montant minimum de dossier ?",
@@ -171,11 +172,11 @@ const copy: Localized<FaqCopy> = {
         items: [
           {
             question: "Combien coûte la récupération ?",
-            answer: `Une commission au succès uniquement, dégressive et marginale par tranche du montant récupéré : ${vFr.t1} jusqu'à ${vFr.t1max}, ${vFr.t2} de ${vFr.t1max} à ${vFr.t2max}, ${vFr.t3} de ${vFr.t2max} à ${vFr.t3max}, ${vFr.t4} au-delà. Comme pour l'impôt sur le revenu, chaque tranche est facturée à son propre taux : changer de tranche ne renchérit jamais les tranches précédentes. S'y ajoutent deux garde-fous : un plancher de ${vFr.floor} et un plafond de ${vFr.cap} par dossier abouti.`,
+            answer: `Sur un dossier standard, une commission au succès uniquement, dégressive et marginale par tranche du montant récupéré : ${vFr.t1} jusqu'à ${vFr.t1max}, ${vFr.t2} de ${vFr.t1max} à ${vFr.t2max}, ${vFr.t3} de ${vFr.t2max} à ${vFr.t3max}, ${vFr.t4} au-delà. Comme pour l'impôt sur le revenu, chaque tranche est facturée à son propre taux : changer de tranche ne renchérit jamais les tranches précédentes. S'y ajoutent deux garde-fous : un plancher de ${vFr.floor} et un plafond de ${vFr.cap} par dossier abouti.`,
           },
           {
             question: "Et si la démarche échoue, je paie quoi ?",
-            answer: `${vFr.zero}. Pas de frais de dossier, pas d'avance, pas de frais d'étude. Le diagnostic initial est gratuit, y compris quand il conclut qu'il n'y a rien à récupérer. Un rejet définitif par l'administration ne vous coûte rien non plus : ce risque fait partie de notre modèle économique, pas du vôtre.`,
+            answer: `Sur un dossier standard : ${vFr.zero}. Pas de frais de dossier, pas d'avance, pas de frais d'étude. Le diagnostic initial est gratuit, y compris quand il conclut qu'il n'y a rien à récupérer. Un rejet définitif par l'administration ne vous coûte rien non plus : ce risque fait partie de notre modèle économique, pas du vôtre.`,
           },
           {
             question: `Pourquoi une commission plancher de ${vFr.floor} ?`,
@@ -183,7 +184,11 @@ const copy: Localized<FaqCopy> = {
           },
           {
             question: "Y a-t-il des frais cachés ou des options payantes ?",
-            answer: `La commission au succès couvre tout le parcours standard. À côté, des forfaits fixes existent pour des besoins ponctuels, tous publics : W-8BEN à ${vFr.w8ben} (${vFr.w8benE} pour une entité), certificat de résidence fiscale à ${vFr.resCert}, ITIN à ${vFr.itin} (déduit de la commission si vous basculez en récupération complète), traitement prioritaire à ${vFr.priority} pour un dossier proche de la prescription. L'abonnement de surveillance multi-portefeuille (${vFr.subMonthly} par mois ou ${vFr.subYearly} par an) est optionnel. Il n'existe aucun autre frais.`,
+            answer: `La commission au succès couvre tout le parcours standard. À côté, des forfaits fixes existent pour des besoins ponctuels, tous publics : W-8BEN à ${vFr.w8ben} (${vFr.w8benE} pour une entité), certificat de résidence fiscale à ${vFr.resCert}, ITIN à ${vFr.itin} (déduit de la commission si vous basculez en récupération complète), traitement prioritaire à ${vFr.priority} pour un dossier proche de la prescription. L'abonnement de surveillance multi-portefeuille (${vFr.subMonthly} par mois ou ${vFr.subYearly} par an) est optionnel. Sur un dossier standard, il n'existe aucun autre frais ; les dossiers spécifiques donnent lieu à un précompte de commission, traité dans la question suivante.`,
+          },
+          {
+            question: "Qu'est-ce qu'un dossier spécifique, et pourquoi un précompte ?",
+            answer: `Certains dossiers (sociétés, structures de détention, situations hors parcours standard) demandent une étude préalable avant tout dépôt. Pour ceux-là, nous demandons un précompte de commission : ${vFr.upfrontShare} de la commission estimée selon le barème public, versés à l'acceptation d'un devis et déduits de la commission finale. Le solde n'est dû qu'au succès. La page « Dossiers spécifiques » détaille le déroulé, un exemple chiffré et les limites.`,
           },
           {
             question: `Concrètement, sur ${vFr.exAmount} récupérés, vous prenez combien ?`,
@@ -193,6 +198,7 @@ const copy: Localized<FaqCopy> = {
         links: [
           { key: "pricing", label: "Le barème complet" },
           { key: "howWeGetPaid", label: "Comment nous sommes payés" },
+          { key: "specificCases", label: "Dossiers spécifiques" },
         ],
       },
       {
@@ -260,7 +266,7 @@ const copy: Localized<FaqCopy> = {
           {
             question: "Que se passe-t-il si l'administration rejette la demande ?",
             answer:
-              "D'abord, comprendre le motif : la plupart des rejets sont documentaires — certificat inadapté, chaîne de détention insuffisamment prouvée, formulaire périmé — et se corrigent. Nous redéposons alors tant que la prescription est ouverte, sans frais supplémentaires. Si le rejet est définitif, vous ne payez rien : pas de récupération, pas de commission. Nous publions d'ailleurs les sept motifs de rejet les plus fréquents dans nos ressources, avec notre parade pour chacun.",
+              "D'abord, comprendre le motif : la plupart des rejets sont documentaires — certificat inadapté, chaîne de détention insuffisamment prouvée, formulaire périmé — et se corrigent. Nous redéposons alors tant que la prescription est ouverte, sans frais supplémentaires. Si le rejet est définitif, un dossier standard ne vous coûte rien : pas de récupération, pas de commission. Nous publions d'ailleurs les sept motifs de rejet les plus fréquents dans nos ressources, avec notre parade pour chacun.",
           },
         ],
         links: [
@@ -367,7 +373,7 @@ const copy: Localized<FaqCopy> = {
           },
           {
             question: "Can a company or holding structure use the service?",
-            answer: `Yes. Entities follow the same journey with their own forms — W-8BEN-E on the US side (available as a ${vEn.w8benE} fixed-fee service), beneficial-ownership evidence elsewhere. Administrations scrutinise this point closely since the dividend-arbitrage scandals: expect somewhat more paperwork than an individual. Above ${vEn.instit} recovered, volume pricing is quoted case by case.`,
+            answer: `Yes. Entities have their own forms — W-8BEN-E on the US side (available as a ${vEn.w8benE} fixed-fee service), beneficial-ownership evidence elsewhere. Administrations scrutinise this point closely since the dividend-arbitrage scandals: expect somewhat more paperwork than an individual. Depending on the structure, the claim either goes through the standard route or is a complex claim, with a preliminary review and an upfront payment on the fee: we tell you which in writing, before any payment. Above ${vEn.instit} recovered, volume pricing is quoted case by case.`,
           },
           {
             question: "Is there a minimum claim size?",
@@ -386,11 +392,11 @@ const copy: Localized<FaqCopy> = {
         items: [
           {
             question: "How much does recovery cost?",
-            answer: `A success fee only, degressive and marginal by tranche of the recovered amount: ${vEn.t1} up to ${vEn.t1max}, ${vEn.t2} from ${vEn.t1max} to ${vEn.t2max}, ${vEn.t3} from ${vEn.t2max} to ${vEn.t3max}, ${vEn.t4} above. Like income-tax brackets, each slice is charged at its own rate: moving into a higher tranche never makes the earlier slices more expensive. Two guardrails apply on top: a ${vEn.floor} floor and a ${vEn.cap} cap per successful claim.`,
+            answer: `On a standard claim, a success fee only, degressive and marginal by tranche of the recovered amount: ${vEn.t1} up to ${vEn.t1max}, ${vEn.t2} from ${vEn.t1max} to ${vEn.t2max}, ${vEn.t3} from ${vEn.t2max} to ${vEn.t3max}, ${vEn.t4} above. Like income-tax brackets, each slice is charged at its own rate: moving into a higher tranche never makes the earlier slices more expensive. Two guardrails apply on top: a ${vEn.floor} floor and a ${vEn.cap} cap per successful claim.`,
           },
           {
             question: "And if the claim fails, what do I pay?",
-            answer: `${vEn.zero}. No file fee, no advance, no assessment fee. The initial diagnostic is free, including when it concludes there is nothing to recover. A final rejection by the administration costs you nothing either: that risk is part of our business model, not yours.`,
+            answer: `On a standard claim: ${vEn.zero}. No file fee, no advance, no assessment fee. The initial diagnostic is free, including when it concludes there is nothing to recover. A final rejection by the administration costs you nothing either: that risk is part of our business model, not yours.`,
           },
           {
             question: `Why a ${vEn.floor} minimum fee?`,
@@ -398,7 +404,11 @@ const copy: Localized<FaqCopy> = {
           },
           {
             question: "Are there hidden fees or paid options?",
-            answer: `The success fee covers the entire standard journey. Alongside it, fixed-fee services exist for one-off needs, all public: W-8BEN at ${vEn.w8ben} (${vEn.w8benE} for an entity), certificate of tax residence at ${vEn.resCert}, ITIN at ${vEn.itin} (deducted from the success fee if you upgrade to full recovery), priority handling at ${vEn.priority} for a claim close to its filing deadline. The multi-portfolio monitoring subscription (${vEn.subMonthly} per month or ${vEn.subYearly} per year) is optional. No other fee exists.`,
+            answer: `The success fee covers the entire standard journey. Alongside it, fixed-fee services exist for one-off needs, all public: W-8BEN at ${vEn.w8ben} (${vEn.w8benE} for an entity), certificate of tax residence at ${vEn.resCert}, ITIN at ${vEn.itin} (deducted from the success fee if you upgrade to full recovery), priority handling at ${vEn.priority} for a claim close to its filing deadline. The multi-portfolio monitoring subscription (${vEn.subMonthly} per month or ${vEn.subYearly} per year) is optional. On a standard claim, no other fee exists; complex claims involve an upfront payment on the fee, covered in the next question.`,
+          },
+          {
+            question: "What is a complex claim, and why an upfront payment?",
+            answer: `Some claims (companies, holding structures, situations outside the standard route) need a preliminary review before anything is filed. For those, we ask for an upfront payment on our fee: ${vEn.upfrontShare} of the fee estimated under the public grid, paid when a quote is accepted and credited against the final fee. The balance is due on success only. The “Complex claims” page sets out the process, a worked example and the limits.`,
           },
           {
             question: `Concretely, on ${vEn.exAmount} recovered, how much do you take?`,
@@ -408,6 +418,7 @@ const copy: Localized<FaqCopy> = {
         links: [
           { key: "pricing", label: "The full fee schedule" },
           { key: "howWeGetPaid", label: "How we get paid" },
+          { key: "specificCases", label: "Complex claims" },
         ],
       },
       {
@@ -475,7 +486,7 @@ const copy: Localized<FaqCopy> = {
           {
             question: "What happens if the administration rejects the claim?",
             answer:
-              "First, understand the ground: most rejections are documentary — unsuitable certificate, insufficiently proven chain of custody, outdated form — and can be fixed. We then refile as long as the limitation period is open, at no extra cost. If the rejection is final, you pay nothing: no recovery, no fee. We also publish the seven most frequent rejection grounds in our resources, with our counter-measure for each.",
+              "First, understand the ground: most rejections are documentary — unsuitable certificate, insufficiently proven chain of custody, outdated form — and can be fixed. We then refile as long as the limitation period is open, at no extra cost. If the rejection is final, a standard claim costs you nothing: no recovery, no fee. We also publish the seven most frequent rejection grounds in our resources, with our counter-measure for each.",
           },
         ],
         links: [

@@ -80,12 +80,12 @@ const fr: CommonStrings = {
     menu: "Menu",
     close: "Fermer",
   },
-  trustLine: "No win, no fee · Tarifs 100 % publics · FR / EN",
+  trustLine: "No win, no fee sur les dossiers standard · Tarifs 100 % publics · FR / EN",
   demoBanner:
     "Espace de démonstration : toutes les données affichées sont fictives et servent à illustrer le produit.",
   footer: {
     baseline:
-      "FiscalPlace récupère le trop-perçu de retenue à la source sur vos dividendes étrangers. En direct, sans avance de frais, avec des tarifs publics.",
+      "FiscalPlace récupère le trop-perçu de retenue à la source sur vos dividendes étrangers. En direct, avec des tarifs publics, et sans avance de frais sur les dossiers standard.",
     services: "Services",
     countries: "Pays",
     resources: "Ressources",
@@ -144,11 +144,11 @@ const en: CommonStrings = {
     menu: "Menu",
     close: "Close",
   },
-  trustLine: "No win, no fee · Pricing 100% public · FR / EN",
+  trustLine: "No win, no fee on standard claims · Pricing 100% public · FR / EN",
   demoBanner: "Demo environment: all data shown is fictitious and illustrates the product.",
   footer: {
     baseline:
-      "FiscalPlace recovers over-withheld tax on your foreign dividends. Direct to you, no upfront fees, public pricing.",
+      "FiscalPlace recovers over-withheld tax on your foreign dividends. Direct to you, public pricing, and no upfront fees on standard claims.",
     services: "Services",
     countries: "Countries",
     resources: "Resources",

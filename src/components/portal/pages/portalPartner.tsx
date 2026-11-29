@@ -111,7 +111,7 @@ const copy: Localized<PartnerCopy> = {
       formulaNote: (share) =>
         `Rétrocession = ${share} × commission FiscalPlace effectivement encaissée (barème public).`,
       zeroNote:
-        "Une ligne à 0 € n'est pas une anomalie : tant qu'un dossier n'a pas abouti, personne ne paie rien — ni votre client, ni vous. Le « no win, no fee » vaut aussi pour les rétrocessions.",
+        "Une ligne à 0 € n'est pas une anomalie : tant qu'un dossier standard n'a pas abouti, personne ne paie rien — ni votre client, ni vous. Le « no win, no fee » vaut aussi pour les rétrocessions.",
     },
     payout: {
       title: "Versement des rétrocessions",
@@ -167,7 +167,7 @@ const copy: Localized<PartnerCopy> = {
       formulaNote: (share) =>
         `Referral commission = ${share} × FiscalPlace fee actually collected (public grid).`,
       zeroNote:
-        "A €0 line is not an anomaly: until a claim succeeds, nobody pays anything — neither your client nor you. “No win, no fee” applies to referral commissions too.",
+        "A €0 line is not an anomaly: until a standard claim succeeds, nobody pays anything — neither your client nor you. “No win, no fee” applies to referral commissions too.",
     },
     payout: {
       title: "Commission payouts",

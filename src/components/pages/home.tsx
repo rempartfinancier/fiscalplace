@@ -167,7 +167,7 @@ const copy: Localized<HomeCopy> = {
     metaTitle:
       "FiscalPlace — Récupérez le trop-perçu de retenue à la source sur vos dividendes étrangers",
     metaDescription:
-      "Dividendes suisses, américains, allemands… La retenue prélevée dépasse souvent ce que la convention fiscale autorise. FiscalPlace récupère l'écart pour vous : sans avance de frais, tarifs publics, suivi en ligne.",
+      "Dividendes suisses, américains, allemands… La retenue prélevée dépasse souvent ce que la convention fiscale autorise. FiscalPlace récupère l'écart pour vous : tarifs publics, suivi en ligne, sans avance de frais sur un dossier standard.",
     hero: {
       kicker: "Retenue à la source · dividendes étrangers",
       h1: (gross, withheld, owed) => (
@@ -176,7 +176,7 @@ const copy: Localized<HomeCopy> = {
           <Num tone="debit">{withheld}</Num>. Seuls <Num tone="brand">{owed}</Num> étaient dus.
         </>
       ),
-      sub: "FiscalPlace récupère l'écart directement auprès du fisc étranger, pour votre compte. Sans avance de frais — nous ne sommes payés que si vous l'êtes — et avec un barème public, du premier au dernier euro.",
+      sub: "FiscalPlace récupère l'écart directement auprès du fisc étranger, pour votre compte. Sur un dossier standard, aucune avance de frais : nous ne sommes payés que si vous l'êtes. Et le barème est public, du premier au dernier euro.",
     },
     registry: {
       kicker: "Le registre",
@@ -232,7 +232,7 @@ const copy: Localized<HomeCopy> = {
     pricing: {
       kicker: "Tarifs",
       title: "Le barème est public. Le voici.",
-      lede: "Commission au succès uniquement, dégressive et marginale par tranche — comme le barème de l'impôt sur le revenu : chaque tranche du montant récupéré est facturée à son propre taux.",
+      lede: "Commission au succès, dégressive et marginale par tranche — comme le barème de l'impôt sur le revenu : chaque tranche du montant récupéré est facturée à son propre taux. Rien n'est avancé sur un dossier standard.",
       caption: "Barème de la commission au succès, par tranche du montant récupéré",
       colTier: "Tranche du montant récupéré",
       colRate: "Taux",
@@ -291,7 +291,7 @@ const copy: Localized<HomeCopy> = {
     metaTitle:
       "FiscalPlace — Recover over-withheld tax on your foreign dividends",
     metaDescription:
-      "Swiss, US, German dividends… The tax withheld often exceeds what the treaty allows. FiscalPlace recovers the difference for you: no upfront fees, public pricing, online tracking.",
+      "Swiss, US, German dividends… The tax withheld often exceeds what the treaty allows. FiscalPlace recovers the difference for you: public pricing, online tracking, no upfront fees on a standard claim.",
     hero: {
       kicker: "Withholding tax · foreign dividends",
       h1: (gross, withheld, owed) => (
@@ -301,7 +301,7 @@ const copy: Localized<HomeCopy> = {
           <Num tone="brand">{owed}</Num> was owed.
         </>
       ),
-      sub: "FiscalPlace recovers the difference directly from the foreign tax authority, on your behalf. No upfront fees — we only get paid when you do — and a fee schedule that is public down to the last euro.",
+      sub: "FiscalPlace recovers the difference directly from the foreign tax authority, on your behalf. On a standard claim, no upfront fees: we only get paid when you do. And the fee schedule is public down to the last euro.",
     },
     registry: {
       kicker: "The ledger",
@@ -356,7 +356,7 @@ const copy: Localized<HomeCopy> = {
     pricing: {
       kicker: "Pricing",
       title: "The fee schedule is public. Here it is.",
-      lede: "A success fee only, degressive and marginal by tranche — like income-tax brackets: each slice of the recovered amount is charged at its own rate.",
+      lede: "A success fee, degressive and marginal by tranche — like income-tax brackets: each slice of the recovered amount is charged at its own rate. Nothing is paid upfront on a standard claim.",
       caption: "Success-fee schedule, by slice of the recovered amount",
       colTier: "Slice of the recovered amount",
       colRate: "Rate",

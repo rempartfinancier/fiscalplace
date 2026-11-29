@@ -187,7 +187,7 @@ const copy: Localized<MonitoringCopy> = {
         },
         {
           title: "La récupération se paie séparément — et seulement au succès",
-          body: "L'abonnement couvre la veille, les alertes et le tableau consolidé. Quand vous déclenchez une récupération, elle suit le barème public de la commission au succès : rien d'avance, rien en cas d'échec, et le forfait de veille ne s'y ajoute jamais en double.",
+          body: "L'abonnement couvre la veille, les alertes et le tableau consolidé. Quand vous déclenchez une récupération, elle suit le barème public de la commission au succès : sur un dossier standard, rien d'avance, rien en cas d'échec, et le forfait de veille ne s'y ajoute jamais en double.",
         },
         {
           title: "La veille vaut ce que valent les relevés reçus",
@@ -335,7 +335,7 @@ const copy: Localized<MonitoringCopy> = {
         },
         {
           title: "Recovery is paid separately — and only on success",
-          body: "The subscription covers the watch, the alerts and the consolidated dashboard. When you trigger a recovery, it follows the public success-fee schedule: nothing upfront, nothing on failure, and the monitoring fee is never double-charged on top.",
+          body: "The subscription covers the watch, the alerts and the consolidated dashboard. When you trigger a recovery, it follows the public success-fee schedule: on a standard claim, nothing upfront, nothing on failure, and the monitoring fee is never double-charged on top.",
         },
         {
           title: "The watch is only as good as the statements received",

@@ -125,7 +125,7 @@ const copy: Localized<ReviewsCopy> = {
       cards: [
         {
           title: "Le barème, en entier",
-          body: "Tous nos prix sont publics : commission au succès tranche par tranche, plancher, plafond, forfaits fixes, exemples calculés. Aucun « sur devis ».",
+          body: "Tous nos prix sont publics : commission au succès tranche par tranche, plancher, plafond, forfaits fixes, exemples calculés.",
           linkLabel: "Voir les tarifs publics",
         },
         {
@@ -206,7 +206,7 @@ const copy: Localized<ReviewsCopy> = {
       cards: [
         {
           title: "The fee schedule, in full",
-          body: "All our prices are public: success fee slice by slice, floor, cap, fixed-fee services, worked examples. Nothing is “on request”.",
+          body: "All our prices are public: success fee slice by slice, floor, cap, fixed-fee services, worked examples.",
           linkLabel: "See the public pricing",
         },
         {

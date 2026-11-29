@@ -208,7 +208,7 @@ const copy: Localized<W8Copy> = {
         },
         {
           title: "Il ne répare pas le passé",
-          body: "Le W-8BEN n'a aucun effet rétroactif : les dividendes déjà prélevés au taux plein le restent. Pour ces montants-là, il faut une demande de remboursement — un autre service, facturé uniquement au succès.",
+          body: "Le W-8BEN n'a aucun effet rétroactif : les dividendes déjà prélevés au taux plein le restent. Pour ces montants-là, il faut une demande de remboursement — un autre service, facturé au succès.",
         },
       ],
       recoveryLink: "Récupérer ce qui a déjà été prélevé",
@@ -354,7 +354,7 @@ const copy: Localized<W8Copy> = {
         },
         {
           title: "It does not fix the past",
-          body: "The W-8BEN has no retroactive effect: dividends already withheld at the full rate stay withheld. Those amounts need a refund claim — a separate service, charged only on success.",
+          body: "The W-8BEN has no retroactive effect: dividends already withheld at the full rate stay withheld. Those amounts need a refund claim — a separate service, charged on success.",
         },
       ],
       recoveryLink: "Recover what was already withheld",

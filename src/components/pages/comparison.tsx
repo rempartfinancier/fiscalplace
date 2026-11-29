@@ -130,7 +130,7 @@ const copy: Localized<Copy> = {
           diy: `${formatCurrency(0, "fr")} de frais de service — plus les certificats, les envois recommandés et vos heures.`,
           broker:
             "Variable selon l'établissement : parfois inclus, souvent facturé par dossier ou réservé aux comptes importants. Demandez la grille écrite.",
-          fp: `Commission au succès uniquement : de ${formatPercent(bottomRate, "fr")} à ${formatPercent(topRate, "fr")} par tranche marginale, plancher ${formatCurrency(floor, "fr")}, plafond ${formatCurrency(cap, "fr")}. Pas de récupération = ${formatCurrency(0, "fr")}.`,
+          fp: `Commission au succès : de ${formatPercent(bottomRate, "fr")} à ${formatPercent(topRate, "fr")} par tranche marginale, plancher ${formatCurrency(floor, "fr")}, plafond ${formatCurrency(cap, "fr")}. Dossier standard sans récupération = ${formatCurrency(0, "fr")}. Dossiers spécifiques : précompte de ${formatPercent(PRICING.upfrontShare, "fr")} de la commission estimée, déduit de la commission finale.`,
         },
         {
           criterion: "Temps passé",
@@ -279,7 +279,7 @@ const copy: Localized<Copy> = {
           diy: `${formatCurrency(0, "en")} in service fees — plus certificates, registered mail and your own hours.`,
           broker:
             "Varies by institution: sometimes included, often billed per claim or reserved for large accounts. Ask for the written fee schedule.",
-          fp: `Success fee only: ${formatPercent(bottomRate, "en")} to ${formatPercent(topRate, "en")} per marginal tranche, ${formatCurrency(floor, "en")} floor, ${formatCurrency(cap, "en")} cap. No recovery = ${formatCurrency(0, "en")}.`,
+          fp: `Success fee: ${formatPercent(bottomRate, "en")} to ${formatPercent(topRate, "en")} per marginal tranche, ${formatCurrency(floor, "en")} floor, ${formatCurrency(cap, "en")} cap. Standard claim with no recovery = ${formatCurrency(0, "en")}. Complex claims: upfront payment of ${formatPercent(PRICING.upfrontShare, "en")} of the estimated fee, credited against the final fee.`,
         },
         {
           criterion: "Time spent",

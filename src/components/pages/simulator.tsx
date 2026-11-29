@@ -58,7 +58,7 @@ const copy: Localized<{
         {
           swatch: "gold",
           title: "La ligne surlignée : votre trop-perçu",
-          body: "La différence entre les deux lignes. Hachurée or tant qu'elle reste un potentiel, verte une fois récupérée. C'est la seule base de notre commission — facturée au succès, jamais avant.",
+          body: "La différence entre les deux lignes. Hachurée or tant qu'elle reste un potentiel, verte une fois récupérée. C'est la seule base de notre commission, facturée au succès.",
         },
       ],
     },
@@ -80,7 +80,7 @@ const copy: Localized<{
         },
         {
           q: "Que se passe-t-il ensuite ?",
-          a: "Vous ouvrez un dossier et importez vos relevés. Nous réalisons un diagnostic ligne à ligne, gratuit. Vous validez ce qui mérite d'être déposé, nous préparons et déposons les demandes, puis nous relançons chaque administration jusqu'au versement. Vous ne payez qu'au succès : commission dégressive par tranches, plancher {floor}, plafond {cap} par dossier.",
+          a: "Vous ouvrez un dossier et importez vos relevés. Nous réalisons un diagnostic ligne à ligne, gratuit. Vous validez ce qui mérite d'être déposé, nous préparons et déposons les demandes, puis nous relançons chaque administration jusqu'au versement. Sur un dossier standard, vous ne payez qu'au succès : commission dégressive par tranches, plancher {floor}, plafond {cap} par dossier.",
         },
       ],
     },
@@ -111,7 +111,7 @@ const copy: Localized<{
         {
           swatch: "gold",
           title: "The highlighted line: your over-withholding",
-          body: "The difference between the two. Gold-hatched while it remains potential, green once recovered. It is the only base for our fee — charged on success, never before.",
+          body: "The difference between the two. Gold-hatched while it remains potential, green once recovered. It is the only base for our fee, charged on success.",
         },
       ],
     },
@@ -133,7 +133,7 @@ const copy: Localized<{
         },
         {
           q: "What happens next?",
-          a: "You open a claim and import your statements. We run a line-by-line diagnostic, free of charge. You approve what is worth filing, we prepare and file the claims, then chase each administration until the money is paid. You only pay on success: a degressive bracket fee, {floor} floor, {cap} cap per claim.",
+          a: "You open a claim and import your statements. We run a line-by-line diagnostic, free of charge. You approve what is worth filing, we prepare and file the claims, then chase each administration until the money is paid. On a standard claim, you only pay on success: a degressive bracket fee, {floor} floor, {cap} cap per claim.",
         },
       ],
     },

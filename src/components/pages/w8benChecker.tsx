@@ -87,7 +87,7 @@ const copy: Localized<PageCopy> = {
         },
         {
           question: "Que se passe-t-il pendant la période où le formulaire était expiré ?",
-          answer: `Chaque dividende versé pendant cette période a été retenu à ${STATUTORY.fr} au lieu de ${TREATY.fr}. Ce trop-prélevé ne revient pas tout seul : il se récupère par une demande de remboursement auprès de l'administration américaine, dans la limite du délai de prescription — en règle générale ${US.sol.years} ans par prélèvement. Notre service de récupération s'en charge, payé uniquement au succès.`,
+          answer: `Chaque dividende versé pendant cette période a été retenu à ${STATUTORY.fr} au lieu de ${TREATY.fr}. Ce trop-prélevé ne revient pas tout seul : il se récupère par une demande de remboursement auprès de l'administration américaine, dans la limite du délai de prescription — en règle générale ${US.sol.years} ans par prélèvement. Notre service de récupération s'en charge, payé au succès.`,
         },
         {
           question: "Le renouvellement est-il différent du premier dépôt ?",
@@ -151,7 +151,7 @@ const copy: Localized<PageCopy> = {
         },
         {
           question: "What about the period when the form was expired?",
-          answer: `Every dividend paid during that period was withheld at ${STATUTORY.en} instead of ${TREATY.en}. That over-withholding does not come back on its own: it is recovered through a refund claim with the US administration, within the statute of limitations — as a general rule ${US.sol.years} years per withholding. Our recovery service handles it, paid only on success.`,
+          answer: `Every dividend paid during that period was withheld at ${STATUTORY.en} instead of ${TREATY.en}. That over-withholding does not come back on its own: it is recovered through a refund claim with the US administration, within the statute of limitations — as a general rule ${US.sol.years} years per withholding. Our recovery service handles it, paid on success.`,
         },
         {
           question: "Is renewing different from the first filing?",

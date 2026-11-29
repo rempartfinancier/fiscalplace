@@ -92,7 +92,7 @@ const copy: Localized<BillingCopy> = {
       "Vos factures FiscalPlace : commissions au succès déduites des versements, services à prix fixe, débours à prix coûtant. Détail ligne à ligne.",
     lede: {
       before:
-        "Vous n'êtes facturé qu'au succès : la commission est déduite du versement, jamais demandée d'avance — le modèle complet est expliqué sur ",
+        "Sur un dossier standard, vous n'êtes facturé qu'au succès : la commission est déduite du versement, jamais demandée d'avance — le modèle complet est expliqué sur ",
       link: "comment nous sommes payés",
       after: ".",
     },
@@ -132,7 +132,7 @@ const copy: Localized<BillingCopy> = {
     },
     model: {
       kicker: "Le modèle",
-      title: "Pas de récupération, pas de facture",
+      title: "Dossier standard : pas de récupération, pas de facture",
       body: (floor, cap) =>
         `Commission dégressive par tranches marginales, uniquement sur les montants effectivement récupérés : minimum ${floor} par dossier abouti, plafond ${cap} par dossier, et zéro frais si la démarche n'aboutit pas.`,
       cta: "Comment nous sommes payés",
@@ -144,7 +144,7 @@ const copy: Localized<BillingCopy> = {
       "Your FiscalPlace invoices: success fees deducted from payouts, fixed-fee services, disbursements at cost. Line-by-line detail.",
     lede: {
       before:
-        "You are only billed on success: the fee is deducted from the payout, never charged upfront — the full model is explained on ",
+        "On a standard claim, you are only billed on success: the fee is deducted from the payout, never charged upfront — the full model is explained on ",
       link: "how we get paid",
       after: ".",
     },
@@ -184,7 +184,7 @@ const copy: Localized<BillingCopy> = {
     },
     model: {
       kicker: "The model",
-      title: "No recovery, no invoice",
+      title: "Standard claims: no recovery, no invoice",
       body: (floor, cap) =>
         `A degressive fee by marginal tranche, charged only on amounts actually recovered: ${floor} minimum per successful claim, capped at ${cap} per claim — and nothing at all if the claim fails.`,
       cta: "How we get paid",

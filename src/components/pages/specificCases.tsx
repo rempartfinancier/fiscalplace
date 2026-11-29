@@ -3,7 +3,12 @@ import type { Locale, Localized } from "@/lib/i18n";
 import { formatCurrency, formatPercent } from "@/lib/i18n";
 import type { PageMeta } from "@/lib/page-registry";
 import { href } from "@/lib/routes";
-import { PRICING, computeUpfront, settleHybridCommission } from "@/config/pricing";
+import {
+  PRICING,
+  SPECIFIC_CASE_EXAMPLE_ESTIMATE,
+  computeUpfront,
+  settleHybridCommission,
+} from "@/config/pricing";
 import {
   Container,
   ButtonLink,
@@ -585,7 +590,7 @@ export function getMeta(locale: Locale): PageMeta {
 /* ------------------------------------------------------------------ */
 
 /** Worked example fed to the pricing config — no amount is written in the copy. */
-const EXAMPLE_ESTIMATED = 20_000;
+const EXAMPLE_ESTIMATED = SPECIFIC_CASE_EXAMPLE_ESTIMATE;
 /** Second scenario: the administration refunds less than the estimate. */
 const EXAMPLE_LOWER = 12_000;
 

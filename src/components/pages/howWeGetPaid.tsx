@@ -3,7 +3,12 @@ import type { Locale, Localized } from "@/lib/i18n";
 import { formatCurrency, formatPercent } from "@/lib/i18n";
 import type { PageMeta } from "@/lib/page-registry";
 import { href } from "@/lib/routes";
-import { PRICING, computeCommission } from "@/config/pricing";
+import {
+  PRICING,
+  SPECIFIC_CASE_EXAMPLE_ESTIMATE,
+  computeCommission,
+  computeUpfront,
+} from "@/config/pricing";
 import { SMALL_CLAIM_ADVICE_THRESHOLD } from "@/lib/simulator";
 import { getCommon } from "@/content/common";
 import {
@@ -51,6 +56,21 @@ interface PaidCopy {
     exampleFor: (recovered: string) => string;
     example: (recovered: string, fee: string, net: string) => string;
   };
+  specific: {
+    kicker: string;
+    title: string;
+    lede: (share: string, rest: string) => string;
+    estimated: string;
+    commission: string;
+    upfront: (share: string) => string;
+    balance: string;
+    example: string;
+    conflict: string;
+    counter: (rest: string) => string;
+    failure: string;
+    pending: string;
+    link: string;
+  };
   disbursements: {
     kicker: string;
     title: string;
@@ -97,7 +117,7 @@ const copy: Localized<PaidCopy> = {
   fr: {
     metaTitle: "Comment nous sommes payés — sans zone d'ombre",
     metaDescription:
-      "Commission au succès uniquement, chronologie complète de la facturation, débours à prix coûtant, circuit des fonds et conflits d'intérêts assumés : la page que le secteur de la récupération fiscale ne publie jamais.",
+      "Commission au succès, précompte des dossiers spécifiques, chronologie complète de la facturation, débours à prix coûtant, circuit des fonds et conflits d'intérêts assumés : la page que le secteur de la récupération fiscale ne publie jamais.",
     hero: {
       kicker: "Transparence · notre rémunération",
       h1: "Comment nous sommes payés, exactement.",
@@ -105,8 +125,8 @@ const copy: Localized<PaidCopy> = {
     },
     success: {
       kicker: "Le principe",
-      title: "Payés au succès. Sinon, pas payés.",
-      lede: "Notre commission n'existe que si de l'argent revient effectivement sur votre compte. Elle est dégressive et marginale par tranche, comme le barème de l'impôt sur le revenu : chaque tranche du montant récupéré est facturée à son propre taux.",
+      title: "Dossier standard : payés au succès. Sinon, pas payés.",
+      lede: "Sur un dossier standard, notre commission n'existe que si de l'argent revient effectivement sur votre compte. Elle est dégressive et marginale par tranche, comme le barème de l'impôt sur le revenu : chaque tranche du montant récupéré est facturée à son propre taux.",
       caption: "Barème de la commission au succès, par tranche du montant récupéré",
       colTier: "Tranche du montant récupéré",
       colRate: "Taux",
@@ -114,15 +134,15 @@ const copy: Localized<PaidCopy> = {
       tierBetween: (a, b) => `De ${a} à ${b}`,
       tierAbove: (a) => `Au-delà de ${a}`,
       guarantees: (floor, cap) =>
-        `Plancher de ${floor} par dossier abouti, plafond de ${cap} par dossier — et rien du tout si la démarche n'aboutit pas.`,
+        `Plancher de ${floor} par dossier abouti, plafond de ${cap} par dossier — et, sur un dossier standard, rien du tout si la démarche n'aboutit pas.`,
       institutional: (threshold) =>
-        `Seule exception au barème affiché : au-delà de ${threshold} récupérés (family offices, institutionnels), les conditions sont établies sur devis. Le principe, lui, ne change pas : au succès uniquement.`,
+        `Seule exception au barème affiché : au-delà de ${threshold} récupérés (family offices, institutionnels), les conditions sont établies sur devis. Le principe de la commission au succès, lui, ne change pas.`,
       pricingLink: "Le barème complet, avec les exemples calculés",
     },
     chronology: {
       kicker: "Qui paie quoi, quand",
       title: "La chronologie complète d'une facture FiscalPlace.",
-      lede: "Un seul événement déclenche une facture : l'arrivée effective du remboursement. Tout ce qui précède est gratuit — voici le déroulé, étape par étape.",
+      lede: "Sur un dossier standard, un seul événement déclenche une facture : l'arrivée effective du remboursement. Tout ce qui précède est gratuit — voici le déroulé, étape par étape.",
       steps: [
         {
           title: "À l'ouverture du dossier",
@@ -140,6 +160,25 @@ const copy: Localized<PaidCopy> = {
       exampleFor: (recovered) => `exemple · pour ${recovered} récupérés`,
       example: (recovered, fee, net) =>
         `Exemple chiffré : pour ${recovered} récupérés, la facture — la seule du dossier — s'élève à ${fee} ; ${net} nets vous reviennent. Le calcul tranche par tranche est détaillé sur la page tarifs.`,
+    },
+    specific: {
+      kicker: "L'exception",
+      title: "Dossiers spécifiques : une part de la commission est demandée d'avance.",
+      lede: (share, rest) =>
+        `Sociétés, structures, cas hors parcours standard : quand un dossier exige une étude préalable avant tout dépôt, nous demandons un précompte de commission. Il représente ${share} de la commission estimée selon le barème public, se règle à l'acceptation d'un devis et vient en déduction de la commission finale. Les ${rest} restants ne sont dus que si le remboursement arrive.`,
+      estimated: "Montant récupérable estimé",
+      commission: "Commission estimée (barème public)",
+      upfront: (share) => `Précompte : ${share} de la commission estimée`,
+      balance: "Solde, dû seulement au succès",
+      example:
+        "En cas de succès, le total payé est celui du barème public : le précompte n'ajoute rien, il avance une partie du règlement.",
+      conflict:
+        "Avec un précompte, nous sommes payés en partie avant de savoir si la demande aboutira. Nous pourrions être tentés de classer comme « spécifique » un dossier qui ne l'est pas, ou d'accepter un dossier fragile.",
+      counter: (rest) =>
+        `Le précompte ne s'ajoute pas au prix : ${rest} de la commission restent suspendus au succès. Et la qualification de votre dossier vous est donnée par écrit, devis à l'appui, avant tout paiement : vous pouvez la refuser sans rien devoir.`,
+      failure: "Sort du précompte si la demande n'aboutit pas :",
+      pending: "[SORT DU PRÉCOMPTE EN CAS D'ÉCHEC À COMPLÉTER]",
+      link: "Le déroulé complet d'un dossier spécifique",
     },
     disbursements: {
       kicker: "Les débours",
@@ -200,7 +239,7 @@ const copy: Localized<PaidCopy> = {
       },
       kickbacks: {
         title: "Rétrocessions de courtiers et de dépositaires",
-        body: "Nous n'en percevons aucune. Personne ne nous paie pour vous orienter vers un courtier, une banque ou un produit : nos seuls revenus sont la commission au succès, les services à prix fixe et l'abonnement de veille — tous publics sur la page tarifs.",
+        body: "Nous n'en percevons aucune. Personne ne nous paie pour vous orienter vers un courtier, une banque ou un produit : nos seuls revenus sont la commission (précompte des dossiers spécifiques compris), les services à prix fixe et l'abonnement de veille — tous publics sur la page tarifs.",
         link: "Voir tous nos prix",
       },
       partner: {
@@ -216,7 +255,7 @@ const copy: Localized<PaidCopy> = {
       items: ({ monthly, yearly, floor, cap, small }) => [
         {
           question: "Que payez-vous si la demande échoue ?",
-          answer: `Aucune commission — c'est contractuel, quel que soit le travail fourni. Seuls d'éventuels débours déjà engagés avec votre accord explicite (une traduction certifiée, par exemple) restent dus à prix coûtant, car versés à des tiers : c'est la seule somme que vous puissiez perdre, et vous la connaissez avant qu'elle soit engagée.`,
+          answer: `Sur un dossier standard, aucune commission — c'est contractuel, quel que soit le travail fourni. Seuls d'éventuels débours déjà engagés avec votre accord explicite (une traduction certifiée, par exemple) restent dus à prix coûtant, car versés à des tiers : c'est la seule somme que vous puissiez perdre, et vous la connaissez avant qu'elle soit engagée. Pour un dossier spécifique, reportez-vous à la partie de cette page consacrée au précompte.`,
         },
         {
           question: "Existe-t-il un abonnement ou des frais fixes cachés ?",
@@ -240,7 +279,7 @@ const copy: Localized<PaidCopy> = {
   en: {
     metaTitle: "How we get paid — no grey areas",
     metaDescription:
-      "Success fee only, the full invoicing chronology, third-party costs at cost price, the money flow and our conflicts of interest owned up to: the page the tax-recovery industry never publishes.",
+      "Success fee, the upfront payment on complex claims, the full invoicing chronology, third-party costs at cost price, the money flow and our conflicts of interest owned up to: the page the tax-recovery industry never publishes.",
     hero: {
       kicker: "Transparency · our remuneration",
       h1: "How we get paid, exactly.",
@@ -248,8 +287,8 @@ const copy: Localized<PaidCopy> = {
     },
     success: {
       kicker: "The principle",
-      title: "Paid on success. Otherwise, not paid.",
-      lede: "Our fee only exists if money actually lands back on your account. It is degressive and marginal by tranche, like income-tax brackets: each slice of the recovered amount is charged at its own rate.",
+      title: "Standard claims: paid on success. Otherwise, not paid.",
+      lede: "On a standard claim, our fee only exists if money actually lands back on your account. It is degressive and marginal by tranche, like income-tax brackets: each slice of the recovered amount is charged at its own rate.",
       caption: "Success-fee schedule, by slice of the recovered amount",
       colTier: "Slice of the recovered amount",
       colRate: "Rate",
@@ -257,15 +296,15 @@ const copy: Localized<PaidCopy> = {
       tierBetween: (a, b) => `${a} to ${b}`,
       tierAbove: (a) => `Above ${a}`,
       guarantees: (floor, cap) =>
-        `A ${floor} minimum per successful claim, a ${cap} cap per claim — and nothing at all if the claim fails.`,
+        `A ${floor} minimum per successful claim, a ${cap} cap per claim — and, on a standard claim, nothing at all if the claim fails.`,
       institutional: (threshold) =>
-        `The one exception to the published grid: above ${threshold} recovered (family offices, institutions), terms are quoted individually. The principle does not change: success only.`,
+        `The one exception to the published grid: above ${threshold} recovered (family offices, institutions), terms are quoted individually. The success-fee principle does not change.`,
       pricingLink: "The full schedule, with worked examples",
     },
     chronology: {
       kicker: "Who pays what, when",
       title: "The complete chronology of a FiscalPlace invoice.",
-      lede: "A single event triggers an invoice: the refund actually arriving. Everything before that is free — here is the sequence, step by step.",
+      lede: "On a standard claim, a single event triggers an invoice: the refund actually arriving. Everything before that is free — here is the sequence, step by step.",
       steps: [
         {
           title: "When the claim is opened",
@@ -283,6 +322,25 @@ const copy: Localized<PaidCopy> = {
       exampleFor: (recovered) => `example · on ${recovered} recovered`,
       example: (recovered, fee, net) =>
         `Worked example: on ${recovered} recovered, the invoice — the only one on the claim — comes to ${fee}; ${net} net is yours. The slice-by-slice calculation is detailed on the pricing page.`,
+    },
+    specific: {
+      kicker: "The exception",
+      title: "Complex claims: part of the fee is asked upfront.",
+      lede: (share, rest) =>
+        `Companies, holding structures, cases outside the standard route: when a claim needs a preliminary review before anything is filed, we ask for an upfront payment on our fee. It is ${share} of the fee estimated under the public grid, is paid when a quote is accepted, and is credited against the final fee. The remaining ${rest} is due only if the refund arrives.`,
+      estimated: "Estimated recoverable amount",
+      commission: "Estimated fee (public grid)",
+      upfront: (share) => `Upfront payment: ${share} of the estimated fee`,
+      balance: "Balance, due on success only",
+      example:
+        "On success, the total you pay is the public-grid fee: the upfront payment adds nothing, it brings part of the payment forward.",
+      conflict:
+        "With an upfront payment, we are partly paid before knowing whether the claim will succeed. We could be tempted to label a claim “complex” when it is not, or to take on a fragile one.",
+      counter: (rest) =>
+        `The upfront payment is not added to the price: ${rest} of the fee still hangs on success. And the classification of your claim is given to you in writing, with a quote, before any payment: you can decline it and owe nothing.`,
+      failure: "Treatment of the upfront payment if the claim fails:",
+      pending: "[TREATMENT OF THE UPFRONT PAYMENT ON FAILURE TO BE COMPLETED]",
+      link: "The full process for a complex claim",
     },
     disbursements: {
       kicker: "Third-party costs",
@@ -343,7 +401,7 @@ const copy: Localized<PaidCopy> = {
       },
       kickbacks: {
         title: "Kickbacks from brokers and custodians",
-        body: "We receive none. Nobody pays us to steer you towards a broker, a bank or a product: our only revenues are the success fee, the fixed-price services and the monitoring subscription — all public on the pricing page.",
+        body: "We receive none. Nobody pays us to steer you towards a broker, a bank or a product: our only revenues are the fee (including the upfront payment on complex claims), the fixed-price services and the monitoring subscription — all public on the pricing page.",
         link: "See all our prices",
       },
       partner: {
@@ -359,7 +417,7 @@ const copy: Localized<PaidCopy> = {
       items: ({ monthly, yearly, floor, cap, small }) => [
         {
           question: "What do you pay if the claim fails?",
-          answer: `No fee — that is contractual, whatever the work done. Only disbursements already incurred with your explicit consent (a certified translation, for instance) remain due at cost, because they were paid to third parties: it is the only money you can lose, and you know about it before it is spent.`,
+          answer: `On a standard claim, no fee — that is contractual, whatever the work done. Only disbursements already incurred with your explicit consent (a certified translation, for instance) remain due at cost, because they were paid to third parties: it is the only money you can lose, and you know about it before it is spent. For a complex claim, see the part of this page on the upfront payment.`,
         },
         {
           question: "Is there a subscription or any hidden fixed fee?",
@@ -404,6 +462,9 @@ export default function Page({ locale }: { locale: Locale }) {
   const fc = (n: number) => formatCurrency(n, locale);
   const pct = formatPercent(PRICING.partnerRevShare, locale);
   const example = computeCommission(EXAMPLE_RECOVERED);
+  const specificQuote = computeUpfront(SPECIFIC_CASE_EXAMPLE_ESTIMATE);
+  const upfrontShare = formatPercent(PRICING.upfrontShare, locale);
+  const successShare = formatPercent(1 - PRICING.upfrontShare, locale);
 
   const tierRows = PRICING.successFeeTiers.map((tier, i) => {
     const lower = i === 0 ? 0 : PRICING.successFeeTiers[i - 1].upTo;
@@ -554,6 +615,67 @@ export default function Page({ locale }: { locale: Locale }) {
               fc(example.net),
             )}
           </p>
+        </Container>
+      </section>
+
+      {/* ---------------------------------------------------------- */}
+      {/* THE EXCEPTION — specific cases, hybrid model                */}
+      {/* ---------------------------------------------------------- */}
+      <section className="border-t border-rule bg-white">
+        <Container wide className="py-14 sm:py-16">
+          <SectionHeading
+            kicker={t.specific.kicker}
+            title={t.specific.title}
+            lede={t.specific.lede(upfrontShare, successShare)}
+          />
+          <div className="mt-8 grid gap-4 lg:grid-cols-2">
+            <Card className="p-6">
+              <LedgerLine
+                label={t.specific.estimated}
+                amount={fc(SPECIFIC_CASE_EXAMPLE_ESTIMATE)}
+                bold
+              />
+              <LedgerLine
+                label={t.specific.commission}
+                amount={fc(specificQuote.estimatedCommission.fee)}
+              />
+              <div className="my-2 border-t border-rule" aria-hidden="true" />
+              <LedgerLine
+                label={t.specific.upfront(upfrontShare)}
+                amount={fc(specificQuote.upfront)}
+                tone="gold"
+                highlight
+              />
+              <LedgerLine
+                label={t.specific.balance}
+                amount={fc(specificQuote.balanceOnSuccess)}
+                tone="brand"
+              />
+              <p className="mt-4 text-[15px] leading-relaxed text-mine">{t.specific.example}</p>
+            </Card>
+            <Card className="p-6">
+              <div>
+                <Badge tone="red">{t.conflicts.conflictLabel}</Badge>
+              </div>
+              <p className="mt-3 text-[15px] leading-relaxed text-ink">{t.specific.conflict}</p>
+              <div className="my-4 border-t border-rule" aria-hidden="true" />
+              <div>
+                <Badge tone="green">{t.conflicts.counterLabel}</Badge>
+              </div>
+              <p className="mt-3 text-[15px] leading-relaxed text-mine">
+                {t.specific.counter(successShare)}
+              </p>
+              <p className="mt-4 text-[14px] leading-relaxed text-mine">
+                {t.specific.failure}{" "}
+                <span className="font-mono text-[13px] text-gold-ink">{t.specific.pending}</span>
+              </p>
+            </Card>
+          </div>
+          <div className="mt-5">
+            <ButtonLink variant="ghost" href={href(locale, "specificCases")}>
+              {t.specific.link} →
+            </ButtonLink>
+          </div>
         </Container>
       </section>
 

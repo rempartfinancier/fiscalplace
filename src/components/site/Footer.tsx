@@ -36,6 +36,7 @@ const SERVICE_LABELS: Record<string, { fr: string; en: string }> = {
   serviceItin: { fr: "Demande d'ITIN", en: "ITIN application" },
   serviceReliefAtSource: { fr: "Relief at source", en: "Relief at source" },
   serviceMonitoring: { fr: "Suivi & Alertes multi-portefeuille", en: "Monitoring & Alerts" },
+  specificCases: { fr: "Dossiers spécifiques (sociétés, structures)", en: "Complex claims (companies, structures)" },
   whiteLabel: { fr: "Marque blanche pour CGP", en: "White label for advisers" },
 };
 

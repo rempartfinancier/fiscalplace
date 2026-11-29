@@ -120,7 +120,7 @@ const copy: Localized<Copy> = {
   fr: {
     metaTitle: "Récupération de retenue à la source de A à Z",
     metaDescription:
-      "Nous récupérons le trop-perçu de retenue à la source sur vos dividendes étrangers : diagnostic, documents, formulaires, dépôt, relances, versement. Sans avance de frais — payé uniquement au résultat.",
+      "Nous récupérons le trop-perçu de retenue à la source sur vos dividendes étrangers : diagnostic, documents, formulaires, dépôt, relances, versement. Sur un dossier standard, aucune avance de frais : nous sommes payés uniquement au résultat.",
     leadServiceLabel: "Récupération de withholding tax",
     hero: {
       kicker: "Service phare",
@@ -217,7 +217,7 @@ const copy: Localized<Copy> = {
     price: {
       kicker: "Le prix",
       title: "Payé au résultat, sur une grille publique",
-      lede: "Aucune avance, aucun frais de dossier, aucun abonnement obligatoire. Nos honoraires sont un pourcentage dégressif du montant récupéré, calculé par tranche — comme un barème d'impôt : chaque tranche est facturée à son propre taux.",
+      lede: "Sur un dossier standard : aucune avance, aucun frais de dossier, aucun abonnement obligatoire. Nos honoraires sont un pourcentage dégressif du montant récupéré, calculé par tranche — comme un barème d'impôt : chaque tranche est facturée à son propre taux. Les dossiers spécifiques (sociétés, structures) suivent la même grille, avec un précompte de commission décrit sur leur page.",
       tierUpTo: (max) => `Jusqu'à ${max}`,
       tierBetween: (min, max) => `De ${min} à ${max}`,
       tierAbove: (min) => `Au-delà de ${min}`,
@@ -252,7 +252,7 @@ const copy: Localized<Copy> = {
       lede: "Un prestataire qui promet tout doit vous inquiéter. Voici nos limites, écrites noir sur blanc.",
       guarantee: {
         title: "Aucune garantie de succès",
-        desc: "C'est l'administration étrangère qui décide, pas nous. Nous ne déposons que des dossiers que nous jugeons solides — et si la demande échoue malgré tout, vous ne payez rien.",
+        desc: "C'est l'administration étrangère qui décide, pas nous. Nous ne déposons que des dossiers que nous jugeons solides — et si la demande échoue malgré tout, un dossier standard ne vous coûte rien.",
       },
       prescription: {
         title: "Aucune récupération après prescription",
@@ -280,11 +280,11 @@ const copy: Localized<Copy> = {
       fail: {
         q: "Combien ça coûte si la demande échoue ?",
         a: (floor) =>
-          `Rien. Zéro frais de dossier, zéro avance, zéro facturation en cas d'échec ou de rejet définitif. Le minimum de ${floor} par dossier ne s'applique qu'aux dossiers effectivement remboursés.`,
+          `Sur un dossier standard : rien. Zéro frais de dossier, zéro avance, zéro facturation en cas d'échec ou de rejet définitif. Le minimum de ${floor} par dossier ne s'applique qu'aux dossiers effectivement remboursés.`,
       },
       advance: {
         q: "Dois-je avancer de l'argent à un moment ?",
-        a: "Non. Nos honoraires sont prélevés sur le montant récupéré, au moment où il est récupéré. Seuls les services à prix fixe commandés séparément (W-8BEN, certificat de résidence…) se paient à la commande — la récupération complète, elle, ne coûte rien tant que rien n'est revenu.",
+        a: "Sur un dossier standard, non. Nos honoraires sont prélevés sur le montant récupéré, au moment où il est récupéré. Les services à prix fixe commandés séparément (W-8BEN, certificat de résidence…) se paient à la commande — la récupération complète, elle, ne coûte rien tant que rien n'est revenu. Seule exception : les dossiers spécifiques (sociétés, structures, cas hors parcours standard), pour lesquels un précompte de commission est demandé sur devis, avant l'étude préalable.",
       },
       countries: {
         q: "Quels pays couvrez-vous ?",
@@ -312,7 +312,7 @@ const copy: Localized<Copy> = {
   en: {
     metaTitle: "End-to-end withholding-tax recovery",
     metaDescription:
-      "We recover the over-withheld tax on your foreign dividends: diagnostic, documents, forms, filing, follow-ups, payout. No upfront fees — you only pay on results.",
+      "We recover the over-withheld tax on your foreign dividends: diagnostic, documents, forms, filing, follow-ups, payout. On a standard claim, no upfront fees: you only pay on results.",
     leadServiceLabel: "Withholding-tax recovery",
     hero: {
       kicker: "Flagship service",
@@ -409,7 +409,7 @@ const copy: Localized<Copy> = {
     price: {
       kicker: "The price",
       title: "Paid on results, on a public grid",
-      lede: "No advance, no file fee, no mandatory subscription. Our fee is a degressive percentage of the recovered amount, computed bracket by bracket — like an income-tax scale: each slice is charged at its own rate.",
+      lede: "On a standard claim: no advance, no file fee, no mandatory subscription. Our fee is a degressive percentage of the recovered amount, computed bracket by bracket — like an income-tax scale: each slice is charged at its own rate. Complex claims (companies, holding structures) follow the same grid, with an upfront payment on the fee described on their own page.",
       tierUpTo: (max) => `Up to ${max}`,
       tierBetween: (min, max) => `${min} to ${max}`,
       tierAbove: (min) => `Above ${min}`,
@@ -444,7 +444,7 @@ const copy: Localized<Copy> = {
       lede: "A provider who promises everything should worry you. Here are our limits, in black and white.",
       guarantee: {
         title: "No guarantee of success",
-        desc: "The foreign administration decides, not us. We only file claims we judge solid — and if the claim fails anyway, you pay nothing.",
+        desc: "The foreign administration decides, not us. We only file claims we judge solid — and if the claim fails anyway, a standard claim costs you nothing.",
       },
       prescription: {
         title: "No recovery after the deadline",
@@ -472,11 +472,11 @@ const copy: Localized<Copy> = {
       fail: {
         q: "What does it cost if the claim fails?",
         a: (floor) =>
-          `Nothing. No file fee, no advance, no invoice on failure or final rejection. The ${floor} minimum per claim only applies to claims that are actually refunded.`,
+          `On a standard claim: nothing. No file fee, no advance, no invoice on failure or final rejection. The ${floor} minimum per claim only applies to claims that are actually refunded.`,
       },
       advance: {
         q: "Do I ever have to pay anything upfront?",
-        a: "No. Our fee is taken from the recovered amount, at the moment it is recovered. Only the fixed-price services ordered separately (W-8BEN, certificate of residence…) are paid at order time — end-to-end recovery costs nothing until money has come back.",
+        a: "On a standard claim, no. Our fee is taken from the recovered amount, at the moment it is recovered. Fixed-price services ordered separately (W-8BEN, certificate of residence…) are paid at order time — end-to-end recovery costs nothing until money has come back. The one exception: complex claims (companies, holding structures, cases outside the standard route), where an upfront payment on the fee is requested by quote, before the preliminary review.",
       },
       countries: {
         q: "Which countries do you cover?",

@@ -217,7 +217,7 @@ const copy: Localized<ReliefCopy> = {
       items: [
         {
           title: "Récupération du trop-perçu",
-          body: "Le relief at source ne règle que l'avenir. Pour les années déjà prélevées au taux plein — et pour tous les pays sans voie à la source —, la demande de remboursement reste le seul chemin. Sans avance de frais.",
+          body: "Le relief at source ne règle que l'avenir. Pour les années déjà prélevées au taux plein — et pour tous les pays sans voie à la source —, la demande de remboursement reste le seul chemin. Sans avance de frais sur un dossier standard.",
           linkLabel: "Le service de récupération",
         },
         {
@@ -368,7 +368,7 @@ const copy: Localized<ReliefCopy> = {
       items: [
         {
           title: "Withholding-tax recovery",
-          body: "Relief at source only fixes the future. For the years already withheld at the full rate — and for every country with no route at source — the refund claim remains the only way. No upfront fees.",
+          body: "Relief at source only fixes the future. For the years already withheld at the full rate — and for every country with no route at source — the refund claim remains the only way. No upfront fees on a standard claim.",
           linkLabel: "The recovery service",
         },
         {

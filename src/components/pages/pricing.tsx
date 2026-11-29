@@ -3,7 +3,12 @@ import type { Locale, Localized } from "@/lib/i18n";
 import { formatCurrency, formatPercent } from "@/lib/i18n";
 import type { PageMeta } from "@/lib/page-registry";
 import { href, articleHref, type RouteKey } from "@/lib/routes";
-import { PRICING, computeCommission } from "@/config/pricing";
+import {
+  PRICING,
+  SPECIFIC_CASE_EXAMPLE_ESTIMATE,
+  computeCommission,
+  computeUpfront,
+} from "@/config/pricing";
 import { SMALL_CLAIM_ADVICE_THRESHOLD } from "@/lib/simulator";
 import { ARTICLES } from "@/data/articles";
 import { getCommon } from "@/content/common";
@@ -90,6 +95,18 @@ interface PricingCopy {
     nwnfText: string;
     nwnfLink: string;
   };
+  specific: {
+    kicker: string;
+    title: string;
+    lede: (share: string, rest: string) => string;
+    estimated: string;
+    commission: string;
+    upfront: (share: string) => string;
+    balance: string;
+    failure: string;
+    pending: string;
+    cta: string;
+  };
   examples: {
     kicker: string;
     title: string;
@@ -157,21 +174,21 @@ const copy: Localized<PricingCopy> = {
     hero: {
       kicker: "Tarifs",
       title: "Toute notre grille, publiée. Pas de devis mystère.",
-      lede: "La commission, le plancher, le plafond, les forfaits, les débours : tout ce que FiscalPlace peut vous facturer figure sur cette page. Si un montant n'y est pas, vous ne le paierez pas.",
+      lede: "La commission, le plancher, le plafond, les forfaits, les débours, le précompte des dossiers spécifiques : tout ce que FiscalPlace peut vous facturer figure sur cette page. Si un montant n'y est pas, vous ne le paierez pas.",
       manifestoKicker: "Pourquoi nos prix sont publics",
       manifesto1:
         "Dans la récupération de retenue à la source, la quasi-totalité des acteurs ne publie pas ses prix. Vous remplissez un formulaire, un commercial vous rappelle, et le taux dépend de ce que vous semblez prêt à accepter. Ce n'est pas un hasard : un tarif caché se négocie dossier par dossier, et se défend rarement en plein jour.",
       manifesto2:
         "Nous faisons l'inverse, pour une raison simple : vous découvririez nos prix de toute façon au moment de signer. Autant les connaître avant — et pouvoir nous comparer. Une grille qu'on ne peut pas publier est une grille qu'on ne peut pas justifier.",
       articleLink: "Pourquoi le secteur cache ses prix (et pourquoi nous, non)",
-      tileUpfrontLabel: "d'avance sur un dossier de récupération, quoi qu'il arrive",
+      tileUpfrontLabel: "d'avance sur un dossier de récupération standard",
       tileFloorLabel: "de plancher, uniquement par dossier abouti",
       tileCapLabel: "de plafond de commission par dossier",
     },
     grid: {
       kicker: "Commission au succès",
       title: "Une commission uniquement si l'argent revient",
-      lede: "Nous sommes payés en pourcentage du trop-perçu effectivement récupéré, selon un barème dégressif par tranches. Pas de récupération, pas de commission.",
+      lede: "Nous sommes payés en pourcentage du trop-perçu effectivement récupéré, selon un barème dégressif par tranches. Sur un dossier standard : pas de récupération, pas de commission.",
       tableCaption: "Barème de la commission au succès",
       colBracket: "Tranche du montant récupéré",
       colRate: "Taux sur cette tranche",
@@ -182,18 +199,31 @@ const copy: Localized<PricingCopy> = {
         `Chaque tranche de l'argent récupéré est facturée à son propre taux. Récupérer davantage ne renchérit jamais les premiers euros : les ${tier1To} initiaux restent facturés à ${rate1}, seule la part au-delà passe à ${rate2}, et ainsi de suite. Le taux moyen réellement payé baisse donc à mesure que le montant récupéré augmente.`,
       floorTitle: (floor) => `Le plancher : ${floor} par dossier abouti`,
       floorText: (floor, cutoff) =>
-        `Même automatisé, un dossier a des coûts incompressibles : certificat de résidence, envois, relances. Si la commission du barème ressort sous ${floor}, nous facturons ${floor} — en pratique, cela ne concerne que les dossiers en dessous d'environ ${cutoff} récupérés. Le plancher n'est jamais prélevé d'avance, et jamais facturé si le dossier échoue.`,
+        `Même automatisé, un dossier a des coûts incompressibles : certificat de résidence, envois, relances. Si la commission du barème ressort sous ${floor}, nous facturons ${floor} — en pratique, cela ne concerne que les dossiers en dessous d'environ ${cutoff} récupérés. Sur un dossier standard, le plancher n'est jamais prélevé d'avance, et jamais facturé si le dossier échoue.`,
       capTitle: (cap) => `Le plafond : ${cap}, jamais plus`,
       capText: (cap) =>
         `Quel que soit le montant récupéré, la commission d'un dossier ne dépasse jamais ${cap}. Au-delà d'un certain volume, notre travail n'augmente plus vraiment — votre facture non plus.`,
       instTitle: (threshold) => `Au-delà de ${threshold} récupérés : sur devis`,
       instText:
-        "Pour les volumes institutionnels et les family offices, une tarification volume remplace la grille. C'est le seul devis qui existe chez nous — et il est écrit, chiffré et comparable, comme cette page.",
+        "Pour les volumes institutionnels et les family offices, une tarification volume remplace la grille. Avec celui des dossiers spécifiques, calculé sur la grille de cette page, c'est le seul devis qui existe chez nous — et il est écrit, chiffré et comparable, comme cette page.",
       nwnfBadge: "No win, no fee",
-      nwnfTitle: "Dossier échoué : facture à zéro. Vraiment zéro.",
+      nwnfTitle: "Dossier standard échoué : facture à zéro. Vraiment zéro.",
       nwnfText:
-        "Si l'administration rejette la demande ou que rien n'est récupéré, vous ne payez ni commission, ni plancher, ni débours : les frais que nous avons engagés (apostille, envois, traduction) restent à notre charge. Les débours ne sont facturés qu'en cas de succès, intégrés ligne à ligne à la facture finale. C'est notre meilleure incitation à ne déposer que des dossiers solides — et à vous dire non quand le vôtre ne l'est pas.",
+        "Si l'administration rejette la demande ou que rien n'est récupéré, vous ne payez ni commission, ni plancher, ni débours : les frais que nous avons engagés (apostille, envois, traduction) restent à notre charge. Les débours ne sont facturés qu'en cas de succès, intégrés ligne à ligne à la facture finale. C'est notre meilleure incitation à ne déposer que des dossiers solides — et à vous dire non quand le vôtre ne l'est pas. Les dossiers spécifiques suivent une règle différente, décrite juste en dessous.",
       nwnfLink: "Voir aussi : comment nous sommes payés",
+    },
+    specific: {
+      kicker: "Dossiers spécifiques",
+      title: "Sociétés, structures, cas hors parcours standard : un précompte, puis le solde au succès",
+      lede: (share, rest) =>
+        `Certains dossiers demandent une étude préalable avant tout dépôt. La grille reste celle de cette page, mais ${share} de la commission estimée sont versés à l'acceptation d'un devis, avant le début du travail, et déduits de la commission finale. Les ${rest} restants ne sont dus qu'au succès.`,
+      estimated: "Montant récupérable estimé",
+      commission: "Commission estimée (grille ci-dessus)",
+      upfront: (share) => `Précompte : ${share} de la commission estimée`,
+      balance: "Solde, dû seulement au succès",
+      failure: "Si la demande échoue, le solde n'est pas dû. Sort du précompte déjà versé :",
+      pending: "[SORT DU PRÉCOMPTE EN CAS D'ÉCHEC À COMPLÉTER]",
+      cta: "Le déroulé d'un dossier spécifique",
     },
     examples: {
       kicker: "Exemples chiffrés",
@@ -270,7 +300,7 @@ const copy: Localized<PricingCopy> = {
         {
           question: "Quand suis-je prélevé ?",
           answer:
-            "Jamais d'avance sur un dossier de récupération. L'administration étrangère vous rembourse directement, sur votre compte ; une fois le remboursement encaissé, nous émettons la facture (commission et débours éventuels). Vous payez donc toujours après avoir reçu l'argent. Seuls les forfaits à l'unité et l'abonnement se règlent à la commande.",
+            "Jamais d'avance sur un dossier de récupération standard. L'administration étrangère vous rembourse directement, sur votre compte ; une fois le remboursement encaissé, nous émettons la facture (commission et débours éventuels). Vous payez donc toujours après avoir reçu l'argent. Se règlent avant : les forfaits à l'unité et l'abonnement, à la commande, et le précompte des dossiers spécifiques, à l'acceptation du devis.",
         },
         {
           question: "Plusieurs pays, est-ce plusieurs dossiers ?",
@@ -284,12 +314,12 @@ const copy: Localized<PricingCopy> = {
         {
           question: "Et si l'administration ne répond jamais ?",
           answer:
-            "Certaines administrations dépassent douze mois d'instruction. Pendant ce temps, vous ne payez rien : pas de facturation au temps passé, pas de frais de relance. Nous relançons, vous suivez chaque étape dans votre espace client — et si le dossier n'aboutit finalement pas, la facture reste à zéro.",
+            "Certaines administrations dépassent douze mois d'instruction. Pendant ce temps, vous ne payez rien : pas de facturation au temps passé, pas de frais de relance. Nous relançons, vous suivez chaque étape dans votre espace client — et si un dossier standard n'aboutit finalement pas, la facture reste à zéro.",
         },
         {
           question: "Puis-je annuler un dossier en cours ?",
           answer:
-            "Avant le dépôt de la demande : oui, à tout moment, sans frais ni justification. Après le dépôt, vous pouvez révoquer notre mandat ; si le remboursement issu de la demande que nous avons déposée vous parvient ensuite, la commission de la grille reste due — c'est la contrepartie d'un travail payé uniquement au succès.",
+            "Avant le dépôt de la demande : oui, à tout moment, sans frais ni justification. Après le dépôt, vous pouvez révoquer notre mandat ; si le remboursement issu de la demande que nous avons déposée vous parvient ensuite, la commission de la grille reste due — c'est la contrepartie d'un travail payé uniquement au succès. Ces règles valent pour un dossier standard ; les dossiers spécifiques, pour lesquels un précompte a été versé, sont traités sur leur page.",
         },
         {
           question: "La grille peut-elle changer après ma signature ?",
@@ -310,21 +340,21 @@ const copy: Localized<PricingCopy> = {
     hero: {
       kicker: "Pricing",
       title: "Our entire grid, published. No mystery quotes.",
-      lede: "The commission, the floor, the cap, the fixed fees, the disbursements: everything FiscalPlace can ever bill you is on this page. If an amount is not listed here, you will not pay it.",
+      lede: "The commission, the floor, the cap, the fixed fees, the disbursements, the upfront payment on complex claims: everything FiscalPlace can ever bill you is on this page. If an amount is not listed here, you will not pay it.",
       manifestoKicker: "Why our prices are public",
       manifesto1:
         "In withholding-tax recovery, almost nobody publishes their prices. You fill in a form, a salesperson calls you back, and the rate depends on what you seem willing to accept. That is no accident: a hidden price gets negotiated file by file — and rarely survives daylight.",
       manifesto2:
         "We do the opposite, for a simple reason: you would discover our prices at signing anyway. Better to know them beforehand — and be able to compare us. A grid you cannot publish is a grid you cannot justify.",
       articleLink: "Why the industry hides its prices (and why we don't)",
-      tileUpfrontLabel: "paid upfront on a recovery claim, no matter what",
+      tileUpfrontLabel: "paid upfront on a standard recovery claim",
       tileFloorLabel: "floor fee, only per successful claim",
       tileCapLabel: "commission cap per claim",
     },
     grid: {
       kicker: "Success fee",
       title: "A fee only when the money comes back",
-      lede: "We are paid a percentage of the over-withholding actually recovered, on a degressive bracket scale. No recovery, no fee.",
+      lede: "We are paid a percentage of the over-withholding actually recovered, on a degressive bracket scale. On a standard claim: no recovery, no fee.",
       tableCaption: "Success-fee scale",
       colBracket: "Bracket of the recovered amount",
       colRate: "Rate on this bracket",
@@ -335,18 +365,31 @@ const copy: Localized<PricingCopy> = {
         `Each slice of the recovered money is billed at its own rate. Recovering more never makes the first euros more expensive: the initial ${tier1To} stay billed at ${rate1}, only the portion above moves to ${rate2}, and so on. The average rate you actually pay therefore falls as the recovered amount grows.`,
       floorTitle: (floor) => `The floor: ${floor} per successful claim`,
       floorText: (floor, cutoff) =>
-        `Even automated, a claim carries incompressible costs: residence certificate, mailings, follow-ups. When the scale-based fee comes out below ${floor}, we bill ${floor} — in practice this only affects claims below roughly ${cutoff} recovered. The floor is never charged upfront, and never charged when a claim fails.`,
+        `Even automated, a claim carries incompressible costs: residence certificate, mailings, follow-ups. When the scale-based fee comes out below ${floor}, we bill ${floor} — in practice this only affects claims below roughly ${cutoff} recovered. On a standard claim, the floor is never charged upfront, and never charged when the claim fails.`,
       capTitle: (cap) => `The cap: ${cap}, never more`,
       capText: (cap) =>
         `Whatever the recovered amount, the fee on a single claim never exceeds ${cap}. Past a certain size, our work stops growing — and so does your invoice.`,
       instTitle: (threshold) => `Above ${threshold} recovered: individual quote`,
       instText:
-        "For institutional volumes and family offices, volume pricing replaces the grid. It is the only quote we ever issue — and it comes written, itemised and comparable, like this page.",
+        "For institutional volumes and family offices, volume pricing replaces the grid. Together with the quote for complex claims, which is computed on this page's grid, it is the only quote we ever issue — and it comes written, itemised and comparable, like this page.",
       nwnfBadge: "No win, no fee",
-      nwnfTitle: "Failed claim: a zero invoice. Actually zero.",
+      nwnfTitle: "Failed standard claim: a zero invoice. Actually zero.",
       nwnfText:
-        "If the administration rejects the claim or nothing is recovered, you pay no fee, no floor, no disbursements: the costs we incurred (apostille, mailings, translation) stay on us. Disbursements are only ever billed on success, itemised line by line on the final invoice. It is our strongest incentive to file only solid claims — and to tell you no when yours is not one.",
+        "If the administration rejects the claim or nothing is recovered, you pay no fee, no floor, no disbursements: the costs we incurred (apostille, mailings, translation) stay on us. Disbursements are only ever billed on success, itemised line by line on the final invoice. It is our strongest incentive to file only solid claims — and to tell you no when yours is not one. Complex claims follow a different rule, set out just below.",
       nwnfLink: "See also: how we get paid",
+    },
+    specific: {
+      kicker: "Complex claims",
+      title: "Companies, holding structures, non-standard cases: an upfront payment, then the balance on success",
+      lede: (share, rest) =>
+        `Some claims need a preliminary review before anything is filed. The grid is still the one on this page, but ${share} of the estimated fee is paid when a quote is accepted, before the work starts, and credited against the final fee. The remaining ${rest} is due on success only.`,
+      estimated: "Estimated recoverable amount",
+      commission: "Estimated fee (grid above)",
+      upfront: (share) => `Upfront payment: ${share} of the estimated fee`,
+      balance: "Balance, due on success only",
+      failure: "If the claim fails, the balance is not due. Treatment of the upfront payment already made:",
+      pending: "[TREATMENT OF THE UPFRONT PAYMENT ON FAILURE TO BE COMPLETED]",
+      cta: "How a complex claim works",
     },
     examples: {
       kicker: "Worked examples",
@@ -423,7 +466,7 @@ const copy: Localized<PricingCopy> = {
         {
           question: "When am I charged?",
           answer:
-            "Never upfront on a recovery claim. The foreign administration refunds you directly, to your own account; once the refund has landed, we issue the invoice (fee plus any disbursements). You always pay after receiving the money. Only one-off fixed services and the subscription are paid at order.",
+            "Never upfront on a standard recovery claim. The foreign administration refunds you directly, to your own account; once the refund has landed, we issue the invoice (fee plus any disbursements). You always pay after receiving the money. Paid earlier: one-off fixed services and the subscription, at order, and the upfront payment on complex claims, when the quote is accepted.",
         },
         {
           question: "Do several countries mean several claims?",
@@ -437,12 +480,12 @@ const copy: Localized<PricingCopy> = {
         {
           question: "What if the administration never replies?",
           answer:
-            "Some administrations take more than twelve months to process a claim. During that time you pay nothing: no time-based billing, no chasing fees. We follow up, you track every step in your client area — and if the claim ultimately fails, the invoice stays at zero.",
+            "Some administrations take more than twelve months to process a claim. During that time you pay nothing: no time-based billing, no chasing fees. We follow up, you track every step in your client area — and if a standard claim ultimately fails, the invoice stays at zero.",
         },
         {
           question: "Can I cancel a claim in progress?",
           answer:
-            "Before the application is filed: yes, at any time, free of charge and without justification. After filing, you can revoke our mandate at any time; if the refund resulting from the application we filed later reaches you, the grid fee remains due — the counterpart of work paid only on success.",
+            "Before the application is filed: yes, at any time, free of charge and without justification. After filing, you can revoke our mandate at any time; if the refund resulting from the application we filed later reaches you, the grid fee remains due — the counterpart of work paid only on success. These rules apply to a standard claim; complex claims, where an upfront payment has been made, are covered on their own page.",
         },
         {
           question: "Can the grid change after I sign?",
@@ -480,6 +523,8 @@ export default function Page({ locale }: { locale: Locale }) {
   const monthly = money(PRICING.subscription.monthly);
   const yearly = money(PRICING.subscription.yearly);
   const yearlySaving = money(PRICING.subscription.monthly * 12 - PRICING.subscription.yearly);
+
+  const specificQuote = computeUpfront(SPECIFIC_CASE_EXAMPLE_ESTIMATE);
 
   const examples = EXAMPLE_RECOVERIES.map((recovered) => ({
     recovered,
@@ -609,6 +654,51 @@ export default function Page({ locale }: { locale: Locale }) {
                 {t.grid.nwnfLink} →
               </Link>
             </p>
+          </div>
+        </Container>
+      </section>
+
+      {/* 2 bis — Specific cases: hybrid model, computed via computeUpfront() */}
+      <section className="border-t border-rule py-12 sm:py-16">
+        <Container>
+          <SectionHeading
+            kicker={t.specific.kicker}
+            title={t.specific.title}
+            lede={t.specific.lede(pct(PRICING.upfrontShare), pct(1 - PRICING.upfrontShare))}
+          />
+          <Card className="mt-8 max-w-2xl p-5 sm:p-6">
+            <LedgerLine
+              label={t.specific.estimated}
+              amount={money(SPECIFIC_CASE_EXAMPLE_ESTIMATE)}
+              tone="ink"
+              bold
+            />
+            <LedgerLine
+              label={t.specific.commission}
+              amount={money(specificQuote.estimatedCommission.fee)}
+              tone="ink"
+            />
+            <div className="my-2 border-t border-rule" aria-hidden="true" />
+            <LedgerLine
+              label={t.specific.upfront(pct(PRICING.upfrontShare))}
+              amount={money(specificQuote.upfront)}
+              tone="gold"
+              highlight
+            />
+            <LedgerLine
+              label={t.specific.balance}
+              amount={money(specificQuote.balanceOnSuccess)}
+              tone="brand"
+            />
+          </Card>
+          <p className="mt-4 max-w-[68ch] text-[15px] leading-relaxed text-mine">
+            {t.specific.failure}{" "}
+            <span className="font-mono text-[13px] text-gold-ink">{t.specific.pending}</span>
+          </p>
+          <div className="mt-5">
+            <ButtonLink href={href(locale, "specificCases")} variant="secondary">
+              {t.specific.cta}
+            </ButtonLink>
           </div>
         </Container>
       </section>

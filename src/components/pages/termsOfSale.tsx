@@ -15,7 +15,7 @@ import { DoubleRule, LedgerLine } from "@/components/ui/ledger";
 /* termsOfUse, privacy and cookies.                                    */
 /* ------------------------------------------------------------------ */
 
-const UPDATED = "2026-07-17";
+const UPDATED = "2026-11-29";
 /** Same address as the contact page (src/components/site/ContactForm.tsx). */
 const CONTACT_EMAIL = "contact@fiscalplace.com";
 /** Recovered amount fed to computeCommission() for the worked example (art. 4). */
@@ -152,6 +152,8 @@ interface TermsOfSaleCopy {
   fee: {
     title: string;
     p: string[];
+    specificTitle: string;
+    specific: (share: string) => string[];
     exampleKicker: string;
     exampleIntro: (amount: string) => string;
     exampleCaption: string;
@@ -180,7 +182,7 @@ const copy: Localized<TermsOfSaleCopy> = {
   fr: {
     metaTitle: "Conditions générales de vente (CGV)",
     metaDescription:
-      "La grille tarifaire intégrale de FiscalPlace et les règles du contrat : commission au succès marginale par tranche, forfaits, abonnement, mandat révocable, rétractation de 14 jours, absence de garantie de résultat.",
+      "La grille tarifaire intégrale de FiscalPlace et les règles du contrat : commission au succès marginale par tranche, précompte des dossiers spécifiques, forfaits, abonnement, mandat révocable, rétractation de 14 jours, absence de garantie de résultat.",
     kicker: "Légal",
     h1: "Conditions générales de vente",
     updatedLabel: "Dernière mise à jour",
@@ -214,7 +216,7 @@ const copy: Localized<TermsOfSaleCopy> = {
       items: [
         {
           name: "Récupération au succès",
-          desc: "préparation, dépôt et suivi de demandes de remboursement de retenue à la source sur dividendes étrangers, rémunérées uniquement par une commission sur les montants effectivement récupérés (articles 3 et 4).",
+          desc: "préparation, dépôt et suivi de demandes de remboursement de retenue à la source sur dividendes étrangers, rémunérées par une commission sur les montants effectivement récupérés (articles 3 et 4). Les dossiers spécifiques donnent lieu au versement d'un précompte sur cette commission, dans les conditions de l'article 4.",
         },
         {
           name: "Forfaits à prix fixe",
@@ -225,7 +227,7 @@ const copy: Localized<TermsOfSaleCopy> = {
           desc: "surveillance de portefeuille et alertes de prescription, facturée par portefeuille, au mois ou à l'année (articles 3 et 9).",
         },
       ],
-      free: "Le diagnostic initial — l'analyse de vos relevés pour déterminer s'il existe un trop-perçu récupérable — est gratuit et sans engagement, y compris lorsqu'il conclut qu'un dépôt ne vaut pas la peine.",
+      free: "Le diagnostic initial — l'analyse de vos relevés pour déterminer s'il existe un trop-perçu récupérable — est gratuit et sans engagement, y compris lorsqu'il conclut qu'un dépôt ne vaut pas la peine. L'étude préalable d'un dossier spécifique (article 4) est distincte de ce diagnostic : elle n'est engagée qu'après acceptation d'un devis.",
     },
     grid: {
       title: "Grille tarifaire",
@@ -244,7 +246,7 @@ const copy: Localized<TermsOfSaleCopy> = {
       tierBetween: (a, b) => `De ${a} à ${b}`,
       tierAbove: (a) => `Au-delà de ${a}`,
       guarantees: (floor, cap) =>
-        `Le barème est marginal : chaque tranche du montant récupéré est facturée à son propre taux, jamais le taux d'une tranche appliqué au tout. La commission est encadrée par un plancher de ${floor} par dossier abouti et un plafond de ${cap} par dossier, quel que soit le montant récupéré. En cas d'échec de la demande, aucune commission n'est due — plancher compris.`,
+        `Le barème est marginal : chaque tranche du montant récupéré est facturée à son propre taux, jamais le taux d'une tranche appliqué au tout. La commission est encadrée par un plancher de ${floor} par dossier abouti et un plafond de ${cap} par dossier, quel que soit le montant récupéré. Sur un dossier standard, en cas d'échec de la demande, aucune commission n'est due — plancher compris. Les dossiers spécifiques suivent en outre l'article 4.`,
       institutional: (threshold) =>
         `Au-delà de ${threshold} récupérés, les volumes relèvent d'une tarification institutionnelle (family offices, gestionnaires de fortune) convenue par écrit, sur devis. La grille publique reste le référentiel par défaut tant qu'aucune convention particulière n'est signée.`,
       fixedTitle: "Forfaits à prix fixe",
@@ -285,9 +287,16 @@ const copy: Localized<TermsOfSaleCopy> = {
     fee: {
       title: "La commission au succès, expliquée",
       p: [
-        "Fait générateur : la commission n'est due qu'à l'encaissement effectif du remboursement versé par l'administration fiscale — que ce versement transite par nous ou vous parvienne directement. Pas de remboursement, pas de commission : ni frais de dossier, ni plancher, ni pénalité.",
+        "Fait générateur : sous réserve du précompte des dossiers spécifiques prévu au présent article, la commission n'est due qu'à l'encaissement effectif du remboursement versé par l'administration fiscale — que ce versement transite par nous ou vous parvienne directement. Pas de remboursement, pas de commission : ni frais de dossier, ni plancher, ni pénalité.",
         "Assiette : la commission est calculée sur le montant effectivement récupéré, tel qu'il ressort de la décision de l'administration — jamais sur le montant estimé au diagnostic ou au dépôt.",
         "Barème marginal : comme pour l'impôt sur le revenu, chaque tranche du montant récupéré est facturée au taux de sa tranche (article 3). Le taux d'une tranche ne s'applique donc jamais à l'ensemble du montant.",
+      ],
+      specificTitle: "Dossiers spécifiques : précompte de commission",
+      specific: (share) => [
+        "Qualification : lorsqu'un dossier ne peut pas suivre le parcours standard et exige une étude préalable avant tout dépôt (sociétés, structures de détention, situations hors parcours standard), FiscalPlace vous l'indique par écrit et vous adresse un devis avant toute prestation. Critères de qualification : [CRITÈRES EXACTS D'UN DOSSIER SPÉCIFIQUE À COMPLÉTER]. Tant que le devis n'est pas accepté, aucune somme n'est due.",
+        `Précompte : pour un dossier spécifique, ${share} de la commission estimée sont exigibles à l'acceptation du devis, avant le début de l'étude préalable. La commission estimée est celle du barème de l'article 3, appliqué au montant récupérable estimé dans le devis ; au-delà du seuil de tarification institutionnelle, c'est la commission convenue par devis.`,
+        "Imputation : le précompte est une avance sur la commission, non un supplément. Par exception à l'assiette décrite ci-dessus, il est calculé sur une estimation ; la commission finale reste calculée sur le montant effectivement récupéré, et le précompte versé s'impute sur elle. Le solde n'est dû qu'à l'encaissement effectif du remboursement.",
+        "Issue défavorable : [SORT DU PRÉCOMPTE SI L'ÉTUDE CONCLUT À L'IRRECEVABILITÉ OU SI LA DEMANDE EST REJETÉE À COMPLÉTER]. Écart avec l'estimation : [RÈGLE APPLICABLE SI LA COMMISSION FINALE EST INFÉRIEURE AU PRÉCOMPTE VERSÉ À COMPLÉTER]. Règlement : [MODE DE RÈGLEMENT ET RÉGIME DE TVA DU PRÉCOMPTE À COMPLÉTER].",
       ],
       exampleKicker: "Exemple contractuel",
       exampleIntro: (amount) =>
@@ -317,6 +326,7 @@ const copy: Localized<TermsOfSaleCopy> = {
         "La récupération suppose que vous mandatiez FiscalPlace pour agir en votre nom auprès des administrations fiscales concernées : préparer les formulaires et les signer lorsque la procédure locale le permet, déposer les demandes, recevoir la correspondance, effectuer les relances. Le mandat est formalisé par écrit (signature électronique) avant tout dépôt et précise son périmètre : pays, périodes, comptes concernés.",
         "Le mandat est révocable à tout moment, par écrit, sans frais de révocation ni justification.",
         "Effets d'une révocation en cours d'instruction : nous cessons immédiatement tout nouveau dépôt et vous remettons l'état du dossier ainsi que les pièces utiles pour reprendre la main. Les demandes déjà déposées suivent leur cours devant l'administration : si l'une d'elles aboutit à un remboursement, la commission de l'article 4 reste due sur ce remboursement, de même que les débours déjà engagés. Aucune commission n'est due au titre des demandes non déposées au jour de la révocation.",
+        "Dossiers spécifiques : [SORT DU PRÉCOMPTE DÉJÀ VERSÉ EN CAS DE RÉVOCATION DU MANDAT À COMPLÉTER].",
       ],
     },
     obligations: {
@@ -336,7 +346,7 @@ const copy: Localized<TermsOfSaleCopy> = {
       p: [
         "La décision d'accorder ou de refuser un remboursement appartient exclusivement à chaque administration fiscale. FiscalPlace s'engage sur la qualité et la complétude du dossier déposé et sur la diligence de son suivi — une obligation de moyens — jamais sur la décision, ni sur son délai.",
         "Les montants affichés au diagnostic et dans le simulateur sont des estimations indicatives fondées sur les taux conventionnels publiés ; chaque dossier est vérifié avant dépôt. Les délais communiqués sont des fourchettes constatées, pas des engagements : certaines administrations dépassent douze mois d'instruction.",
-        "Ce modèle a une contrepartie simple : si la demande échoue, vous ne devez aucune commission (article 4). Le risque d'échec est porté par nous, pas par vous.",
+        "Sur un dossier standard, ce modèle a une contrepartie simple : si la demande échoue, vous ne devez aucune commission (article 4). Le risque d'échec est porté par nous, pas par vous. Sur un dossier spécifique, ce risque est partagé dans les conditions de l'article 4.",
       ],
     },
     subscription: {
@@ -352,7 +362,8 @@ const copy: Localized<TermsOfSaleCopy> = {
       p: [
         "Si vous êtes consommateur et contractez à distance, vous disposez d'un délai de rétractation de 14 jours à compter de la conclusion du contrat, sans motif ni pénalité. Un écrit adressé à l'adresse indiquée à l'article Contact suffit ; un remboursement des sommes versées intervient alors dans les délais légaux.",
         "Les délais de prescription n'attendent pas toujours 14 jours : vous pouvez nous demander expressément de commencer l'exécution immédiatement. Dans ce cas, si vous vous rétractez avant la fin du délai, vous devez le prix correspondant au service déjà exécuté ; et si la prestation est entièrement exécutée avant la fin du délai, avec votre accord exprès et votre reconnaissance de la perte du droit de rétractation, celui-ci ne peut plus être exercé.",
-        "Cas concret : la rétractation, dans les 14 jours, d'un mandat de récupération au titre duquel aucune demande n'a encore été déposée est sans frais — le diagnostic étant gratuit, il n'y a rien à rembourser.",
+        "Cas concret, pour un dossier standard : la rétractation, dans les 14 jours, d'un mandat de récupération au titre duquel aucune demande n'a encore été déposée est sans frais — le diagnostic étant gratuit, il n'y a rien à rembourser.",
+        "Dossiers spécifiques : [CONDITIONS DE RÉTRACTATION APRÈS VERSEMENT DU PRÉCOMPTE, SELON QUE LE CLIENT EST CONSOMMATEUR OU PROFESSIONNEL, À COMPLÉTER].",
       ],
     },
     complaints: {
@@ -378,7 +389,7 @@ const copy: Localized<TermsOfSaleCopy> = {
   en: {
     metaTitle: "Terms of Sale",
     metaDescription:
-      "FiscalPlace's complete fee schedule and contract terms: marginal success fee by tranche, fixed-fee services, subscription, revocable mandate, 14-day withdrawal right, no guarantee of outcome.",
+      "FiscalPlace's complete fee schedule and contract terms: marginal success fee by tranche, upfront payment on complex claims, fixed-fee services, subscription, revocable mandate, 14-day withdrawal right, no guarantee of outcome.",
     kicker: "Legal",
     h1: "Terms of Sale",
     updatedLabel: "Last updated",
@@ -412,7 +423,7 @@ const copy: Localized<TermsOfSaleCopy> = {
       items: [
         {
           name: "Success-fee recovery",
-          desc: "preparing, filing and following up withholding-tax refund claims on foreign dividends, paid for solely through a fee on the amounts actually recovered (articles 3 and 4).",
+          desc: "preparing, filing and following up withholding-tax refund claims on foreign dividends, paid for through a fee on the amounts actually recovered (articles 3 and 4). Complex claims involve an upfront payment on that fee, under the terms of article 4.",
         },
         {
           name: "Fixed-fee services",
@@ -423,7 +434,7 @@ const copy: Localized<TermsOfSaleCopy> = {
           desc: "portfolio monitoring and limitation-deadline alerts, billed per portfolio, monthly or yearly (articles 3 and 9).",
         },
       ],
-      free: "The initial diagnostic — analysing your statements to determine whether recoverable over-withholding exists — is free and without commitment, including when it concludes that filing is not worth it.",
+      free: "The initial diagnostic — analysing your statements to determine whether recoverable over-withholding exists — is free and without commitment, including when it concludes that filing is not worth it. The preliminary review of a complex claim (article 4) is separate from this diagnostic: it only starts once a quote has been accepted.",
     },
     grid: {
       title: "Fee schedule",
@@ -442,7 +453,7 @@ const copy: Localized<TermsOfSaleCopy> = {
       tierBetween: (a, b) => `${a} to ${b}`,
       tierAbove: (a) => `Above ${a}`,
       guarantees: (floor, cap) =>
-        `The schedule is marginal: each slice of the recovered amount is charged at its own rate — a tier's rate never applies to the whole amount. The fee is bounded by a ${floor} minimum per successful claim and a ${cap} cap per claim, whatever the recovery. If the claim fails, no fee is due — minimum included.`,
+        `The schedule is marginal: each slice of the recovered amount is charged at its own rate — a tier's rate never applies to the whole amount. The fee is bounded by a ${floor} minimum per successful claim and a ${cap} cap per claim, whatever the recovery. On a standard claim, if the claim fails, no fee is due — minimum included. Complex claims are also subject to article 4.`,
       institutional: (threshold) =>
         `Above ${threshold} recovered, volumes fall under institutional pricing (family offices, wealth managers), agreed in writing on a bespoke quote. The public schedule remains the default reference until a specific agreement is signed.`,
       fixedTitle: "Fixed-fee services",
@@ -483,9 +494,16 @@ const copy: Localized<TermsOfSaleCopy> = {
     fee: {
       title: "The success fee, explained",
       p: [
-        "Triggering event: the fee is owed only upon actual receipt of the refund paid by the tax administration — whether the payment passes through us or reaches you directly. No refund, no fee: no file fee, no minimum, no penalty.",
+        "Triggering event: subject to the upfront payment on complex claims provided for in this article, the fee is owed only upon actual receipt of the refund paid by the tax administration — whether the payment passes through us or reaches you directly. No refund, no fee: no file fee, no minimum, no penalty.",
         "Base: the fee is computed on the amount actually recovered, as stated in the administration's decision — never on the amount estimated at diagnostic or filing time.",
         "Marginal schedule: as with income-tax brackets, each slice of the recovered amount is charged at its own tier rate (article 3). A tier's rate therefore never applies to the whole amount.",
+      ],
+      specificTitle: "Complex claims: upfront payment on the fee",
+      specific: (share) => [
+        "Classification: where a claim cannot go through the standard route and needs a preliminary review before any filing (companies, holding structures, situations outside the standard route), FiscalPlace tells you so in writing and sends you a quote before any service is performed. Classification criteria: [EXACT CRITERIA FOR A COMPLEX CLAIM TO BE COMPLETED]. Until the quote is accepted, nothing is due.",
+        `Upfront payment: on a complex claim, ${share} of the estimated fee is payable when the quote is accepted, before the preliminary review starts. The estimated fee is the article 3 schedule applied to the recoverable amount estimated in the quote; above the institutional-pricing threshold, it is the fee agreed in the quote.`,
+        "Crediting: the upfront payment is an advance on the fee, not a surcharge. As an exception to the base described above, it is computed on an estimate; the final fee is still computed on the amount actually recovered, and the upfront payment made is credited against it. The balance is owed only upon actual receipt of the refund.",
+        "Unfavourable outcome: [TREATMENT OF THE UPFRONT PAYMENT IF THE REVIEW FINDS THE CLAIM INADMISSIBLE OR IF THE CLAIM IS REJECTED TO BE COMPLETED]. Difference from the estimate: [RULE APPLICABLE IF THE FINAL FEE IS LOWER THAN THE UPFRONT PAYMENT MADE TO BE COMPLETED]. Payment: [PAYMENT METHOD AND VAT TREATMENT OF THE UPFRONT PAYMENT TO BE COMPLETED].",
       ],
       exampleKicker: "Contractual example",
       exampleIntro: (amount) =>
@@ -515,6 +533,7 @@ const copy: Localized<TermsOfSaleCopy> = {
         "Recovery requires you to mandate FiscalPlace to act in your name before the tax administrations concerned: preparing forms and signing them where the local procedure allows, filing claims, receiving correspondence, chasing responses. The mandate is formalised in writing (electronic signature) before any filing and states its scope: countries, periods, accounts covered.",
         "The mandate is revocable at any time, in writing, with no revocation fee and no justification required.",
         "Effects of revocation while claims are being processed: we immediately stop any new filing and hand over the state of the file and the documents you need to take over. Claims already filed continue their course before the administration: if one of them results in a refund, the article 4 fee remains due on that refund, as do disbursements already incurred. No fee is due for claims not yet filed on the day of revocation.",
+        "Complex claims: [TREATMENT OF THE UPFRONT PAYMENT ALREADY MADE IF THE MANDATE IS REVOKED TO BE COMPLETED].",
       ],
     },
     obligations: {
@@ -534,7 +553,7 @@ const copy: Localized<TermsOfSaleCopy> = {
       p: [
         "The decision to grant or refuse a refund belongs exclusively to each tax administration. FiscalPlace commits to the quality and completeness of the file it submits and to diligent follow-up — a best-efforts obligation — never to the decision, nor to its timing.",
         "Amounts shown at diagnostic time and in the simulator are indicative estimates based on published treaty rates; every claim is verified before filing. Timelines we communicate are observed ranges, not commitments: some administrations take more than twelve months to process.",
-        "This model has a simple counterpart: if the claim fails, you owe no fee (article 4). The risk of failure sits with us, not with you.",
+        "On a standard claim, this model has a simple counterpart: if the claim fails, you owe no fee (article 4). The risk of failure sits with us, not with you. On a complex claim, that risk is shared under the terms of article 4.",
       ],
     },
     subscription: {
@@ -550,7 +569,8 @@ const copy: Localized<TermsOfSaleCopy> = {
       p: [
         "If you are a consumer contracting at a distance, you have a 14-day withdrawal period from the conclusion of the contract, with no reason or penalty required. Writing to the address in the Contact article is enough; any sums paid are then refunded within the statutory deadlines.",
         "Limitation deadlines do not always wait 14 days: you may expressly ask us to start performance immediately. In that case, if you withdraw before the period ends, you owe the price of the service already performed; and if the service is fully performed before the period ends, with your express agreement and your acknowledgement that the withdrawal right is lost, it can no longer be exercised.",
-        "Concretely: withdrawing, within 14 days, from a recovery mandate under which no claim has yet been filed costs nothing — the diagnostic is free, so there is nothing to refund.",
+        "Concretely, for a standard claim: withdrawing, within 14 days, from a recovery mandate under which no claim has yet been filed costs nothing — the diagnostic is free, so there is nothing to refund.",
+        "Complex claims: [WITHDRAWAL TERMS AFTER THE UPFRONT PAYMENT HAS BEEN MADE, DEPENDING ON WHETHER THE CLIENT IS A CONSUMER OR A BUSINESS, TO BE COMPLETED].",
       ],
     },
     complaints: {
@@ -812,6 +832,13 @@ export default function Page({ locale }: { locale: Locale }) {
                   {t.fee.exFootnote(formatPercent(example.effectiveRate, locale, 1))}
                 </p>
               </div>
+
+              <h3 className="pt-2 font-display text-lg font-semibold text-ink">
+                {t.fee.specificTitle}
+              </h3>
+              {t.fee.specific(formatPercent(PRICING.upfrontShare, locale)).map((p) => (
+                <P key={p}>{p}</P>
+              ))}
             </Sec>
 
             <Sec n={5} id="disbursements" artLabel={t.artLabel} title={t.disbursements.title}>
