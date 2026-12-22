@@ -34,9 +34,11 @@ import { swissWithholdingTaxForm83 } from "./swiss-withholding-tax-form-83";
 import { reliefAtSourceVsRefund } from "./relief-at-source-vs-refund";
 import { germanDividendsBzstReclaim } from "./german-dividends-bzst-reclaim";
 import { italianDividendsRefundPescara } from "./italian-dividends-refund-pescara";
+import { buyingGuideW8benService } from "./buying-guide-w8ben-service";
 import { buyingGuideRecoveryService } from "./buying-guide-recovery-service";
 
 export const ARTICLES: Article[] = [
+  buyingGuideW8benService,
   buyingGuideRecoveryService,
   germanDividendsBzstReclaim,
   italianDividendsRefundPescara,
