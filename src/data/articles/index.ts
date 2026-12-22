@@ -36,9 +36,11 @@ import { germanDividendsBzstReclaim } from "./german-dividends-bzst-reclaim";
 import { italianDividendsRefundPescara } from "./italian-dividends-refund-pescara";
 import { buyingGuideW8benService } from "./buying-guide-w8ben-service";
 import { buyingGuideRecoveryService } from "./buying-guide-recovery-service";
+import { buyingGuideMonitoring } from "./buying-guide-monitoring";
 
 export const ARTICLES: Article[] = [
   buyingGuideW8benService,
+  buyingGuideMonitoring,
   buyingGuideRecoveryService,
   germanDividendsBzstReclaim,
   italianDividendsRefundPescara,
