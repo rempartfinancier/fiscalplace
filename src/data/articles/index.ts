@@ -41,6 +41,11 @@ import { buyingGuideMonitoring } from "./buying-guide-monitoring";
 export const ARTICLES: Article[] = [
   buyingGuideW8benService,
   buyingGuideMonitoring,
+import { buyingGuideItinService } from "./buying-guide-itin-service";
+
+export const ARTICLES: Article[] = [
+  buyingGuideW8benService,
+  buyingGuideItinService,
   buyingGuideRecoveryService,
   germanDividendsBzstReclaim,
   italianDividendsRefundPescara,
