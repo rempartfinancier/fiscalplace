@@ -35,6 +35,7 @@ import { reliefAtSourceVsRefund } from "./relief-at-source-vs-refund";
 import { germanDividendsBzstReclaim } from "./german-dividends-bzst-reclaim";
 import { italianDividendsRefundPescara } from "./italian-dividends-refund-pescara";
 import { buyingGuideW8benService } from "./buying-guide-w8ben-service";
+import { buyingGuideResidenceCertificate } from "./buying-guide-residence-certificate";
 import { buyingGuideRecoveryService } from "./buying-guide-recovery-service";
 import { buyingGuideMonitoring } from "./buying-guide-monitoring";
 import { buyingGuideItinService } from "./buying-guide-itin-service";
@@ -43,6 +44,7 @@ export const ARTICLES: Article[] = [
   buyingGuideW8benService,
   buyingGuideMonitoring,
   buyingGuideItinService,
+  buyingGuideResidenceCertificate,
   buyingGuideRecoveryService,
   germanDividendsBzstReclaim,
   italianDividendsRefundPescara,
