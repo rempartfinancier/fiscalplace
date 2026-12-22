@@ -39,8 +39,18 @@ import { buyingGuideResidenceCertificate } from "./buying-guide-residence-certif
 import { buyingGuideRecoveryService } from "./buying-guide-recovery-service";
 import { buyingGuideMonitoring } from "./buying-guide-monitoring";
 import { buyingGuideItinService } from "./buying-guide-itin-service";
+import { netRecoveryByCountry2026 } from "./net-recovery-by-country-2026";
+import { w8benErrorsRealCost } from "./w8ben-errors-real-cost";
+import { monitoringMissedDeadlines } from "./monitoring-missed-deadlines-case-study";
+import { residenceCertificateStepByStep } from "./residence-certificate-step-by-step-france";
+import { itinTimelineRejections2026 } from "./itin-timeline-rejections-2026";
 
 export const ARTICLES: Article[] = [
+  netRecoveryByCountry2026,
+  w8benErrorsRealCost,
+  monitoringMissedDeadlines,
+  residenceCertificateStepByStep,
+  itinTimelineRejections2026,
   buyingGuideW8benService,
   buyingGuideMonitoring,
   buyingGuideItinService,
