@@ -101,7 +101,7 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `Quel délai pour réclamer, et que se passe-t-il si je le dépasse ?` },
   {
     type: "p",
-    text: `Notre base retient ${de.sol.years} ans, décomptés à partir de la fin de l'année civile du versement du dividende, en règle générale. Un dividende versé en mai 2023 devient donc, sauf règle particulière, irrécupérable à la fin de 2027. Les dividendes de 2022 expirent à la fin de 2026, c'est-à-dire dans quelques jours à la date de cet article.`,
+    text: `Le délai est fixé par l'article 50c, paragraphe 3, de la loi allemande sur l'impôt sur le revenu (EStG) : ${de.sol.years} ans, décomptés à partir de la fin de l'année civile au cours de laquelle le dividende a été perçu. Le texte prévoit aussi que ce délai ne peut pas expirer avant un certain temps après le paiement de l'impôt, ni avant un délai plus long que fixerait la convention, ce qui ne joue en pratique que pour des cas marginaux. Un dividende versé en mai 2023 devient donc, sauf règle particulière, irrécupérable à la fin de 2027. Les dividendes de 2022 expirent à la fin de 2026, c'est-à-dire dans quelques jours à la date de cet article.`,
   },
   {
     type: "table",
@@ -128,15 +128,15 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `Comment se déroule concrètement la demande au BZSt ?` },
   {
     type: "p",
-    text: `L'administration compétente est le Bundeszentralamt für Steuern (BZSt), l'office fédéral central des impôts. Notre base indique que la demande se dépose en ligne via son portail, ce qui est le cas depuis 2023 d'après nos lectures des pages officielles. Les étapes sont les suivantes, dans cet ordre.`,
+    text: `L'administration compétente est le Bundeszentralamt für Steuern (BZSt), l'office fédéral central des impôts. Depuis le 1er janvier 2023, la demande de remboursement doit en principe lui être transmise par voie électronique, via son portail en ligne (article 50c, paragraphe 5, EStG). Le dépôt papier sur formulaire officiel n'est plus admis que si le BZSt l'autorise, sur demande, pour éviter une difficulté excessive. Les décisions sont elles aussi notifiées par le portail. Les étapes sont les suivantes, dans cet ordre.`,
   },
   {
     type: "ol",
     items: [
-      `**Faire l'inventaire des dividendes allemands** perçus par année, tous comptes confondus : compte-titres, PEA (voir plus bas), assurance-vie en unités de compte hors cas particuliers. Un seul oubli, et c'est une année de trop-perçu qui reste sur la table.`,
-      `**Obtenir les justificatifs de la retenue** : avis d'opéré, relevé fiscal annuel du courtier, et pour l'Allemagne les « tax vouchers » émis par le dépositaire. C'est souvent l'étape la plus lente, car certains courtiers ne les produisent que sur demande.`,
-      `**Demander l'attestation de résidence fiscale** auprès de votre service des impôts. C'est une pièce clé et qui prend du temps ; [nous détaillons la démarche dans notre article sur le formulaire 5000](${articleHref("fr", SLUG.cert.fr)}). Le BZSt exige un certificat visé par votre administration.`,
-      `**Établir la chaîne de détention** : l'office allemand attend des attestations de détention des titres (Depotbestätigung) montrant que vous déteniez bien les actions à la date du paiement. C'est l'un des dossiers les plus exigeants sur la qualité des pièces.`,
+      `**Faire l'inventaire des dividendes allemands** perçus par année, tous comptes-titres confondus, en mettant à part le PEA et l'assurance-vie (voir plus bas). Un seul oubli, et c'est une année de trop-perçu qui reste sur la table.`,
+      `**Obtenir l'attestation de retenue** : la loi allemande subordonne le remboursement à la production du certificat de retenue sur revenus de capitaux (Kapitalertragsteuerbescheinigung, souvent appelé « tax voucher ») émis par le dépositaire, ou à la transmission électronique de ses données au BZSt. Un simple avis d'opéré ne suffit généralement pas. C'est souvent l'étape la plus lente, car beaucoup de courtiers étrangers ne produisent ce certificat que sur demande, parfois contre des frais.`,
+      `**Demander l'attestation de résidence fiscale** auprès de votre service des impôts. C'est une pièce clé et qui prend du temps ; [nous détaillons la démarche dans notre article sur le formulaire 5000](${articleHref("fr", SLUG.cert.fr)}). Le BZSt exige une résidence confirmée par l'administration française : vérifiez sur son portail quel modèle d'attestation il accepte avant de solliciter votre service des impôts, pour ne pas devoir y retourner.`,
+      `**Vérifier la chaîne de détention** : selon l'intermédiaire, le BZSt peut demander de quoi établir que vous déteniez bien les actions à la date du paiement et que vous en êtes le bénéficiaire effectif. Quand vos titres passent par plusieurs dépositaires, gardez les relevés qui permettent de le reconstituer.`,
       `**Déposer la demande en ligne** sur le portail du BZSt, avec le mandat de représentation si un tiers agit pour vous.`,
       `**Suivre l'instruction.** Notre base indique des délais qui dépassent fréquemment douze mois. Prévoyez donc un horizon d'un an et demi entre le dépôt et l'argent sur votre compte, sans garantie de calendrier.`,
     ],
@@ -211,6 +211,16 @@ const frContent: ArticleBlock[] = [
     text: `Les ETF capitalisants ou domiciliés en Irlande ou au Luxembourg posent un autre problème : la retenue est supportée au niveau du fonds, pas du porteur. Vous n'avez alors rien à réclamer à titre individuel. [Notre article sur la domiciliation des ETF](${articleHref("fr", "etf-domicile-irlande-ou-etats-unis")}) explique pourquoi.`,
   },
 
+  { type: "h2", text: `Qu'a changé le portail en ligne du BZSt pour un investisseur français ?` },
+  {
+    type: "p",
+    text: `Avant 2023, une demande allemande se montait sur papier et s'envoyait par la poste, avec les originaux des certificats de retenue. Le passage obligatoire au portail a modifié trois choses. D'abord, il faut un accès au portail : la création du compte et l'authentification prennent du temps et se font en allemand ou en anglais, ce qui décourage une partie des particuliers. Ensuite, les pièces sont téléversées : il faut donc des documents lisibles, complets et cohérents entre eux, car un écart d'un centime entre le certificat de retenue et la demande suffit à déclencher une question. Enfin, les échanges avec l'administration passent eux aussi par le portail : un dossier déposé puis oublié peut rester bloqué sur une demande de complément que personne n'a lue.`,
+  },
+  {
+    type: "p",
+    text: `Pour un particulier qui ne dépose qu'une fois, l'effort d'apprentissage est réel et ne se rentabilise que si le montant le justifie. Pour un prestataire qui dépose régulièrement, il est amorti. C'est l'une des raisons, avec la longueur de l'instruction, pour lesquelles le seuil à partir duquel déléguer devient intéressant est plus bas en Allemagne que dans des pays où un formulaire papier simple suffit.`,
+  },
+
   { type: "h2", text: `Faut-il attendre la directive FASTER pour ne plus avoir à le faire ?` },
   {
     type: "p",
@@ -281,7 +291,7 @@ const frContent: ArticleBlock[] = [
       },
       {
         question: `Puis-je tout faire moi-même ?`,
-        answer: `Oui, c'est possible et parfois préférable. La difficulté tient à la qualité des pièces (certificat de résidence visé, attestations de détention), pas au formulaire.`,
+        answer: `Oui, c'est possible et parfois préférable. La difficulté tient à la qualité des pièces (attestation de résidence confirmée, certificat de retenue du dépositaire), pas au formulaire.`,
       },
       {
         question: `Le diagnostic coûte-t-il quelque chose ?`,
@@ -373,7 +383,7 @@ const enContent: ArticleBlock[] = [
   { type: "h2", text: `What is the deadline, and what if I miss it?` },
   {
     type: "p",
-    text: `Our database uses ${de.sol.years} years from the end of the calendar year of payment, as a general rule. A dividend paid in May 2023 therefore becomes unrecoverable at the end of 2027, barring a specific rule. 2022 dividends expire at the end of 2026, a few days from the date of this article.`,
+    text: `The deadline is set by section 50c(3) of the German Income Tax Act (EStG): ${de.sol.years} years from the end of the calendar year in which the dividend was received. The provision also says the period cannot end before a minimum time after the tax was paid, nor before any longer period a treaty might set, which in practice only matters in marginal cases. A dividend paid in May 2023 therefore becomes unrecoverable at the end of 2027, barring a specific rule. 2022 dividends expire at the end of 2026, a few days from the date of this article.`,
   },
   {
     type: "table",
@@ -400,25 +410,29 @@ const enContent: ArticleBlock[] = [
   { type: "h2", text: `How does the BZSt claim work in practice?` },
   {
     type: "p",
-    text: `The competent authority is the Bundeszentralamt für Steuern (BZSt), the Federal Central Tax Office. Our database says the claim is filed online through its portal, which has been the case since 2023 according to our reading of the official pages. The steps, in order:`,
+    text: `The competent authority is the Bundeszentralamt für Steuern (BZSt), the Federal Central Tax Office. Since 1 January 2023, refund claims must in principle be submitted electronically through its online portal (section 50c(5) EStG). A paper claim on the official form is only accepted if the BZSt grants a waiver, on request, to avoid undue hardship. Decisions are also delivered through the portal. The steps, in order:`,
   },
   {
     type: "ol",
     items: [
-      `**List your German dividends** by year across all accounts. One omission leaves a year of over-withholding on the table.`,
-      `**Obtain evidence of the withholding**: contract notes, the broker's annual tax statement and, for Germany, the tax vouchers issued by the custodian. This is often the slowest step, since some brokers only produce them on request.`,
-      `**Request your tax residence certificate** from your tax office. It takes time; [see our article on form 5000](${articleHref("en", SLUG.cert.en)}). The BZSt requires a certificate stamped by your administration.`,
-      `**Document the chain of custody**: the office expects custody confirmations (Depotbestätigung) showing you held the shares on the payment date.`,
+      `**List your German dividends** by year across all securities accounts, setting aside any PEA or life insurance holdings (see below). One omission leaves a year of over-withholding on the table.`,
+      `**Obtain the withholding certificate**: German law makes the refund conditional on the capital yields tax certificate (Kapitalertragsteuerbescheinigung, often called a "tax voucher") issued by the custodian, or on its data being transmitted electronically to the BZSt. A contract note alone is generally not enough. This is often the slowest step, since many foreign brokers only issue the certificate on request, sometimes for a fee.`,
+      `**Request your tax residence certificate** from your tax office. It takes time; [see our article on form 5000](${articleHref("en", SLUG.cert.en)}). The BZSt requires residence confirmed by the French administration: check on its portal which certificate model it accepts before asking your tax office, so you don't have to go back.`,
+      `**Check the chain of custody**: depending on the intermediary, the BZSt may ask for evidence that you held the shares on the payment date and are their beneficial owner. When your shares pass through several custodians, keep the statements that let you reconstruct it.`,
       `**Lodge the claim online** on the BZSt portal, with a representation mandate if a third party acts for you.`,
       `**Follow the processing.** Our database reports times that frequently exceed twelve months. Plan for a year and a half between filing and cash, with no guaranteed date.`,
     ],
   },
   {
     type: "p",
-    text: `Exact documents and formats change. We review them regularly, but the BZSt is the only authoritative source: check it before filing.`,
+    text: `Exact documents and formats change. We review them regularly, but the BZSt is the only authoritative source: check it before filing. If any of the documents above seems uncertain in your case, that is the sign you need a second opinion before sending the file.`,
   },
 
   { type: "h2", text: `What are the most common reasons for rejection?` },
+  {
+    type: "p",
+    text: `A German claim is rarely rejected on substance: the treaty rate is not in dispute. It is rejected on form. The causes we see as most frequent, from our reading and exchanges with practitioners:`,
+  },
   {
     type: "ul",
     items: [
@@ -477,6 +491,16 @@ const enContent: ArticleBlock[] = [
   {
     type: "p",
     text: `Accumulating ETFs domiciled in Ireland or Luxembourg are another matter: withholding is borne at fund level, not by the holder. You then have nothing to claim individually. [Our article on ETF domicile](${articleHref("en", "etf-domicile-ireland-or-united-states")}) explains why.`,
+  },
+
+  { type: "h2", text: `What did the BZSt online portal change for a French investor?` },
+  {
+    type: "p",
+    text: `Before 2023, a German claim was assembled on paper and mailed, with the original withholding certificates. Mandatory filing through the portal changed three things. First, you need portal access: creating the account and setting up authentication takes time and works in German or English, which puts off some individuals. Second, documents are uploaded, so they must be legible, complete and consistent with each other: a one-cent gap between the withholding certificate and the claim is enough to trigger a query. Third, exchanges with the administration also go through the portal: a claim filed and then forgotten can stall on a request for more information that nobody has read.`,
+  },
+  {
+    type: "p",
+    text: `For an individual filing once, the learning effort is real and only pays off if the amount justifies it. For a provider filing regularly, it is absorbed. That is one reason, along with processing times, why the threshold above which delegating makes sense is lower for Germany than for countries where a simple paper form is enough.`,
   },
 
   { type: "h2", text: `Should I wait for the FASTER directive instead?` },
@@ -549,7 +573,7 @@ const enContent: ArticleBlock[] = [
       },
       {
         question: `Can I do it all myself?`,
-        answer: `Yes, and it is sometimes preferable. The difficulty is document quality (stamped residence certificate, custody confirmations), not the form.`,
+        answer: `Yes, and it is sometimes preferable. The difficulty is document quality (confirmed residence certificate, the custodian's withholding certificate), not the form.`,
       },
       {
         question: `Does the diagnostic cost anything?`,

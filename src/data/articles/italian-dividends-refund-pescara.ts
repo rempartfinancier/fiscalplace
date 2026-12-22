@@ -58,7 +58,7 @@ const frContent: ArticleBlock[] = [
     type: "callout",
     tone: "info",
     title: `En bref`,
-    text: `L'Italie retient ${pct(ita.statutoryRate, "fr")} sur les dividendes de ses sociétés (ENI, Enel, Intesa Sanpaolo, Generali, Stellantis selon le cas). La convention franco-italienne n'en laisse dus que ${pct(treaty, "fr")} : ${pct(gap, "fr")} du brut peuvent être réclamés, par dossier papier, au centre opérationnel de Pescara. Le délai est de 48 mois à compter de chaque prélèvement, et l'instruction est la plus lente de notre panel : plusieurs années d'attente sont fréquentes. Cela vaut la peine pour un portefeuille avec plusieurs lignes italiennes et plusieurs années ; pas pour un dividende isolé de quelques dizaines d'euros.`,
+    text: `L'Italie retient ${pct(ita.statutoryRate, "fr")} sur les dividendes de ses sociétés (ENI, Enel, Intesa Sanpaolo, Generali, par exemple ; attention, Stellantis, de droit néerlandais, relève des Pays-Bas). La convention franco-italienne n'en laisse dus que ${pct(treaty, "fr")} : ${pct(gap, "fr")} du brut peuvent être réclamés, par dossier papier, au centre opérationnel de Pescara. Le délai est de 48 mois à compter de chaque prélèvement, et l'instruction est la plus lente de notre panel : plusieurs années d'attente sont fréquentes. Cela vaut la peine pour un portefeuille avec plusieurs lignes italiennes et plusieurs années ; pas pour un dividende isolé de quelques dizaines d'euros.`,
   },
   {
     type: "p",
@@ -103,14 +103,14 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `Quel délai pour réclamer en Italie ?` },
   {
     type: "p",
-    text: `Quarante-huit mois, soit ${ita.sol.years} ans, à compter de la date du prélèvement, en règle générale. La différence avec l'Allemagne ou l'Espagne tient au point de départ : ici, chaque ligne de dividende a sa propre date limite. Un dividende prélevé en juin 2023 se prescrit en juin 2027 ; celui de novembre 2023, en novembre 2027.`,
+    text: `Quarante-huit mois, soit ${ita.sol.years} ans, à compter de la date à laquelle la retenue a été opérée, en règle générale (article 38 du décret présidentiel n° 602 de 1973, auquel renvoient les instructions des formulaires de remboursement). La différence avec l'Allemagne ou l'Espagne tient au point de départ : ici, chaque ligne de dividende a sa propre date limite. Un dividende prélevé en juin 2023 se prescrit en juin 2027 ; celui de novembre 2023, en novembre 2027.`,
   },
   {
     type: "table",
     caption: `Échéances indicatives pour les dividendes italiens (48 mois à compter du prélèvement)`,
     headers: [`Date du prélèvement`, `Dernière date indicative`, `Situation au 21 décembre 2026`],
     rows: [
-      [`Décembre 2022`, `Décembre 2026`, `Échéance en cours : à déposer aujourd'hui même`],
+      [`Décembre 2022`, `Décembre 2026`, `Seules les retenues des derniers jours de décembre 2022 sont encore ouvertes, pour quelques jours`],
       [`Mai 2023`, `Mai 2027`, `Il reste cinq mois`],
       [`Mai 2024`, `Mai 2028`, `Il reste dix-sept mois`],
       [`Mai 2025`, `Mai 2029`, `Il reste plus de deux ans`],
@@ -130,7 +130,7 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `Comment se déroule la demande auprès de l'administration italienne ?` },
   {
     type: "p",
-    text: `L'autorité compétente est l'Agenzia delle Entrate, par son centre opérationnel de Pescara. Notre base indique un formulaire de remboursement italien (« Modello A » pour les dividendes) comprenant une attestation de résidence intégrée, que votre administration doit viser. La procédure reste papier. Les étapes :`,
+    text: `L'autorité compétente est l'Agenzia delle Entrate, par son centre opérationnel de Pescara, seul compétent pour les remboursements fondés sur une convention fiscale demandés par des non-résidents. Le formulaire à utiliser pour les dividendes est le « Modello A », approuvé par une décision de l'Agenzia du 10 juillet 2013 et disponible en italien et en anglais. Il comporte une partie que l'administration fiscale française doit remplir pour attester votre résidence ; cette attestation peut couvrir plusieurs années lorsque la demande porte sur des retenues de plusieurs exercices. Le dossier s'envoie en principe par courrier recommandé ; certaines instructions mentionnent aussi une adresse électronique du centre, mais nous n'avons pas trouvé de confirmation officielle récente d'un dépôt dématérialisé : vérifiez sur le site de l'Agenzia avant l'envoi. Les étapes :`,
   },
   {
     type: "ol",
@@ -203,6 +203,16 @@ const frContent: ArticleBlock[] = [
   {
     type: "p",
     text: `Un dividende italien isolé de 150 € par an représente environ ${eur(150 * gap, "fr")} de trop-perçu : une démarche papier internationale n'a aucun intérêt économique à ce niveau, et notre diagnostic vous le dira. Nous sommes juge et partie, puisque nous vendons ce service ; c'est la raison pour laquelle le diagnostic est gratuit. Le détail des barèmes et des seuils figure dans [notre article sur le coût d'une récupération](${articleHref("fr", SLUG.cost.fr)}) et dans [le comparatif faire soi-même ou déléguer](${articleHref("fr", SLUG.diy.fr)}).`,
+  },
+
+  { type: "h2", text: `Et le remboursement des « 11/26 » dont on entend parler ?` },
+  {
+    type: "p",
+    text: `Le droit italien prévoit une autre voie, indépendante de la convention : un actionnaire non résident peut obtenir le remboursement de la retenue à hauteur de 11/26 de son montant, à condition de prouver qu'il a payé un impôt définitif à l'étranger sur les mêmes dividendes. Le calcul aboutit au même résultat économique : 26 % moins 11/26 de 26 %, soit 11 points, laissent 15 % de charge italienne. Les deux voies ne se cumulent pas : on demande l'une ou l'autre pour un même dividende.`,
+  },
+  {
+    type: "p",
+    text: `Pour un résident français, la voie conventionnelle est en général la plus simple à justifier, car elle repose sur l'attestation de résidence et non sur la preuve de l'impôt français effectivement payé sur chaque dividende. Les articles qui annoncent « 11 % récupérables » décrivent donc le même écart que celui de cet article, par un autre chemin juridique. Si vous lisez des taux différents, c'est le signe de vérifier la base juridique invoquée avant de déposer.`,
   },
 
   { type: "h2", text: `Quels sont les pièges les plus fréquents sur un dossier italien ?` },
@@ -298,7 +308,7 @@ const frContent: ArticleBlock[] = [
       },
       {
         question: `Peut-on déposer en ligne ?`,
-        answer: `Notre base indique une procédure papier auprès du centre opérationnel de Pescara. Vérifiez sur le site de l'Agenzia delle Entrate si une voie électronique existe au moment de votre dépôt.`,
+        answer: `La voie de référence reste l'envoi papier, en recommandé, au centre opérationnel de Pescara. Certaines instructions mentionnent une adresse électronique du centre ; vérifiez sur le site de l'Agenzia delle Entrate le canal accepté au moment de votre dépôt.`,
       },
       {
         question: `Le diagnostic coûte-t-il quelque chose ?`,
@@ -341,7 +351,7 @@ const enContent: ArticleBlock[] = [
     type: "callout",
     tone: "info",
     title: `In short`,
-    text: `Italy withholds ${pct(ita.statutoryRate, "en")} on dividends from its companies (ENI, Enel, Intesa Sanpaolo, Generali and others). The France-Italy treaty leaves only ${pct(treaty, "en")} owing: ${pct(gap, "en")} of the gross can be claimed back, by paper file, from the Pescara operations centre. The deadline is 48 months from each withholding, and processing is the slowest in our panel: multi-year waits are common. It is worth it for a portfolio with several Italian holdings over several years; not for a single dividend worth a few dozen euros.`,
+    text: `Italy withholds ${pct(ita.statutoryRate, "en")} on dividends from its companies (ENI, Enel, Intesa Sanpaolo, Generali, for example; note that Stellantis, incorporated in the Netherlands, falls under Dutch rules). The France-Italy treaty leaves only ${pct(treaty, "en")} owing: ${pct(gap, "en")} of the gross can be claimed back, by paper file, from the Pescara operations centre. The deadline is 48 months from each withholding, and processing is the slowest in our panel: multi-year waits are common. It is worth it for a portfolio with several Italian holdings over several years; not for a single dividend worth a few dozen euros.`,
   },
   {
     type: "p",
@@ -386,14 +396,14 @@ const enContent: ArticleBlock[] = [
   { type: "h2", text: `What is the deadline to claim in Italy?` },
   {
     type: "p",
-    text: `Forty-eight months, i.e. ${ita.sol.years} years, from the date of withholding, as a general rule. The difference with Germany or Spain is the starting point: here each dividend line has its own deadline. A dividend withheld in June 2023 lapses in June 2027; one from November 2023, in November 2027.`,
+    text: `Forty-eight months, i.e. ${ita.sol.years} years, from the date the tax was withheld, as a general rule (article 38 of Presidential Decree no. 602 of 1973, to which the refund form instructions refer). The difference with Germany or Spain is the starting point: here each dividend line has its own deadline. A dividend withheld in June 2023 lapses in June 2027; one from November 2023, in November 2027.`,
   },
   {
     type: "table",
     caption: `Indicative deadlines for Italian dividends (48 months from withholding)`,
     headers: [`Withholding date`, `Indicative last date`, `Situation on 21 December 2026`],
     rows: [
-      [`December 2022`, `December 2026`, `Expiring now: file today`],
+      [`December 2022`, `December 2026`, `Only withholdings from the last days of December 2022 are still open, for a few days`],
       [`May 2023`, `May 2027`, `Five months left`],
       [`May 2024`, `May 2028`, `Seventeen months left`],
       [`May 2025`, `May 2029`, `More than two years left`],
@@ -413,7 +423,7 @@ const enContent: ArticleBlock[] = [
   { type: "h2", text: `How does the claim work with the Italian administration?` },
   {
     type: "p",
-    text: `The competent authority is the Agenzia delle Entrate, through its Pescara operations centre. Our database lists an Italian refund form ("Form A" for dividends) with an embedded residence certification that your administration must stamp. The procedure remains paper-based. The steps:`,
+    text: `The competent authority is the Agenzia delle Entrate, through its Pescara operations centre, which alone handles treaty-based refunds claimed by non-residents. The form for dividends is "Form A" (Modello A), approved by an Agenzia decision of 10 July 2013 and available in Italian and English. It includes a section the French tax administration must complete to certify your residence; that certification can cover several years when the claim relates to withholdings from several years. The file is normally sent by registered post; some instructions also give an email address for the centre, but we found no recent official confirmation of an electronic filing route: check the Agenzia site before sending. The steps:`,
   },
   {
     type: "ol",
@@ -488,6 +498,16 @@ const enContent: ArticleBlock[] = [
     text: `A lone Italian dividend of €150 a year yields about ${eur(150 * gap, "en")} of over-withholding: an international paper procedure makes no economic sense at that level, and our diagnostic will say so. We are judge and party, since we sell this service; that is why the diagnostic is free. Full scales and thresholds are in [our article on the cost of recovery](${articleHref("en", SLUG.cost.en)}) and the [DIY versus delegate comparison](${articleHref("en", SLUG.diy.en)}).`,
   },
 
+  { type: "h2", text: `What about the "11/26" refund you may have read about?` },
+  {
+    type: "p",
+    text: `Italian domestic law offers another route, independent of the treaty: a non-resident shareholder can obtain a refund of up to 11/26 of the withholding, provided they prove they paid a final tax abroad on the same dividends. The arithmetic leads to the same economic result: 26% minus 11/26 of 26%, i.e. 11 points, leaves a 15% Italian charge. The two routes do not stack: you claim one or the other for a given dividend.`,
+  },
+  {
+    type: "p",
+    text: `For a French resident, the treaty route is generally easier to evidence, because it rests on the residence certificate rather than on proof of French tax actually paid on each dividend. Articles announcing "11% recoverable" therefore describe the same gap as this article, through a different legal path. If you read different rates, it is a sign to check the legal basis being invoked before filing.`,
+  },
+
   { type: "h2", text: `What are the most common pitfalls on an Italian file?` },
   {
     type: "ul",
@@ -553,6 +573,10 @@ const enContent: ArticleBlock[] = [
     type: "p",
     text: `One last point, often overlooked: keep your statements. Brokers don't always keep documents older than a few years online, and an Italian file requires precise evidence of the withholding. Download the statements for the years still open now, even if you don't plan to file this year.`,
   },
+  {
+    type: "p",
+    text: `A final word on timing: if you are torn between filing now and waiting until you have gathered more documents, decide in favour of filing as soon as the oldest lines approach their deadline. The risk of permanently losing a line outweighs the benefit of a slightly neater file. A second claim for more recent lines remains possible as long as they have not lapsed, and it can rely on the same residence certification if that is still valid.`,
+  },
 
   { type: "h2", text: `Your questions on Italian dividends` },
   {
@@ -576,7 +600,7 @@ const enContent: ArticleBlock[] = [
       },
       {
         question: `Can I file online?`,
-        answer: `Our database lists a paper procedure with the Pescara operations centre. Check the Agenzia delle Entrate site for any electronic route at the time of filing.`,
+        answer: `The reference route remains a paper file sent by registered post to the Pescara operations centre. Some instructions mention an email address for the centre; check the Agenzia delle Entrate site for the channel accepted when you file.`,
       },
       {
         question: `Does the diagnostic cost anything?`,
