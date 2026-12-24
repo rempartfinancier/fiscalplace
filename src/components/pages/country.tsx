@@ -520,8 +520,8 @@ const copy: Localized<CountryCopy> = {
 };
 
 const ASK_LABEL: Localized<{ button: string; subject: string }> = {
-  fr: { button: "Poser ma question", subject: "Dividendes, pays source" },
-  en: { button: "Ask my question", subject: "Dividends, source country" },
+  fr: { button: "Poser ma question", subject: "Dividendes, pays source :" },
+  en: { button: "Ask my question", subject: "Dividends, source country:" },
 };
 
 export function getCountryMeta(locale: Locale, country: CountryTaxProfile): PageMeta {
@@ -903,7 +903,7 @@ export function CountryPage({ locale, country }: { locale: Locale; country: Coun
             </ButtonLink>
             <LeadCaptureButton
               variant="ghost"
-              serviceLabel={`${ASK_LABEL[locale].subject} : ${country.name[locale]}`}
+              serviceLabel={`${ASK_LABEL[locale].subject} ${country.name[locale]}`}
             >
               {ASK_LABEL[locale].button}
             </LeadCaptureButton>
