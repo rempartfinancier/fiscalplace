@@ -26,9 +26,14 @@ import { ButtonLink, Card, TrustLine } from "@/components/ui/primitives";
 import { DoubleRule, LedgerEntry, LedgerLine } from "@/components/ui/ledger";
 import { LeadCaptureButton } from "./LeadCaptureButton";
 
+const LEAD_CTA: Localized<string> = {
+  fr: "Faire vérifier mon calcul",
+  en: "Have my estimate checked",
+};
+
 const LEAD_SERVICE_LABEL: Localized<string> = {
-  fr: "Simulateur — ouverture de dossier",
-  en: "Simulator — opening a claim",
+  fr: "Simulateur — vérification de mon calcul",
+  en: "Simulator — checking my estimate",
 };
 
 /**
@@ -472,6 +477,13 @@ export function SimulatorTool({ locale }: { locale: Locale }) {
               )}
             />
 
+            <div className="flex flex-col items-start gap-2">
+              <LeadCaptureButton serviceLabel={LEAD_SERVICE_LABEL[locale]} detail={leadDetail}>
+                {LEAD_CTA[locale]}
+              </LeadCaptureButton>
+              <TrustLine text={common.trustLine} />
+            </div>
+
             {result.smallClaim && (
               <div className="rounded-[6px] border border-gold/40 bg-tint-gold p-5">
                 <h3 className="font-display text-lg font-semibold text-gold-ink">
@@ -608,7 +620,7 @@ export function SimulatorTool({ locale }: { locale: Locale }) {
             <div>
               <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
                 <LeadCaptureButton serviceLabel={LEAD_SERVICE_LABEL[locale]} detail={leadDetail}>
-                  {common.cta.openAccount}
+                  {LEAD_CTA[locale]}
                 </LeadCaptureButton>
                 <ButtonLink
                   variant="ghost"

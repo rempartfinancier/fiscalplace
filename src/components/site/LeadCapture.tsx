@@ -273,6 +273,10 @@ function LeadCaptureModal({
           message: lines.join("\n"),
         }),
       });
+      if (res.ok) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "generate_lead" });
+      }
       setStatus(res.ok ? "sent" : "failed");
     } catch {
       setStatus("failed");

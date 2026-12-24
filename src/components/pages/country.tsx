@@ -32,6 +32,7 @@ import {
   StatTile,
   TrustLine,
 } from "@/components/ui/primitives";
+import { LeadCaptureButton } from "@/components/site/LeadCaptureButton";
 import { LedgerEntry, MicroGauge } from "@/components/ui/ledger";
 import { FAQAccordion, type FAQItem } from "@/components/ui/FAQAccordion";
 
@@ -518,6 +519,11 @@ const copy: Localized<CountryCopy> = {
   },
 };
 
+const ASK_LABEL: Localized<{ button: string; subject: string }> = {
+  fr: { button: "Poser ma question", subject: "Dividendes, pays source" },
+  en: { button: "Ask my question", subject: "Dividends, source country" },
+};
+
 export function getCountryMeta(locale: Locale, country: CountryTaxProfile): PageMeta {
   const t = copy[locale];
   const gap = recoveryGap(country, "FR");
@@ -895,6 +901,12 @@ export function CountryPage({ locale, country }: { locale: Locale; country: Coun
             <ButtonLink href={href(locale, "solCalculator")} variant="secondary">
               {t.finalCta.secondary}
             </ButtonLink>
+            <LeadCaptureButton
+              variant="ghost"
+              serviceLabel={`${ASK_LABEL[locale].subject} : ${country.name[locale]}`}
+            >
+              {ASK_LABEL[locale].button}
+            </LeadCaptureButton>
           </div>
           <TrustLine text={c.trustLine} className="mt-4" />
         </Container>

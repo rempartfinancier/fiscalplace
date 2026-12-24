@@ -52,6 +52,9 @@ const TOOLS_MENU: { key: RouteKey; label: Localized<string>; hint: Localized<str
  */
 const FEATURED_ARTICLES = [costOfRecovery, diyVsDelegate, nothingToRecover];
 
+/** Short header CTA for small screens, where the full label does not fit. */
+const MOBILE_CTA_LABEL: Localized<string> = { fr: "Simuler", en: "Estimate" };
+
 const RESOURCES_MENU_COPY: Localized<{ toolsKicker: string; readKicker: string; allLink: string }> = {
   fr: { toolsKicker: "Outils gratuits", readKicker: "À lire", allLink: "Toutes les ressources →" },
   en: { toolsKicker: "Free tools", readKicker: "Worth reading", allLink: "All resources →" },
@@ -222,14 +225,19 @@ export function Header({ locale, altHref }: { locale: Locale; altHref: string })
           </button>
           <ButtonLink href={href(locale, "simulator")}>{t.nav.simulateCta}</ButtonLink>
         </div>
-        <button
-          className="rounded-[6px] border border-rule bg-white px-3 py-2 text-sm lg:hidden"
-          onClick={() => setOpen(!open)}
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-        >
-          {open ? t.nav.close : t.nav.menu}
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <ButtonLink href={href(locale, "simulator")} className="!px-3 !py-2 !text-sm">
+            {MOBILE_CTA_LABEL[locale]}
+          </ButtonLink>
+          <button
+            className="rounded-[6px] border border-rule bg-white px-3 py-2 text-sm"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+          >
+            {open ? t.nav.close : t.nav.menu}
+          </button>
+        </div>
       </div>
       {open && (
         <nav

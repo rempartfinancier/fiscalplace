@@ -124,6 +124,10 @@ export function LeadMagnetForm({
           message: `Téléchargement du guide "${GUIDE_SLUG}" demandé (locale: ${locale}).`,
         }),
       });
+      if (res.ok) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "generate_lead" });
+      }
       setStatus(res.ok ? "sent" : "failed");
     } catch {
       setStatus("failed");
