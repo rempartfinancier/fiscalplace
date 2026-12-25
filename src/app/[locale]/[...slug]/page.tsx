@@ -15,6 +15,7 @@ import { COUNTRIES, getCountryBySlug, type CountryTaxProfile } from "@/data/coun
 import { ARTICLES, getArticleBySlug } from "@/data/articles";
 import type { Article } from "@/data/articles/types";
 import { DEMO_CLAIMS, type DemoClaim } from "@/data/demo-portal";
+import { countryTitle, fitTitle } from "@/lib/seo";
 import { MarketingChrome } from "@/components/site/MarketingChrome";
 import { PortalChrome } from "@/components/portal/PortalChrome";
 import { CountryPage, getCountryMeta } from "@/components/pages/country";
@@ -127,9 +128,9 @@ export async function generateMetadata({
     const meta = mod.getMeta(locale);
     const url = href(locale, resolution.key);
     return {
-      title: meta.title,
+      title: fitTitle(meta.title),
       description: meta.description,
-      alternates: { languages },
+      alternates: { canonical: url, languages },
       openGraph: {
         title: meta.title,
         description: meta.description,
@@ -144,28 +145,29 @@ export async function generateMetadata({
   if (resolution.kind === "country") {
     const meta = getCountryMeta(locale, resolution.country);
     const url = countryHref(locale, resolution.country.slug[locale]);
+    const title = countryTitle(locale, resolution.country);
     return {
-      title: meta.title,
+      title: fitTitle(title),
       description: meta.description,
-      alternates: { languages },
+      alternates: { canonical: url, languages },
       openGraph: {
-        title: meta.title,
+        title,
         description: meta.description,
         url,
         siteName: "FiscalPlace",
         locale: ogLocale,
         type: "website",
       },
-      twitter: { card: "summary", title: meta.title, description: meta.description },
+      twitter: { card: "summary", title, description: meta.description },
     };
   }
   if (resolution.kind === "article") {
     const meta = getArticleMeta(locale, resolution.article);
     const url = articleHref(locale, resolution.article.slug[locale]);
     return {
-      title: meta.title,
+      title: fitTitle(meta.title),
       description: meta.description,
-      alternates: { languages },
+      alternates: { canonical: url, languages },
       openGraph: {
         title: meta.title,
         description: meta.description,

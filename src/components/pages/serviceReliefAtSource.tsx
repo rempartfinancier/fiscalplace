@@ -112,7 +112,7 @@ interface ReliefCopy {
 const copy: Localized<ReliefCopy> = {
   fr: {
     metaTitle:
-      "Relief at source : le taux conventionnel appliqué dès le versement, pays par pays",
+      "Relief at source : le taux conventionnel dès le versement",
     metaDescription:
       "Le relief at source, c'est le bon taux de retenue appliqué au moment où le dividende tombe — rien à récupérer ensuite. Nous mettons en place les documents pays par pays, à forfait, et nous vous disons honnêtement où le mécanisme n'existe pas.",
     leadServiceLabel: "Relief at source",
@@ -263,7 +263,7 @@ const copy: Localized<ReliefCopy> = {
   },
   en: {
     metaTitle:
-      "Relief at source: the treaty rate applied at payment time, country by country",
+      "Relief at source: the treaty rate at payment time",
     metaDescription:
       "Relief at source means the right withholding rate applied the moment the dividend lands — nothing to claw back afterwards. We set up the documents country by country, at fixed fees, and tell you honestly where the mechanism does not exist.",
     leadServiceLabel: "Relief at source",

@@ -7,10 +7,9 @@ import { NextRequest, NextResponse } from "next/server";
 // visiteur (contrairement au mock précédent qui, lui, l'assumait
 // explicitement en l'affichant).
 const CRM_INGEST_URL = "https://rempart-crm.vercel.app/api/ingest/lead";
-// Notification email interne (Brevo), déclenchée EN PLUS du relais CRM ci-dessus,
-// jamais à sa place : le CRM interne reste l'unique source de vérité du succès
-// renvoyé au visiteur. Un échec Brevo (clé absente, API en erreur, réseau) est
-// seulement journalisé, jamais remonté dans la réponse HTTP.
+// Notification email interne (Brevo), envoyée EN PLUS du relais CRM ci-dessus.
+// Le visiteur ne voit un succès que si Brevo confirme l'envoi (doctrine du réseau) :
+// clé absente, API en erreur ou réseau coupé renvoient une erreur, même si le CRM a reçu.
 const BREVO_EMAIL_URL = "https://api.brevo.com/v3/smtp/email";
 const BREVO_NOTIFICATION_RECIPIENTS = [
   { email: "contact@fiscalplace.com" },
@@ -103,8 +102,9 @@ export async function POST(req: NextRequest) {
     crmOk ? undefined : crmError || "inconnue",
   );
 
-  if (!crmOk && !mailOk) {
-    console.error("[api/lead] PERTE POTENTIELLE : ni le CRM ni le mail de secours n'ont abouti.", {
+  // Succès affiché au visiteur seulement si Brevo confirme l'envoi.
+  if (!mailOk) {
+    console.error("[api/lead] Brevo n'a pas confirmé l'envoi ; CRM " + (crmOk ? "OK" : "en échec") + ".", {
       email: email.trim(),
     });
     return NextResponse.json({ ok: false, error: "delivery_failed" }, { status: 502 });
@@ -121,14 +121,13 @@ interface BrevoLeadFields {
   message: string;
 }
 
-// Best-effort : toute erreur est journalisée ici et jamais propagée à l'appelant
-// (voir commentaire au point d'appel). Couvre à la fois la clé API absente,
-// le refus de l'API Brevo, et les erreurs réseau.
+// Toute erreur (clé absente, refus de l'API, réseau) est journalisée ici et
+// renvoie false, ce qui fait échouer la demande côté visiteur.
 async function sendBrevoLeadNotification(lead: BrevoLeadFields, crmFailure?: string): Promise<boolean> {
   const apiKey = process.env.BREVO_API_KEY;
   if (!apiKey) {
     console.error(
-      "[api/lead] BREVO_API_KEY manquant : notification email interne non envoyée (le lead reste capturé via le CRM interne). Variable à configurer sur le projet Vercel de fiscalplace.com.",
+      "[api/lead] BREVO_API_KEY manquant : notification email interne non envoyée (la demande est signalée en échec au visiteur). Variable à configurer sur le projet Vercel de fiscalplace.com.",
     );
     return false;
   }

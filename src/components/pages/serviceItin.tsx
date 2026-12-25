@@ -95,7 +95,7 @@ interface ItinCopy {
 const copy: Localized<ItinCopy> = {
   fr: {
     metaTitle: (price) =>
-      `ITIN (numéro fiscal IRS) pour ${price}, déduits si vous récupérez avec nous | FiscalPlace`,
+      `ITIN : numéro fiscal américain (IRS) pour ${price}`,
     metaDescription: (price) =>
       `L'ITIN est l'identifiant fiscal que l'IRS exige pour certaines demandes de remboursement américaines. Dossier W-7 complet pour ${price} — intégralement déduits de notre commission si vous nous confiez ensuite la récupération. Et si vous n'en avez pas besoin, on vous le dit.`,
     leadServiceLabel: "Demande d'ITIN",
@@ -237,7 +237,7 @@ const copy: Localized<ItinCopy> = {
   },
   en: {
     metaTitle: (price) =>
-      `ITIN (IRS tax number) for ${price}, deducted if you recover with us | FiscalPlace`,
+      `ITIN (IRS tax number) for ${price}`,
     metaDescription: (price) =>
       `The ITIN is the tax ID the IRS requires for certain US refund claims. A complete W-7 file for ${price} — fully deducted from our fee if you then entrust us with the recovery. And if you do not need one, we tell you.`,
     leadServiceLabel: "ITIN application",

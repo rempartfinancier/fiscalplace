@@ -17,7 +17,7 @@ export async function generateMetadata({
   return {
     title: { absolute: meta.title },
     description: meta.description,
-    alternates: { languages: { fr: href("fr", "home"), en: href("en", "home") } },
+    alternates: { canonical: url, languages: { fr: href("fr", "home"), en: href("en", "home") } },
     openGraph: {
       title: meta.title,
       description: meta.description,

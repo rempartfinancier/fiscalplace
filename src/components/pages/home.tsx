@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SITE_URL } from "@/lib/seo";
 import type { ReactNode } from "react";
 import type { Locale, Localized } from "@/lib/i18n";
 import { formatCurrency, formatDate, formatPercent } from "@/lib/i18n";
@@ -165,7 +166,7 @@ interface HomeCopy {
 const copy: Localized<HomeCopy> = {
   fr: {
     metaTitle:
-      "FiscalPlace — Récupérez le trop-perçu de retenue à la source sur vos dividendes étrangers",
+      "Dividendes étrangers : récupérez le trop-perçu | FiscalPlace",
     metaDescription:
       "Dividendes suisses, américains, allemands… La retenue prélevée dépasse souvent ce que la convention fiscale autorise. FiscalPlace récupère l'écart pour vous : sans avance de frais, tarifs publics, suivi en ligne.",
     hero: {
@@ -289,7 +290,7 @@ const copy: Localized<HomeCopy> = {
   },
   en: {
     metaTitle:
-      "FiscalPlace — Recover over-withheld tax on your foreign dividends",
+      "Recover over-withheld tax on foreign dividends | FiscalPlace",
     metaDescription:
       "Swiss, US, German dividends… The tax withheld often exceeds what the treaty allows. FiscalPlace recovers the difference for you: no upfront fees, public pricing, online tracking.",
     hero: {
@@ -427,7 +428,7 @@ export function getMeta(locale: Locale): PageMeta {
 /* Page                                                                */
 /* ------------------------------------------------------------------ */
 
-const BASE_URL = "https://fiscalplace.com";
+const BASE_URL = SITE_URL;
 /** Hero scenario constant (the rates themselves come from @/data/countries). */
 const HERO_GROSS = 10_000;
 /** Worked pricing example (recovered amount fed to computeCommission). */

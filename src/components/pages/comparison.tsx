@@ -1,4 +1,5 @@
 import type { Locale, Localized } from "@/lib/i18n";
+import { SITE_URL } from "@/lib/seo";
 import { formatCurrency, formatPercent } from "@/lib/i18n";
 import type { PageMeta } from "@/lib/page-registry";
 import { articleHref, href } from "@/lib/routes";
@@ -400,7 +401,7 @@ export function getMeta(locale: Locale): PageMeta {
   return { title: t.metaTitle, description: t.metaDescription };
 }
 
-const BASE_URL = "https://fiscalplace.com";
+const BASE_URL = SITE_URL;
 /** Static assets in public/videos (MP4, poster, French WebVTT subtitles). */
 const VIDEO_BASE = "/videos/retenue-a-la-source-7-approches";
 

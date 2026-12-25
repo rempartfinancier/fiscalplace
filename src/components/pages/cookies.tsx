@@ -5,6 +5,7 @@ import { formatDate } from "@/lib/i18n";
 import type { PageMeta } from "@/lib/page-registry";
 import { href } from "@/lib/routes";
 import { Card, Container } from "@/components/ui/primitives";
+import { ConsentResetButton } from "@/components/site/ConsentResetButton";
 
 /* ------------------------------------------------------------------ */
 /* Legal-article scaffolding — duplicated in each of the five legal    */
@@ -13,7 +14,7 @@ import { Card, Container } from "@/components/ui/primitives";
 /* termsOfUse, termsOfSale and privacy.                                */
 /* ------------------------------------------------------------------ */
 
-const UPDATED = "2026-07-08";
+const UPDATED = "2026-12-25";
 /** Same address as the contact page (src/components/site/ContactForm.tsx). */
 const CONTACT_EMAIL = "contact@fiscalplace.com";
 
@@ -136,31 +137,31 @@ const copy: Localized<CookiesCopy> = {
   fr: {
     metaTitle: "Politique de cookies",
     metaDescription:
-      "L'inventaire exact de ce que fiscalplace.com stocke dans votre navigateur : quatre entrées strictement nécessaires, aucun cookie publicitaire, aucune mesure d'audience, aucun traceur tiers.",
+      "L'inventaire exact de ce que fiscalplace.com stocke dans votre navigateur : les stockages nécessaires au site, et les cookies de mesure Google Analytics et Meta, déposés seulement avec votre accord.",
     kicker: "Légal",
     h1: "Politique de cookies",
     updatedLabel: "Dernière mise à jour",
     artLabel: "Art.",
-    lede: "La version courte : aucun traceur. La version longue tient sur cette page — l'inventaire exact, vérifiable, de ce que votre navigateur stocke quand vous utilisez fiscalplace.com.",
+    lede: "La version courte : aucun outil de mesure n'est chargé sans votre accord. La version longue tient sur cette page : ce que votre navigateur stocke quand vous utilisez fiscalplace.com.",
     tocLabel: "Sommaire",
     approach: {
       title: "Notre approche",
       p: [
-        "Le site n'utilise que des stockages strictement nécessaires à son fonctionnement. Aucun cookie publicitaire, aucun outil de mesure d'audience, aucun traceur tiers n'est en place à ce jour.",
-        "Le bandeau affiché lors de votre première visite est donc un bandeau d'information : il ne conditionne l'accès à rien et n'a rien d'autre à vous faire accepter. Il existe pour que vous sachiez exactement à quoi vous en tenir — et il ne réapparaît pas une fois votre choix enregistré.",
+        "Deux types de stockage existent sur ce site : ceux qui sont nécessaires à son fonctionnement, et les outils de mesure (Google Analytics et pixel Meta, chargés par Google Tag Manager), qui ne s'activent qu'avec votre accord.",
+        "Tant que vous n'avez pas accepté, et si vous refusez, Google Tag Manager n'est pas chargé. Refuser ne ferme aucune page.",
       ],
     },
     inventory: {
       title: "L'inventaire exact",
       intro:
-        "À ce jour, fiscalplace.com ne dépose aucun cookie HTTP. Il utilise quatre entrées de stockage local (localStorage), une technologie du navigateur soumise aux mêmes exigences de transparence que les cookies. Les voici, toutes :",
+        "Sans votre accord, fiscalplace.com ne dépose aucun cookie. Pour fonctionner, il utilise quatre entrées de stockage local (localStorage), une technologie du navigateur soumise aux mêmes exigences de transparence que les cookies. Les voici, toutes :",
       caption: "Inventaire des stockages du navigateur : nom, finalité, durée",
       colName: "Nom",
       colPurpose: "Finalité",
       colDuration: "Durée",
       purposes: {
         "fp-cookie-consent":
-          "Retient que vous avez vu le bandeau d'information, et le choix effectué, pour ne pas le réafficher à chaque visite.",
+          "Retient votre choix (accepter ou refuser la mesure) pour ne pas réafficher le bandeau à chaque visite.",
         "fp-demo-session":
           "Retient que vous avez ouvert l'espace client de démonstration, pour ne pas rejouer l'écran d'entrée.",
         "fp-demo-signed":
@@ -169,28 +170,27 @@ const copy: Localized<CookiesCopy> = {
           "Retient que les notifications de démonstration ont été marquées comme lues.",
       },
       duration: "Jusqu'à suppression par vous — le stockage local n'expire pas de lui-même.",
-      note: "Aucune de ces entrées ne contient de donnée permettant de vous identifier ; aucune ne quitte votre navigateur ; aucune n'est transmise à quiconque.",
+      note: "Aucune de ces entrées ne contient de donnée permettant de vous identifier ; aucune de ces quatre entrées ne quitte votre navigateur.",
     },
     notUsed: {
-      title: "Ce que nous n'utilisons pas",
-      intro: "Pour lever toute ambiguïté, voici ce qui est absent du site à ce jour :",
+      title: "Mesure d'audience et publicité, avec votre accord",
+      intro: "Si vous acceptez, et seulement dans ce cas :",
       items: [
-        "aucun outil de mesure d'audience (pas de Google Analytics ni d'équivalent) ;",
-        "aucun cookie publicitaire ou de reciblage ;",
-        "aucun pixel ou bouton de réseau social ;",
-        "aucun partage de données de navigation avec des tiers, à quelque fin que ce soit.",
+        "Google Analytics mesure la fréquentation du site (cookies _ga et _ga_GYZXPJ8ZJ9, conservés jusqu'à 2 ans) ;",
+        "le pixel Meta mesure l'efficacité de nos publicités sur Facebook et Instagram (cookie _fbp, conservé 90 jours) ;",
+        "Google et Meta reçoivent des données de navigation et peuvent les traiter hors de l'Union européenne.",
       ],
     },
     future: {
-      title: "Et si cela change un jour ?",
+      title: "Changer d'avis",
       p: [
-        "Si nous ajoutons un jour un outil de mesure d'audience ou tout autre stockage non strictement nécessaire, trois engagements s'appliqueront : il sera désactivé par défaut ; votre consentement préalable sera recueilli via le bandeau avant tout dépôt ; et le tableau ci-dessus sera mis à jour avant l'activation. Refuser restera aussi simple qu'accepter.",
+        "Vous pouvez revenir sur votre choix à tout moment avec le bouton ci-dessous : la page se recharge, les cookies de mesure du site sont effacés et le bandeau revient.",
       ],
     },
     clearing: {
       title: "Effacer ces stockages",
       p: [
-        "Vous pouvez supprimer ces entrées à tout moment via les réglages de votre navigateur (« effacer les données de site »). Conséquences, honnêtement modestes : le bandeau d'information réapparaîtra et l'état de la démonstration sera réinitialisé. Rien d'autre.",
+        "Vous pouvez supprimer ces entrées à tout moment via les réglages de votre navigateur (« effacer les données de site »). Conséquences, honnêtement modestes : le bandeau réapparaîtra et l'état de la démonstration sera réinitialisé. Rien d'autre.",
       ],
     },
     contact: {
@@ -209,31 +209,31 @@ const copy: Localized<CookiesCopy> = {
   en: {
     metaTitle: "Cookie Policy",
     metaDescription:
-      "The exact inventory of what fiscalplace.com stores in your browser: four strictly necessary entries, no advertising cookies, no analytics, no third-party trackers.",
+      "The exact inventory of what fiscalplace.com stores in your browser: the storage the site needs, plus the Google Analytics and Meta measurement cookies, set only with your consent.",
     kicker: "Legal",
     h1: "Cookie Policy",
     updatedLabel: "Last updated",
     artLabel: "Art.",
-    lede: "The short version: no trackers. The long version fits on this page — the exact, verifiable inventory of what your browser stores when you use fiscalplace.com.",
+    lede: "The short version: no measurement tool is loaded without your consent. The long version fits on this page: what your browser stores when you use fiscalplace.com.",
     tocLabel: "Contents",
     approach: {
       title: "Our approach",
       p: [
-        "The site only uses storage strictly necessary for it to work. No advertising cookies, no analytics tools, no third-party trackers are in place to date.",
-        "The banner shown on your first visit is therefore an information banner: it gates nothing and has nothing else for you to accept. It exists so you know exactly where you stand — and it does not reappear once your choice is saved.",
+        "The site uses two kinds of storage: what it needs to work, and measurement tools (Google Analytics and the Meta pixel, loaded through Google Tag Manager), which are only activated with your consent.",
+        "Until you accept, and if you refuse, Google Tag Manager is not loaded. Refusing does not close any page.",
       ],
     },
     inventory: {
       title: "The exact inventory",
       intro:
-        "To date, fiscalplace.com sets no HTTP cookies. It uses four local-storage entries (localStorage), a browser technology subject to the same transparency requirements as cookies. Here they are, all of them:",
+        "Without your consent, fiscalplace.com sets no cookies. To work, it uses four local-storage entries (localStorage), a browser technology subject to the same transparency requirements as cookies. Here they are, all of them:",
       caption: "Browser storage inventory: name, purpose, duration",
       colName: "Name",
       colPurpose: "Purpose",
       colDuration: "Duration",
       purposes: {
         "fp-cookie-consent":
-          "Remembers that you saw the information banner, and the choice you made, so it is not shown again on every visit.",
+          "Remembers your choice (accept or refuse measurement) so the banner is not shown again on every visit.",
         "fp-demo-session":
           "Remembers that you opened the demo client area, so the entry screen is not replayed.",
         "fp-demo-signed":
@@ -241,28 +241,27 @@ const copy: Localized<CookiesCopy> = {
         "fp-demo-notifs-read": "Remembers that the demo notifications were marked as read.",
       },
       duration: "Until you delete it — local storage does not expire on its own.",
-      note: "None of these entries contains data that could identify you; none leaves your browser; none is transmitted to anyone.",
+      note: "None of these entries contains data that could identify you; none of these four entries leaves your browser.",
     },
     notUsed: {
-      title: "What we do not use",
-      intro: "To remove any ambiguity, here is what is absent from the site to date:",
+      title: "Audience and advertising measurement, with your consent",
+      intro: "If you accept, and only then:",
       items: [
-        "no audience-measurement tool (no Google Analytics or equivalent);",
-        "no advertising or retargeting cookies;",
-        "no social-network pixels or buttons;",
-        "no sharing of browsing data with third parties, for any purpose.",
+        "Google Analytics measures site traffic (_ga and _ga_GYZXPJ8ZJ9 cookies, kept for up to 2 years);",
+        "the Meta pixel measures the performance of our ads on Facebook and Instagram (_fbp cookie, kept for 90 days);",
+        "Google and Meta receive browsing data and may process it outside the European Union.",
       ],
     },
     future: {
-      title: "And if that ever changes?",
+      title: "Changing your mind",
       p: [
-        "If we ever add an analytics tool or any other storage that is not strictly necessary, three commitments will apply: it will be off by default; your prior consent will be collected through the banner before anything is set; and the table above will be updated before activation. Refusing will remain as easy as accepting.",
+        "You can change your choice at any time with the button below: the page reloads, the site's measurement cookies are deleted and the banner comes back.",
       ],
     },
     clearing: {
       title: "Clearing this storage",
       p: [
-        "You can delete these entries at any time through your browser settings (“clear site data”). The consequences, honestly modest: the information banner will reappear and the demo state will reset. Nothing else.",
+        "You can delete these entries at any time through your browser settings (“clear site data”). The consequences, honestly modest: the banner will reappear and the demo state will reset. Nothing else.",
       ],
     },
     contact: {
@@ -374,6 +373,7 @@ export default function Page({ locale }: { locale: Locale }) {
               {t.future.p.map((p) => (
                 <P key={p}>{p}</P>
               ))}
+              <ConsentResetButton locale={locale} />
             </Sec>
 
             <Sec n={5} id="clearing" artLabel={t.artLabel} title={t.clearing.title}>

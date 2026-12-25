@@ -141,11 +141,11 @@ const copy: Localized<AboutCopy> = {
     company: {
       kicker: "L'entreprise",
       title: "Qui vous avez en face, juridiquement.",
-      lede: "Les informations d'immatriculation seront complétées avant l'ouverture commerciale — nous ne publions pas de données juridiques provisoires.",
+      lede: "FiscalPlace est édité par EXP Capital, immatriculée en France et inscrite à l'ORIAS sous le n° 25005915.",
       rows: [
-        { label: "Forme juridique", value: "[FORME JURIDIQUE À COMPLÉTER]" },
-        { label: "SIREN", value: "[SIREN À COMPLÉTER]" },
-        { label: "Siège social", value: "[SIÈGE SOCIAL À COMPLÉTER]" },
+        { label: "Forme juridique", value: "EXP Capital, SASU au capital de 1 000 €" },
+        { label: "SIREN", value: "987 986 247 (RCS Versailles)" },
+        { label: "Siège social", value: "25 bis rue de la Côte, 78220 Viroflay" },
       ],
       note: "Ces informations figureront aussi, en version complète, dans les mentions légales.",
       legalLink: "Consulter les mentions légales",
@@ -224,11 +224,11 @@ const copy: Localized<AboutCopy> = {
     company: {
       kicker: "The company",
       title: "Who you are dealing with, legally.",
-      lede: "Registration details will be completed before commercial launch — we do not publish provisional legal data.",
+      lede: "FiscalPlace is published by EXP Capital, registered in France and listed with ORIAS under no. 25005915.",
       rows: [
-        { label: "Legal form", value: "[LEGAL FORM TO BE COMPLETED]" },
-        { label: "SIREN", value: "[SIREN TO BE COMPLETED]" },
-        { label: "Registered office", value: "[REGISTERED OFFICE TO BE COMPLETED]" },
+        { label: "Legal form", value: "EXP Capital, SASU (simplified joint-stock company), share capital €1,000" },
+        { label: "SIREN", value: "987 986 247 (Versailles trade register)" },
+        { label: "Registered office", value: "25 bis rue de la Côte, 78220 Viroflay, France" },
       ],
       note: "This information will also appear, in full, in the legal notice.",
       legalLink: "Read the legal notice",
