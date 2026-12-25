@@ -100,8 +100,8 @@ interface MonitoringCopy {
 
 const copy: Localized<MonitoringCopy> = {
   fr: {
-    metaTitle: (monthly, yearly) =>
-      `Suivi multi-portefeuilles : veille des retenues et alertes de prescription, ${monthly}/mois ou ${yearly}/an | FiscalPlace`,
+    metaTitle: (monthly) =>
+      `Suivi multi-portefeuilles et alertes : ${monthly}/mois`,
     metaDescription: (monthly, yearly) =>
       `Pour les family offices, CGP et investisseurs multi-comptes : chaque ligne de dividende étranger surveillée, chaque échéance de prescription anticipée, un tableau consolidé par entité. ${monthly} par mois ou ${yearly} par an et par portefeuille — et aucun dépôt sans votre accord.`,
     leadServiceLabel: "Suivi & alertes multi-portefeuille",
@@ -248,8 +248,8 @@ const copy: Localized<MonitoringCopy> = {
     },
   },
   en: {
-    metaTitle: (monthly, yearly) =>
-      `Multi-portfolio monitoring: withholding watch and deadline alerts, ${monthly}/month or ${yearly}/year | FiscalPlace`,
+    metaTitle: (monthly) =>
+      `Multi-portfolio monitoring: ${monthly}/month`,
     metaDescription: (monthly, yearly) =>
       `For family offices, wealth managers and multi-account investors: every foreign dividend line watched, every limitation deadline anticipated, one consolidated dashboard per entity. ${monthly} per month or ${yearly} per year per portfolio — and no filing without your consent.`,
     leadServiceLabel: "Portfolio monitoring & alerts",

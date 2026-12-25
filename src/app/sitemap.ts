@@ -3,8 +3,9 @@ import { LOCALES } from "@/lib/i18n";
 import { ROUTES, href, countryHref, articleHref, type RouteKey } from "@/lib/routes";
 import { COUNTRIES } from "@/data/countries";
 import { ARTICLES } from "@/data/articles";
+import { SITE_URL } from "@/lib/seo";
 
-const BASE = "https://fiscalplace.com";
+const BASE = SITE_URL;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];

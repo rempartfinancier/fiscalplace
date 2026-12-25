@@ -185,8 +185,8 @@ const copy: Localized<LegalNoticeCopy> = {
       body: (privacy, cookies) => (
         <>
           Le traitement de vos données personnelles est décrit dans notre {privacy}. L'inventaire
-          complet et honnête de ce que votre navigateur stocke — quatre entrées, zéro traceur —
-          figure dans la {cookies}.
+          de ce que votre navigateur stocke, y compris les cookies de mesure déposés après votre
+          accord, figure dans la {cookies}.
         </>
       ),
       privacyLabel: "politique de confidentialité",
@@ -256,8 +256,9 @@ const copy: Localized<LegalNoticeCopy> = {
       title: "Personal data and cookies",
       body: (privacy, cookies) => (
         <>
-          How we process your personal data is described in our {privacy}. The complete, honest
-          inventory of what your browser stores — four entries, zero trackers — is in the {cookies}.
+          How we process your personal data is described in our {privacy}. The inventory of what
+          your browser stores, including the measurement cookies set after your consent, is in the{" "}
+          {cookies}.
         </>
       ),
       privacyLabel: "privacy policy",

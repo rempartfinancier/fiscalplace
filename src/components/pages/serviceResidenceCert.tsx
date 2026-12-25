@@ -97,7 +97,7 @@ interface CertCopy {
 const copy: Localized<CertCopy> = {
   fr: {
     metaTitle: (price) =>
-      `Certificat de résidence fiscale pour ${price} : le document qui débloque vos remboursements | FiscalPlace`,
+      `Certificat de résidence fiscale pour ${price}`,
     metaDescription: (price) =>
       `Aucune administration étrangère ne rembourse sans preuve de votre résidence fiscale. Nous préparons le bon formulaire, au bon millésime, prêt à faire viser par votre centre des impôts — forfait de ${price}.`,
     leadServiceLabel: "Certificat de résidence fiscale",
@@ -241,7 +241,7 @@ const copy: Localized<CertCopy> = {
   },
   en: {
     metaTitle: (price) =>
-      `Certificate of tax residence for ${price}: the document that unlocks your refunds | FiscalPlace`,
+      `Certificate of tax residence for ${price}`,
     metaDescription: (price) =>
       `No foreign administration refunds anything without proof of your tax residence. We prepare the right form, for the right year, ready for your tax office to stamp — a ${price} fixed fee.`,
     leadServiceLabel: "Certificate of tax residence",

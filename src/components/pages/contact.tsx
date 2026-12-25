@@ -61,7 +61,7 @@ const copy: Localized<ContactCopy> = {
       mail: {
         title: "Par courrier",
         body: "Pour les documents qui l'exigent uniquement : rien ne circule plus vite ni plus sûrement que l'espace client.",
-        placeholder: "[ADRESSE DU SIÈGE À COMPLÉTER]",
+        placeholder: "EXP Capital, 25 bis rue de la Côte, 78220 Viroflay",
       },
       phone: {
         title: "Par téléphone",
@@ -119,7 +119,7 @@ const copy: Localized<ContactCopy> = {
       mail: {
         title: "By post",
         body: "Only for documents that require it: nothing travels faster or more safely than the client area.",
-        placeholder: "[REGISTERED OFFICE ADDRESS TO BE COMPLETED]",
+        placeholder: "EXP Capital, 25 bis rue de la Côte, 78220 Viroflay, France",
       },
       phone: {
         title: "By phone",

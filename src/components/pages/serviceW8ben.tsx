@@ -119,7 +119,7 @@ interface W8Copy {
 const copy: Localized<W8Copy> = {
   fr: {
     metaTitle: (treatyPct, statutoryPct) =>
-      `Formulaire W-8BEN : ${treatyPct} au lieu de ${statutoryPct} sur vos dividendes américains | FiscalPlace`,
+      `Formulaire W-8BEN : ${treatyPct} au lieu de ${statutoryPct} aux États-Unis`,
     metaDescription: (price, statutoryPct, treatyPct) =>
       `Sans W-8BEN valide, le fisc américain prélève ${statutoryPct} sur chaque dividende au lieu de ${treatyPct}. Nous préparons votre formulaire pour ${price} : questionnaire de 5 minutes, remise guidée à votre courtier, rappel avant expiration.`,
     leadServiceLabel: "Formulaire W-8BEN",
@@ -265,7 +265,7 @@ const copy: Localized<W8Copy> = {
   },
   en: {
     metaTitle: (treatyPct, statutoryPct) =>
-      `W-8BEN form: ${treatyPct} instead of ${statutoryPct} on your US dividends | FiscalPlace`,
+      `W-8BEN form: ${treatyPct} instead of ${statutoryPct} on US dividends`,
     metaDescription: (price, statutoryPct, treatyPct) =>
       `Without a valid W-8BEN, the US withholds ${statutoryPct} on every dividend instead of ${treatyPct}. We prepare your form for ${price}: a 5-minute questionnaire, guided delivery to your broker, a reminder before it expires.`,
     leadServiceLabel: "W-8BEN form",
