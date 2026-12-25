@@ -93,9 +93,9 @@ const copy: Localized<FormCopy> = {
       back: "Revenir au formulaire",
     },
     failed: {
-      badge: "Échec de l'envoi",
-      title: "Ce message n'a pas pu être transmis",
-      body: "Une erreur technique a empêché l'envoi. Vos informations n'ont pas été perdues, mais rien n'a été transmis.",
+      badge: "Envoi non confirmé",
+      title: "Nous n'avons pas pu confirmer l'envoi",
+      body: "Une erreur technique s'est produite et nous n'avons pas pu confirmer l'envoi. Votre message reste dans le formulaire.",
       fallbackBefore: "Pour nous contacter dès maintenant, écrivez directement à",
       fallbackAfter: "en précisant votre sujet.",
       back: "Revenir au formulaire",
@@ -136,9 +136,9 @@ const copy: Localized<FormCopy> = {
       back: "Back to the form",
     },
     failed: {
-      badge: "Delivery failed",
-      title: "This message could not be sent",
-      body: "A technical error prevented delivery. Your details were not lost, but nothing was sent.",
+      badge: "Not confirmed",
+      title: "We could not confirm delivery",
+      body: "A technical error occurred and we could not confirm delivery. Your message is still in the form.",
       fallbackBefore: "To reach us right now, email us directly at",
       fallbackAfter: "with your subject.",
       back: "Back to the form",
@@ -197,8 +197,9 @@ export function ContactForm({ locale }: { locale: Locale }) {
   }
 
   function reset() {
+    // Le message n'est vidé qu'après un envoi confirmé.
+    if (status === "sent") setMessage("");
     setStatus("idle");
-    setMessage("");
     setErrors({});
   }
 

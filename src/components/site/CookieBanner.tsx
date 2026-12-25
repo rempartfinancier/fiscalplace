@@ -5,7 +5,13 @@ import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
 import { Button } from "@/components/ui/primitives";
-import { loadTagManager, readConsent, saveConsent, type ConsentChoice } from "@/lib/consent";
+import {
+  loadTagManager,
+  purgeTrackers,
+  readConsent,
+  saveConsent,
+  type ConsentChoice,
+} from "@/lib/consent";
 
 const COPY = {
   fr: {
@@ -27,7 +33,8 @@ export function CookieBanner({ locale }: { locale: Locale }) {
   useEffect(() => {
     const choice = readConsent();
     if (choice === "accepted") loadTagManager();
-    else if (choice === null) setVisible(true);
+    else purgeTrackers();
+    if (choice === null) setVisible(true);
   }, []);
   if (!visible) return null;
   const t = COPY[locale];

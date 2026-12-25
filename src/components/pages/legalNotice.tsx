@@ -257,7 +257,7 @@ const copy: Localized<LegalNoticeCopy> = {
       body: (privacy, cookies) => (
         <>
           How we process your personal data is described in our {privacy}. The inventory of what
-          your browser stores, including the measurement cookies set after your consent, is in the
+          your browser stores, including the measurement cookies set after your consent, is in the{" "}
           {cookies}.
         </>
       ),

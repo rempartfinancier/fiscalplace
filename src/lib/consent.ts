@@ -37,6 +37,21 @@ export function loadTagManager(): void {
   document.head.appendChild(script);
 }
 
+/**
+ * Efface les cookies Google Analytics et Meta du domaine. Appelée au retrait et à
+ * chaque chargement tant que le choix n'est pas un accord.
+ */
+export function purgeTrackers(): void {
+  const host = location.hostname;
+  const parent = host.split(".").slice(-2).join(".");
+  const domains = ["", `; domain=${host}`, `; domain=.${parent}`];
+  for (const cookie of document.cookie.split(";")) {
+    const name = cookie.split("=")[0].trim();
+    if (!/^(_ga|_gid|_gat|_gcl|_fbp|_fbc)/.test(name)) continue;
+    for (const domain of domains) document.cookie = `${name}=; Max-Age=0; path=/${domain}`;
+  }
+}
+
 /** Retrait : efface le choix et les cookies de mesure du domaine, puis recharge. */
 export function resetConsent(): void {
   try {
@@ -44,11 +59,9 @@ export function resetConsent(): void {
   } catch {
     // Rien à effacer.
   }
-  const domains = ["", `; domain=${location.hostname}`, `; domain=.${location.hostname.replace(/^www\./, "")}`];
-  for (const cookie of document.cookie.split(";")) {
-    const name = cookie.split("=")[0].trim();
-    if (!/^(_ga|_gid|_gat|_fbp|_fbc)/.test(name)) continue;
-    for (const domain of domains) document.cookie = `${name}=; Max-Age=0; path=/${domain}`;
-  }
+  const w = window as unknown as Record<string, unknown> & { fbq?: (...a: unknown[]) => void };
+  w["ga-disable-G-GYZXPJ8ZJ9"] = true; // aucun envoi GA pendant le déchargement
+  w.fbq?.("consent", "revoke");
+  purgeTrackers();
   location.reload();
 }
