@@ -142,7 +142,7 @@ const copy: Localized<Copy> = {
     choose: {
       kicker: "Aide au choix",
       title: "Vous ne savez pas par où commencer ?",
-      lede: "Trois situations couvrent l'essentiel des cas. Trouvez la vôtre.",
+      lede: "Choisissez la situation qui correspond à la vôtre parmi ces trois.",
       items: [
         {
           q: "Vous avez déjà été sur-prélevé sur des dividendes passés",
@@ -238,7 +238,7 @@ const copy: Localized<Copy> = {
     choose: {
       kicker: "Where to start",
       title: "Not sure where to begin?",
-      lede: "Three situations cover most cases. Find yours.",
+      lede: "Pick the situation that matches yours among these three.",
       items: [
         {
           q: "You have already been over-taxed on past dividends",

@@ -32,7 +32,7 @@ const EXPIRY_2026_SLUG = {
 const frContent: ArticleBlock[] = [
   {
     type: "p",
-    text: `Trois formulaires de l'IRS se ressemblent assez pour être confondus — et assez peu pour que le mauvais choix coûte cher : le **W-9**, le **W-8BEN** et le **W-8BEN-E**. Tous les trois répondent à la même question posée par votre courtier (« qui êtes-vous, fiscalement, vis-à-vis des États-Unis ? »), mais ils s'adressent à trois populations différentes. Voici comment choisir en trente secondes, ce que chacun déclenche sur vos dividendes américains, et les deux pièges qui reviennent sans cesse.`,
+    text: `Trois formulaires de l'IRS se ressemblent assez pour être confondus, et assez peu pour que le mauvais choix coûte cher : le **W-9**, le **W-8BEN** et le **W-8BEN-E**. Tous les trois répondent à la même question posée par votre courtier (« qui êtes-vous, fiscalement, vis-à-vis des États-Unis ? »), mais ils s'adressent à trois populations différentes.`,
   },
   { type: "h2", text: `Le choix en trente secondes` },
   {
@@ -75,16 +75,16 @@ const frContent: ArticleBlock[] = [
     type: "p",
     text: `C'est le cas standard de l'investisseur particulier français : le W-8BEN certifie à votre courtier que vous n'êtes pas une US person et que vous résidez dans un pays conventionné. Résultat immédiat : la retenue américaine sur vos dividendes passe du taux par défaut de ${pct(us.statutoryRate, "fr")} au taux conventionnel de ${pct(usTreaty, "fr")} — dès le versement suivant, sans rien à réclamer. Il expire à la fin de la 3e année civile suivant la signature, en silence. [Notre tutoriel ligne par ligne](${articleHref("fr", W8BEN_GUIDE_SLUG.fr)}) vous permet de le remplir seul ; le [vérificateur gratuit](${href("fr", "w8benChecker")}) vous dit si le vôtre est encore valide. Pour les formulaires signés en 2023, qui expirent le 31 décembre 2026, [notre article sur l'échéance de fin 2026](${articleHref("fr", EXPIRY_2026_SLUG.fr)}) chiffre le coût d'un oubli et décrit le renouvellement.`,
   },
-  { type: "h2", text: `W-8BEN-E : la même idée, mais pour les entités — et huit pages` },
+  { type: "h2", text: `W-8BEN-E : la même idée, mais pour les entités, et huit pages` },
   {
     type: "p",
-    text: `Dès que le compte-titres appartient à une personne morale — société patrimoniale, holding, structure d'investissement — le W-8BEN ne convient plus : c'est le W-8BEN-E. Même principe (certifier le statut non-US et revendiquer la convention), mais l'exercice change d'échelle : huit pages, une trentaine de statuts possibles au titre du chapitre 4 (FATCA), et une classification de l'entité dont dépend le taux appliqué. Une case mal choisie et l'établissement payeur retient ${pct(us.statutoryRate, "fr")} par prudence. C'est le seul des trois formulaires où nous déconseillons franchement le fait-maison sans expérience préalable — notre forfait est à ${eur(PRICING.fixedServices.w8benE, "fr")}, questionnaire de classification inclus.`,
+    text: `Dès que le compte-titres appartient à une personne morale, société patrimoniale, holding, structure d'investissement, le W-8BEN ne convient plus : c'est le W-8BEN-E. Même principe (certifier le statut non-US et revendiquer la convention), mais l'exercice change d'échelle : huit pages, une trentaine de statuts possibles au titre du chapitre 4 (FATCA), et une classification de l'entité dont dépend le taux appliqué. Une case mal choisie et l'établissement payeur retient ${pct(us.statutoryRate, "fr")} par prudence. C'est le seul des trois formulaires où nous déconseillons franchement le fait-maison sans expérience préalable — notre forfait est à ${eur(PRICING.fixedServices.w8benE, "fr")}, questionnaire de classification inclus.`,
   },
   {
     type: "callout",
     tone: "info",
     title: `Et les autres W-8 ?`,
-    text: `La famille compte deux autres membres que vous croiserez rarement : le W-8IMY (intermédiaires et structures transparentes — courtiers, partnerships) et le W-8ECI (revenus effectivement rattachés à une activité aux États-Unis). Si votre situation les appelle, elle dépasse le cadre d'un portefeuille de dividendes — et le bon réflexe est un conseil spécialisé, pas un formulaire choisi au hasard.`,
+    text: `La famille compte deux autres membres que vous croiserez rarement : le W-8IMY (intermédiaires et structures transparentes — courtiers, partnerships) et le W-8ECI (revenus effectivement rattachés à une activité aux États-Unis). Si votre situation les appelle, elle dépasse le cadre d'un portefeuille de dividendes, et le bon réflexe est un conseil spécialisé, pas un formulaire choisi au hasard.`,
   },
   { type: "h2", text: `Les deux confusions qui coûtent le plus cher` },
   {
@@ -108,7 +108,7 @@ const frContent: ArticleBlock[] = [
       },
       {
         question: `Le W-9 expire-t-il comme le W-8BEN ?`,
-        answer: `Non : le W-9 reste valable tant que les informations qu'il porte sont exactes. La règle des trois années civiles ne concerne que la famille W-8. C'est une différence de confort notable — mais elle ne rend pas le statut de US person plus avantageux pour autant sur un portefeuille de dividendes.`,
+        answer: `Non : le W-9 reste valable tant que les informations qu'il porte sont exactes. La règle des trois années civiles ne concerne que la famille W-8. C'est une différence de confort notable, mais elle ne rend pas le statut de US person plus avantageux pour autant sur un portefeuille de dividendes.`,
       },
       {
         question: `Ma société doit-elle refaire son W-8BEN-E tous les trois ans aussi ?`,
@@ -127,7 +127,7 @@ const frContent: ArticleBlock[] = [
 const enContent: ArticleBlock[] = [
   {
     type: "p",
-    text: `Three IRS forms look alike enough to be confused — and differ enough for the wrong choice to be expensive: the **W-9**, the **W-8BEN** and the **W-8BEN-E**. All three answer the same question your broker asks ("who are you, tax-wise, in relation to the United States?"), but they address three different populations. Here is how to choose in thirty seconds, what each one triggers on your US dividends, and the two traps that come up again and again.`,
+    text: `Three IRS forms look alike enough to be confused, and differ enough for the wrong choice to be expensive: the **W-9**, the **W-8BEN** and the **W-8BEN-E**. All three answer the same question your broker asks ("who are you, tax-wise, in relation to the United States?"), but they address three different populations.`,
   },
   { type: "h2", text: `The thirty-second decision` },
   {
@@ -170,16 +170,16 @@ const enContent: ArticleBlock[] = [
     type: "p",
     text: `This is the standard case for a French individual investor: the W-8BEN certifies to your broker that you are not a US person and that you reside in a treaty country. The immediate result: US withholding on your dividends drops from the default ${pct(us.statutoryRate, "en")} to the ${pct(usTreaty, "en")} treaty rate — from the very next payment, with nothing to claim back. It expires at the end of the 3rd calendar year after signature, silently. [Our line-by-line tutorial](${articleHref("en", W8BEN_GUIDE_SLUG.en)}) lets you complete it on your own; the [free checker](${href("en", "w8benChecker")}) tells you whether yours is still valid. For forms signed in 2023, which expire on 31 December 2026, [our article on the end-of-2026 deadline](${articleHref("en", EXPIRY_2026_SLUG.en)}) puts a figure on a missed renewal and describes how to renew.`,
   },
-  { type: "h2", text: `W-8BEN-E: the same idea, for entities — and eight pages` },
+  { type: "h2", text: `W-8BEN-E: the same idea, for entities, and eight pages` },
   {
     type: "p",
-    text: `As soon as the securities account belongs to a legal person — a family company, a holding structure, an investment vehicle — the W-8BEN no longer fits: it is the W-8BEN-E. Same principle (certify non-US status and claim the treaty), but the exercise changes scale: eight pages, some thirty possible chapter 4 (FATCA) statuses, and an entity classification on which the applied rate depends. One wrongly ticked box and the paying institution withholds ${pct(us.statutoryRate, "en")} out of caution. It is the only one of the three forms where we plainly advise against DIY without prior experience — our fixed fee is ${eur(PRICING.fixedServices.w8benE, "en")}, classification questionnaire included.`,
+    text: `As soon as the securities account belongs to a legal person, a family company, a holding structure, an investment vehicle, the W-8BEN no longer fits: it is the W-8BEN-E. Same principle (certify non-US status and claim the treaty), but the exercise changes scale: eight pages, some thirty possible chapter 4 (FATCA) statuses, and an entity classification on which the applied rate depends. One wrongly ticked box and the paying institution withholds ${pct(us.statutoryRate, "en")} out of caution. It is the only one of the three forms where we plainly advise against DIY without prior experience — our fixed fee is ${eur(PRICING.fixedServices.w8benE, "en")}, classification questionnaire included.`,
   },
   {
     type: "callout",
     tone: "info",
     title: `What about the other W-8s?`,
-    text: `The family has two other members you will rarely meet: the W-8IMY (intermediaries and flow-through structures — brokers, partnerships) and the W-8ECI (income effectively connected with a US business). If your situation calls for them, it exceeds the scope of a dividend portfolio — and the right reflex is specialised advice, not a form picked at random.`,
+    text: `The family has two other members you will rarely meet: the W-8IMY (intermediaries and flow-through structures — brokers, partnerships) and the W-8ECI (income effectively connected with a US business). If your situation calls for them, it exceeds the scope of a dividend portfolio, and the right reflex is specialised advice, not a form picked at random.`,
   },
   { type: "h2", text: `The two most expensive mix-ups` },
   {

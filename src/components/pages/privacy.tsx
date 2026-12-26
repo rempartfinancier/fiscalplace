@@ -236,6 +236,7 @@ const copy: Localized<PrivacyCopy> = {
       p: [
         "Les administrations fiscales des pays concernés par vos demandes : c'est l'objet même du mandat que vous nous confiez. Ne leur sont transmises que les données que leur procédure de remboursement exige.",
         "Des prestataires techniques agissant pour notre compte et sous contrat : vérification d'identité, signature électronique, paiement, hébergement. [PRESTATAIRES KYC / SIGNATURE / PAIEMENT À CONFIRMER — la liste nominative sera publiée sur cette page.]",
+        "Cal.com, notre service de prise de rendez-vous : si vous réservez un échange, votre nom, votre adresse e-mail, le créneau choisi et les informations que vous saisissez lui sont transmis.",
         "Le cas échéant, nos conseils soumis au secret professionnel (avocats, experts-comptables) et les autorités lorsque la loi l'exige.",
         "Vos données ne sont ni vendues, ni louées, ni transmises à des tiers à des fins publicitaires.",
       ],
@@ -419,6 +420,7 @@ const copy: Localized<PrivacyCopy> = {
       p: [
         "The tax administrations of the countries covered by your claims: that is the very purpose of the mandate you give us. They receive only the data their refund procedure requires.",
         "Technical providers acting on our behalf under contract: identity verification, electronic signature, payment, hosting. [KYC / SIGNATURE / PAYMENT PROVIDERS TO BE CONFIRMED — the named list will be published on this page.]",
+        "Cal.com, our appointment-booking service: if you book a call, your name, email address, chosen time slot and the information you enter are passed to it.",
         "Where relevant, our advisers bound by professional secrecy (lawyers, accountants) and the authorities where the law requires it.",
         "Your data is never sold, rented, or passed to third parties for advertising purposes.",
       ],

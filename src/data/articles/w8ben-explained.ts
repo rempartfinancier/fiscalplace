@@ -51,11 +51,11 @@ const EXPIRY_2026_SLUG = {
 const frContent: ArticleBlock[] = [
   {
     type: "p",
-    text: `Disons-le d'emblée : le formulaire W-8BEN est **gratuit**. L'IRS le met à disposition de tous, aucun intermédiaire n'est requis, et ce guide vous montre comment le remplir seul, ligne par ligne. Correctement en place chez votre courtier, il ramène la retenue américaine sur vos dividendes de ${pct(us.statutoryRate, "fr")} à ${pct(usTreaty, "fr")} pour un résident français (taux indicatifs, revus en juin 2026). Nos ${eur(PRICING.fixedServices.w8ben, "fr")} ne vendent pas l'accès au formulaire : ils vendent la vérification, le suivi d'expiration et la cohérence multi-comptes — et dans beaucoup de cas, vous n'en avez pas besoin. On vous explique lesquels.`,
+    text: `Le formulaire W-8BEN est **gratuit**. L'IRS le met à disposition de tous, aucun intermédiaire n'est requis, et ce guide vous montre comment le remplir seul, ligne par ligne. Correctement en place chez votre courtier, il ramène la retenue américaine sur vos dividendes de ${pct(us.statutoryRate, "fr")} à ${pct(usTreaty, "fr")} pour un résident français (taux indicatifs, revus en juin 2026). Nos ${eur(PRICING.fixedServices.w8ben, "fr")} ne vendent pas l'accès au formulaire : ils vendent la vérification, le suivi d'expiration et la cohérence multi-comptes, et dans beaucoup de cas, vous n'en avez pas besoin. On vous explique lesquels.`,
   },
   {
     type: "p",
-    text: `Le scénario classique : votre premier dividende américain tombe, et ${pct(us.statutoryRate, "fr")} se sont volatilisés au lieu des ${pct(usTreaty, "fr")} prévus par la convention fiscale franco-américaine. La différence ne vient ni de votre courtier ni d'une taxe mystérieuse : il manque — ou il a expiré — un simple formulaire de trois parties. Voici à quoi il sert, où le trouver gratuitement, comment le remplir sans erreur, quand il expire, et ce qu'on peut faire des retenues déjà subies.`,
+    text: `Le scénario classique : votre premier dividende américain tombe, et ${pct(us.statutoryRate, "fr")} se sont volatilisés au lieu des ${pct(usTreaty, "fr")} prévus par la convention fiscale franco-américaine. La différence ne vient ni de votre courtier ni d'une taxe mystérieuse : il manque, ou il a expiré, un simple formulaire de trois parties.`,
   },
   { type: "h2", text: `À quoi sert le formulaire W-8BEN ?` },
   {
@@ -85,7 +85,7 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `Comment remplir le W-8BEN ligne par ligne ?` },
   {
     type: "p",
-    text: `Le formulaire tient sur une page et se divise en trois parties. Voici chaque ligne, avec le piège associé — c'est le même niveau de contrôle que nous appliquons en interne.`,
+    text: `Le formulaire tient sur une page et se divise en trois parties. Chaque ligne est présentée ci-dessous avec son piège ; c'est le contrôle que nous appliquons en interne.`,
   },
   { type: "h3", text: `Partie I — Identification` },
   {
@@ -117,7 +117,7 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `Quand le W-8BEN expire-t-il, et comment le renouveler ?` },
   {
     type: "p",
-    text: `Un W-8BEN reste valable jusqu'à la **fin de la troisième année civile suivant sa signature** : signé le 15 mars 2026, il expire le 31 décembre 2029. Il devient aussi caduc dès qu'un changement de situation le rend inexact — un déménagement dans un autre pays, typiquement — avec, en règle générale, 30 jours pour remettre un formulaire à jour. Le renouvellement est identique au dépôt initial : un nouveau formulaire, qui remplace l'ancien. Si le vôtre date de 2023, il expire le 31 décembre 2026 : [le calendrier par année de signature et les étapes du renouvellement sont détaillés ici](${articleHref("fr", EXPIRY_2026_SLUG.fr)}).`,
+    text: `Un W-8BEN reste valable jusqu'à la **fin de la troisième année civile suivant sa signature** : signé le 15 mars 2026, il expire le 31 décembre 2029. Il devient aussi caduc dès qu'un changement de situation le rend inexact, un déménagement dans un autre pays, typiquement, avec, en règle générale, 30 jours pour remettre un formulaire à jour. Le renouvellement est identique au dépôt initial : un nouveau formulaire, qui remplace l'ancien. Si le vôtre date de 2023, il expire le 31 décembre 2026 : [le calendrier par année de signature et les étapes du renouvellement sont détaillés ici](${articleHref("fr", EXPIRY_2026_SLUG.fr)}).`,
   },
   {
     type: "callout",
@@ -143,7 +143,7 @@ const frContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `Cette voie passe par notre [service de récupération](${href("fr", "serviceRecovery")}) au succès — dont [la grille et les exemples calculés sont détaillés ici](${articleHref("fr", COST_SLUG.fr)}) — et nécessite parfois un ITIN, un identifiant fiscal américain (forfait ${eur(PRICING.fixedServices.itin, "fr")}, déduit de la commission si vous basculez vers une récupération complète). Premier réflexe dans tous les cas : vérifier que le délai n'est pas déjà expiré avec le [calculateur de prescription](${href("fr", "solCalculator")}), gratuit.`,
+    text: `Cette voie passe par notre [service de récupération](${href("fr", "serviceRecovery")}) au succès, dont [la grille et les exemples calculés sont détaillés ici](${articleHref("fr", COST_SLUG.fr)}), et nécessite parfois un ITIN, un identifiant fiscal américain (forfait ${eur(PRICING.fixedServices.itin, "fr")}, déduit de la commission si vous basculez vers une récupération complète). Premier réflexe dans tous les cas : vérifier que le délai n'est pas déjà expiré avec le [calculateur de prescription](${href("fr", "solCalculator")}), gratuit.`,
   },
   { type: "h2", text: `Pourquoi payer ${eur(PRICING.fixedServices.w8ben, "fr")} pour un formulaire gratuit ?` },
   {
@@ -178,11 +178,11 @@ const frContent: ArticleBlock[] = [
       },
       {
         question: `Faut-il un ITIN pour remplir un W-8BEN ?`,
-        answer: `Non : le numéro fiscal français suffit (ligne 6a). L'ITIN — un identifiant fiscal américain — ne devient utile que dans certains dossiers de remboursement a posteriori auprès de l'IRS. Le cas échéant, notre forfait ITIN est à ${eur(PRICING.fixedServices.itin, "fr")}, déduit de la commission au succès si vous basculez ensuite vers une récupération complète.`,
+        answer: `Non : le numéro fiscal français suffit (ligne 6a). L'ITIN, un identifiant fiscal américain, ne devient utile que dans certains dossiers de remboursement a posteriori auprès de l'IRS. Le cas échéant, notre forfait ITIN est à ${eur(PRICING.fixedServices.itin, "fr")}, déduit de la commission au succès si vous basculez ensuite vers une récupération complète.`,
       },
       {
         question: `Que se passe-t-il si je me trompe dans le formulaire ?`,
-        answer: `Dans un cas standard, rien de punitif : un formulaire invalide laisse simplement le taux par défaut de ${pct(us.statutoryRate, "fr")} s'appliquer — et l'écart s'accumule, dividende après dividende. La correction est simple : signer un nouveau formulaire, qui remplace l'ancien. Pour le trop-retenu passé, c'est la procédure de récupération décrite plus haut.`,
+        answer: `Dans un cas standard, rien de punitif : un formulaire invalide laisse simplement le taux par défaut de ${pct(us.statutoryRate, "fr")} s'appliquer, et l'écart s'accumule, dividende après dividende. La correction est simple : signer un nouveau formulaire, qui remplace l'ancien. Pour le trop-retenu passé, c'est la procédure de récupération décrite plus haut.`,
       },
       {
         question: `Un seul W-8BEN couvre-t-il tous mes comptes ?`,
@@ -194,18 +194,18 @@ const frContent: ArticleBlock[] = [
     type: "cta",
     routeKey: "contact",
     label: `Faire vérifier ou établir votre W-8BEN`,
-    note: `Forfait ${eur(PRICING.fixedServices.w8ben, "fr")}, grille publiée — ou suivez le guide ci-dessus et faites-le vous-même.`,
+    note: `Forfait ${eur(PRICING.fixedServices.w8ben, "fr")}, grille publiée, ou suivez le guide ci-dessus et faites-le vous-même.`,
   },
 ];
 
 const enContent: ArticleBlock[] = [
   {
     type: "p",
-    text: `Let's say it upfront: the W-8BEN form is **free**. The IRS makes it available to everyone, no intermediary is required, and this guide shows you how to complete it on your own, line by line. Properly in place with your broker, it cuts US withholding on your dividends from ${pct(us.statutoryRate, "en")} to ${pct(usTreaty, "en")} for a French resident (indicative rates, reviewed in June 2026). Our ${eur(PRICING.fixedServices.w8ben, "en")} does not sell access to the form: it sells verification, expiry tracking and multi-account consistency — and in many cases you don't need it. We'll tell you which ones.`,
+    text: `The W-8BEN form is **free**. The IRS makes it available to everyone, no intermediary is required, and this guide shows you how to complete it on your own, line by line. Properly in place with your broker, it cuts US withholding on your dividends from ${pct(us.statutoryRate, "en")} to ${pct(usTreaty, "en")} for a French resident (indicative rates, reviewed in June 2026). Our ${eur(PRICING.fixedServices.w8ben, "en")} does not sell access to the form: it sells verification, expiry tracking and multi-account consistency, and in many cases you don't need it. We'll tell you which ones.`,
   },
   {
     type: "p",
-    text: `The classic scenario: your first US dividend lands and ${pct(us.statutoryRate, "en")} has vanished instead of the ${pct(usTreaty, "en")} the French-American tax treaty provides for. The difference comes neither from your broker's greed nor from some mystery tax: a simple three-part form is missing — or has expired. Here is what it does, where to get it for free, how to fill it in without mistakes, when it expires, and what can be done about the tax already withheld.`,
+    text: `The classic scenario: your first US dividend lands and ${pct(us.statutoryRate, "en")} has vanished instead of the ${pct(usTreaty, "en")} the French-American tax treaty provides for. The difference comes neither from your broker's greed nor from some mystery tax: a simple three-part form is missing — or has expired.`,
   },
   { type: "h2", text: `What is the W-8BEN form for?` },
   {
@@ -235,7 +235,7 @@ const enContent: ArticleBlock[] = [
   { type: "h2", text: `How do you fill in the W-8BEN, line by line?` },
   {
     type: "p",
-    text: `The form fits on one page and has three parts. Here is every line, with its associated trap — the same level of checking we apply internally.`,
+    text: `The form fits on one page and has three parts. Every line is covered below with its trap; this is the check we apply internally.`,
   },
   { type: "h3", text: `Part I — Identification` },
   {
@@ -267,7 +267,7 @@ const enContent: ArticleBlock[] = [
   { type: "h2", text: `When does a W-8BEN expire, and how do you renew it?` },
   {
     type: "p",
-    text: `A W-8BEN remains valid until the **end of the third calendar year after its signature**: signed on 15 March 2026, it expires on 31 December 2029. It also lapses as soon as a change of circumstances makes it inaccurate — a move to another country, typically — with, as a general rule, 30 days to file an updated form. Renewal is identical to the initial filing: a new form, which replaces the old one. If yours dates from 2023, it expires on 31 December 2026: [the calendar by signature year and the renewal steps are detailed here](${articleHref("en", EXPIRY_2026_SLUG.en)}).`,
+    text: `A W-8BEN remains valid until the **end of the third calendar year after its signature**: signed on 15 March 2026, it expires on 31 December 2029. It also lapses as soon as a change of circumstances makes it inaccurate, a move to another country, typically, with, as a general rule, 30 days to file an updated form. Renewal is identical to the initial filing: a new form, which replaces the old one. If yours dates from 2023, it expires on 31 December 2026: [the calendar by signature year and the renewal steps are detailed here](${articleHref("en", EXPIRY_2026_SLUG.en)}).`,
   },
   {
     type: "callout",
@@ -293,7 +293,7 @@ const enContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `That route runs through our success-based [recovery service](${href("en", "serviceRecovery")}) — [its grid and worked examples are detailed here](${articleHref("en", COST_SLUG.en)}) — and sometimes requires an ITIN, a US tax identifier (fixed fee ${eur(PRICING.fixedServices.itin, "en")}, deducted from the success fee if you upgrade to a full recovery). First reflex in every case: check that the window has not already closed with the free [deadline calculator](${href("en", "solCalculator")}).`,
+    text: `That route runs through our success-based [recovery service](${href("en", "serviceRecovery")}), [its grid and worked examples are detailed here](${articleHref("en", COST_SLUG.en)}), and sometimes requires an ITIN, a US tax identifier (fixed fee ${eur(PRICING.fixedServices.itin, "en")}, deducted from the success fee if you upgrade to a full recovery). First reflex in every case: check that the window has not already closed with the free [deadline calculator](${href("en", "solCalculator")}).`,
   },
   { type: "h2", text: `Why pay ${eur(PRICING.fixedServices.w8ben, "en")} for a free form?` },
   {
@@ -328,15 +328,15 @@ const enContent: ArticleBlock[] = [
       },
       {
         question: `Do I need an ITIN to fill in a W-8BEN?`,
-        answer: `No: the French tax number is enough (line 6a). The ITIN — a US tax identifier — only becomes useful in certain after-the-fact refund claims with the IRS. If needed, our ITIN fixed fee is ${eur(PRICING.fixedServices.itin, "en")}, deducted from the success fee if you then upgrade to a full recovery.`,
+        answer: `No: the French tax number is enough (line 6a). The ITIN, a US tax identifier, only becomes useful in certain after-the-fact refund claims with the IRS. If needed, our ITIN fixed fee is ${eur(PRICING.fixedServices.itin, "en")}, deducted from the success fee if you then upgrade to a full recovery.`,
       },
       {
         question: `What happens if I make a mistake on the form?`,
-        answer: `In a standard case, nothing punitive: an invalid form simply lets the default ${pct(us.statutoryRate, "en")} keep applying — and the gap compounds, dividend after dividend. The fix is simple: sign a new form, which replaces the old one. For the tax already over-withheld, it is the recovery procedure described above.`,
+        answer: `In a standard case, nothing punitive: an invalid form simply lets the default ${pct(us.statutoryRate, "en")} keep applying, and the gap compounds, dividend after dividend. The fix is simple: sign a new form, which replaces the old one. For the tax already over-withheld, it is the recovery procedure described above.`,
       },
       {
         question: `Does one W-8BEN cover all my accounts?`,
-        answer: `No: in practice, every broker or custodian requires its own. The information must be identical everywhere — which is precisely the multi-account scenario where our fixed fee becomes rational.`,
+        answer: `No: in practice, every broker or custodian requires its own. The information must be identical everywhere, which is precisely the multi-account scenario where our fixed fee becomes rational.`,
       },
     ],
   },

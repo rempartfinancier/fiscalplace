@@ -15,6 +15,7 @@ import { SMALL_CLAIM_ADVICE_THRESHOLD } from "@/lib/simulator";
 import { ARTICLES } from "@/data/articles";
 import { CATEGORY_LABELS } from "@/data/articles/types";
 import { getCommon } from "@/content/common";
+import { QuestionBox } from "@/components/site/QuestionBox";
 import {
   Container,
   ButtonLink,
@@ -195,8 +196,8 @@ const copy: Localized<HomeCopy> = {
     },
     how: {
       kicker: "La méthode",
-      title: "Trois temps. Pas un de plus.",
-      lede: "Vous n'avez ni formulaire à déchiffrer ni administration à relancer : c'est précisément le travail que vous nous confiez.",
+      title: "Trois étapes, de l'estimation au remboursement.",
+      lede: "Les formulaires et les relances auprès des administrations sont notre travail, pas le vôtre.",
       steps: [
         {
           title: "Déposez vos relevés",
@@ -231,7 +232,7 @@ const copy: Localized<HomeCopy> = {
     },
     pricing: {
       kicker: "Tarifs",
-      title: "Le barème est public. Le voici.",
+      title: "Le barème complet, avec des exemples chiffrés.",
       lede: "Commission au succès uniquement, dégressive et marginale par tranche — comme le barème de l'impôt sur le revenu : chaque tranche du montant récupéré est facturée à son propre taux.",
       caption: "Barème de la commission au succès, par tranche du montant récupéré",
       colTier: "Tranche du montant récupéré",
@@ -252,7 +253,7 @@ const copy: Localized<HomeCopy> = {
     },
     honest: {
       kicker: "Transparence",
-      title: "Ce qu'on vous dit aussi quand ça ne vaut pas le coup.",
+      title: "Les cas où nous vous conseillons de ne pas déposer.",
       lede: "Un dossier qui ne vous rapporte rien ne devrait jamais vous être vendu. Trois cas fréquents où notre réponse est : ne déposez pas.",
       gbTitle: "Actions britanniques ordinaires",
       gbBody:
@@ -269,8 +270,8 @@ const copy: Localized<HomeCopy> = {
     },
     resources: {
       kicker: "Ressources",
-      title: "Les questions que vous vous posez vraiment, traitées à fond.",
-      lede: "Prix, échecs, comparaisons, classements : nous publions ce que le secteur préfère laisser flou.",
+      title: "Les réponses détaillées aux questions que vous vous posez.",
+      lede: "Prix, échecs, comparaisons, classements : nous publions ces informations, que le secteur détaille rarement.",
       readMin: (minutes) => `${minutes} min de lecture`,
       allLink: "Toutes les ressources",
     },
@@ -320,8 +321,8 @@ const copy: Localized<HomeCopy> = {
     },
     how: {
       kicker: "The method",
-      title: "Three steps. Not one more.",
-      lede: "No forms to decipher, no administration to chase: that is exactly the work you hand over to us.",
+      title: "Three steps, from estimate to refund.",
+      lede: "The forms and the follow-ups with administrations are our job, not yours.",
       steps: [
         {
           title: "Upload your statements",
@@ -355,7 +356,7 @@ const copy: Localized<HomeCopy> = {
     },
     pricing: {
       kicker: "Pricing",
-      title: "The fee schedule is public. Here it is.",
+      title: "The full fee schedule, with worked examples.",
       lede: "A success fee only, degressive and marginal by tranche — like income-tax brackets: each slice of the recovered amount is charged at its own rate.",
       caption: "Success-fee schedule, by slice of the recovered amount",
       colTier: "Slice of the recovered amount",
@@ -376,7 +377,7 @@ const copy: Localized<HomeCopy> = {
     },
     honest: {
       kicker: "Transparency",
-      title: "What we also tell you when it is not worth it.",
+      title: "The cases where we advise you not to file.",
       lede: "A claim that earns you nothing should never be sold to you. Three frequent cases where our answer is: do not file.",
       gbTitle: "Ordinary UK shares",
       gbBody:
@@ -393,8 +394,8 @@ const copy: Localized<HomeCopy> = {
     },
     resources: {
       kicker: "Resources",
-      title: "The questions you actually ask, answered in full.",
-      lede: "Costs, failures, comparisons, rankings: we publish what the industry prefers to keep vague.",
+      title: "Detailed answers to the questions you ask.",
+      lede: "Costs, failures, comparisons, rankings: we publish this information, which the industry rarely details.",
       readMin: (minutes) => `${minutes} min read`,
       allLink: "All resources",
     },
@@ -493,6 +494,13 @@ export default function Page({ locale }: { locale: Locale }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      {/* Bande de question sous l'en-tête (direction D1) */}
+      <QuestionBox
+        locale={locale}
+        variant="band"
+        context={locale === "fr" ? "Accueil" : "Home"}
       />
 
       {/* ---------------------------------------------------------- */}

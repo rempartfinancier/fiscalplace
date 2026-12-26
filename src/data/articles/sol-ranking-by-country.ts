@@ -170,7 +170,7 @@ const YEAR_END_2026_SLUG = {
 const frContent: ArticleBlock[] = [
   {
     type: "p",
-    text: `Un trop-perçu de retenue à la source ne vous attend pas indéfiniment : chaque pays fixe un délai de prescription au-delà duquel votre droit s'éteint — définitivement, sans recours ni exception. Ces délais vont du simple au plus du double : ${yearsLabel(ca, "fr")} au Canada ou au Portugal, ${yearsLabel(at, "fr")} en Autriche, en Suède, au Japon ou en Norvège. Voici le classement complet des ${COUNTRIES.length} pays couverts, les règles de décompte qui changent tout, et l'ordre dans lequel déposer quand plusieurs pays s'accumulent.`,
+    text: `Un trop-perçu de retenue à la source ne vous attend pas indéfiniment : chaque pays fixe un délai de prescription au-delà duquel votre droit s'éteint — définitivement, sans recours ni exception. Ces délais vont du simple au plus du double : ${yearsLabel(ca, "fr")} au Canada ou au Portugal, ${yearsLabel(at, "fr")} en Autriche, en Suède, au Japon ou en Norvège.`,
   },
   {
     type: "p",
@@ -204,21 +204,21 @@ const frContent: ArticleBlock[] = [
   { type: "ul", items: cliffItems("fr") },
   {
     type: "p",
-    text: `(Le Royaume-Uni et l'Australie suivent leurs années fiscales décalées — 5 avril et 30 juin — et les Pays-Bas comme la France relèvent du cas « rien à récupérer » pour la plupart des particuliers.) C'est pour cela que le quatrième trimestre est la haute saison du métier — et que déposer en novembre un dossier qui pouvait l'être en juin est le moyen le plus sûr de le faire traiter dans l'urgence. Pour l'échéance en cours, le détail pays par pays et la marche à suivre sont dans [notre calendrier des délais du 31 décembre ${CLIFF_YEAR}](${articleHref("fr", YEAR_END_2026_SLUG.fr)}).`,
+    text: `(Le Royaume-Uni et l'Australie suivent leurs années fiscales décalées, 5 avril et 30 juin, et les Pays-Bas comme la France relèvent du cas « rien à récupérer » pour la plupart des particuliers.) C'est pour cela que le quatrième trimestre est la haute saison du métier, et que déposer en novembre un dossier qui pouvait l'être en juin est le moyen le plus sûr de le faire traiter dans l'urgence. Pour l'échéance en cours, le détail pays par pays et la marche à suivre sont dans [notre calendrier des délais du 31 décembre ${CLIFF_YEAR}](${articleHref("fr", YEAR_END_2026_SLUG.fr)}).`,
   },
   { type: "h2", text: `Dans quel ordre déposer : la stratégie par urgence` },
   {
     type: "ol",
     items: [
-      `**Le [Canada](${countryHref("fr", ca.slug.fr)}) et le [Portugal](${countryHref("fr", pt.slug.fr)}) d'abord, toujours.** Avec ${yearsLabel(ca, "fr")} après la fin de l'année civile, ce sont mécaniquement les premiers dossiers à mourir — et la procédure papier (NR7-R canadien, 22-RFI portugais) ajoute son propre délai de traitement.`,
+      `**Le [Canada](${countryHref("fr", ca.slug.fr)}) et le [Portugal](${countryHref("fr", pt.slug.fr)}) d'abord, toujours.** Avec ${yearsLabel(ca, "fr")} après la fin de l'année civile, ce sont mécaniquement les premiers dossiers à mourir, et la procédure papier (NR7-R canadien, 22-RFI portugais) ajoute son propre délai de traitement.`,
       `**Puis tout ce qui expire au prochain 31 décembre.** Listez vos échéances exactes avec le [calculateur de prescription](${href("fr", "solCalculator")}) : une année de dividendes suisses, allemands ou irlandais peut tomber d'un bloc.`,
       `**Les États-Unis au fil de l'eau.** Le décompte à date anniversaire répartit les échéances sur l'année : traitez versement par versement — en gardant en tête que la plupart des cas américains sont préventifs (W-8BEN) plutôt que rétroactifs.`,
-      `**Les pays à ${yearsLabel(at, "fr")} en dernier — mais pas en année 5.** Autriche, Suède, Japon et Norvège laissent du temps ; le consommer entièrement n'est pas gratuit : les justificatifs vieillissent, les comptes se ferment, et l'instruction s'ajoute au délai. Notre pratique : ne jamais viser volontairement la dernière année.`,
+      `**Les pays à ${yearsLabel(at, "fr")} en dernier, mais pas en année 5.** Autriche, Suède, Japon et Norvège laissent du temps ; le consommer entièrement n'est pas gratuit : les justificatifs vieillissent, les comptes se ferment, et l'instruction s'ajoute au délai. Notre pratique : ne jamais viser volontairement la dernière année.`,
     ],
   },
   {
     type: "p",
-    text: `Pour un dossier déjà proche de son échéance, le traitement prioritaire à ${eur(PRICING.fixedServices.priorityHandling, "fr")} fait passer la demande en tête de file — mais le meilleur traitement prioritaire reste le calendrier : les pièces d'un dossier, attestation de résidence en tête, ont leurs propres délais d'obtention que personne ne compresse.`,
+    text: `Pour un dossier déjà proche de son échéance, le traitement prioritaire à ${eur(PRICING.fixedServices.priorityHandling, "fr")} fait passer la demande en tête de file, mais le meilleur traitement prioritaire reste le calendrier : les pièces d'un dossier, attestation de résidence en tête, ont leurs propres délais d'obtention que personne ne compresse.`,
   },
   {
     type: "callout",
@@ -236,11 +236,11 @@ const frContent: ArticleBlock[] = [
       },
       {
         question: `Puis-je encore déposer à quelques semaines de l'échéance ?`,
-        answer: `Oui, tant que la demande part avant l'expiration — et le traitement prioritaire à ${eur(PRICING.fixedServices.priorityHandling, "fr")} existe pour cela. Soyez lucide sur la vraie contrainte : l'attestation de résidence visée par votre centre des impôts peut demander plusieurs semaines à elle seule. À un mois de l'échéance, c'est elle qui décide, pas nous.`,
+        answer: `Oui, tant que la demande part avant l'expiration, et le traitement prioritaire à ${eur(PRICING.fixedServices.priorityHandling, "fr")} existe pour cela. Soyez lucide sur la vraie contrainte : l'attestation de résidence visée par votre centre des impôts peut demander plusieurs semaines à elle seule. À un mois de l'échéance, c'est elle qui décide, pas nous.`,
       },
       {
         question: `Déposer avant l'échéance suffit-il, même si l'administration répond après ?`,
-        answer: `En règle générale, oui : c'est la date de dépôt qui compte, pas la date de la décision. L'instruction peut ensuite durer des mois — souvent plus de douze en Allemagne — sans remettre en cause vos droits, à condition de répondre dans les temps aux éventuelles demandes de pièces complémentaires.`,
+        answer: `En règle générale, oui : c'est la date de dépôt qui compte, pas la date de la décision. L'instruction peut ensuite durer des mois, souvent plus de douze en Allemagne, sans remettre en cause vos droits, à condition de répondre dans les temps aux éventuelles demandes de pièces complémentaires.`,
       },
       {
         question: `Les délais peuvent-ils changer ?`,
@@ -262,7 +262,7 @@ const frContent: ArticleBlock[] = [
 const enContent: ArticleBlock[] = [
   {
     type: "p",
-    text: `Over-withheld tax does not wait for you forever: every country sets a statute of limitations beyond which your right lapses — permanently, with no appeal and no exception. The windows range from short to more than double: ${yearsLabel(ca, "en")} in Canada or Portugal, ${yearsLabel(at, "en")} in Austria, Sweden, Japan or Norway. Here is the full ranking of all ${COUNTRIES.length} covered countries, the counting rules that change everything, and the order in which to file when several countries pile up.`,
+    text: `Over-withheld tax does not wait for you forever: every country sets a statute of limitations beyond which your right lapses — permanently, with no appeal and no exception. The windows range from short to more than double: ${yearsLabel(ca, "en")} in Canada or Portugal, ${yearsLabel(at, "en")} in Austria, Sweden, Japan or Norway.`,
   },
   {
     type: "p",
@@ -296,21 +296,21 @@ const enContent: ArticleBlock[] = [
   { type: "ul", items: cliffItems("en") },
   {
     type: "p",
-    text: `(The UK and Australia follow their shifted tax years — 5 April and 30 June — and the Netherlands, like France, mostly falls under "nothing to recover" for individuals.) This is why the fourth quarter is the trade's high season — and why filing in November what could have been filed in June is the surest way to have it handled in a rush. For the current deadline, the country-by-country detail and the filing method are in [our calendar of the 31 December ${CLIFF_YEAR} deadlines](${articleHref("en", YEAR_END_2026_SLUG.en)}).`,
+    text: `(The UK and Australia follow their shifted tax years, 5 April and 30 June, and the Netherlands, like France, mostly falls under "nothing to recover" for individuals.) This is why the fourth quarter is the trade's high season, and why filing in November what could have been filed in June is the surest way to have it handled in a rush. For the current deadline, the country-by-country detail and the filing method are in [our calendar of the 31 December ${CLIFF_YEAR} deadlines](${articleHref("en", YEAR_END_2026_SLUG.en)}).`,
   },
   { type: "h2", text: `In what order to file: the urgency strategy` },
   {
     type: "ol",
     items: [
-      `**[Canada](${countryHref("en", ca.slug.en)}) and [Portugal](${countryHref("en", pt.slug.en)}) first, always.** With ${yearsLabel(ca, "en")} after the end of the calendar year, they are mechanically the first files to die — and the paper procedures (Canada's NR7-R, Portugal's 22-RFI) add their own processing time.`,
+      `**[Canada](${countryHref("en", ca.slug.en)}) and [Portugal](${countryHref("en", pt.slug.en)}) first, always.** With ${yearsLabel(ca, "en")} after the end of the calendar year, they are mechanically the first files to die, and the paper procedures (Canada's NR7-R, Portugal's 22-RFI) add their own processing time.`,
       `**Then everything expiring next 31 December.** List your exact dates with the [deadline calculator](${href("en", "solCalculator")}): a whole year of Swiss, German or Irish dividends can drop off in one block.`,
       `**The United States as you go.** Anniversary counting spreads deadlines across the year: handle payment by payment — bearing in mind most US cases are preventive (W-8BEN) rather than retroactive.`,
-      `**The ${yearsLabel(at, "en")} countries last — but not in year five.** Austria, Sweden, Japan and Norway leave time; using all of it isn't free: evidence ages, accounts close, and processing time stacks on top. Our practice: never deliberately aim for the final year.`,
+      `**The ${yearsLabel(at, "en")} countries last, but not in year five.** Austria, Sweden, Japan and Norway leave time; using all of it isn't free: evidence ages, accounts close, and processing time stacks on top. Our practice: never deliberately aim for the final year.`,
     ],
   },
   {
     type: "p",
-    text: `For a claim already close to its deadline, priority handling at ${eur(PRICING.fixedServices.priorityHandling, "en")} moves it to the front of the queue — but the best priority handling is still the calendar: a file's documents, the stamped residence certificate first among them, have lead times of their own that nobody can compress.`,
+    text: `For a claim already close to its deadline, priority handling at ${eur(PRICING.fixedServices.priorityHandling, "en")} moves it to the front of the queue, but the best priority handling is still the calendar: a file's documents, the stamped residence certificate first among them, have lead times of their own that nobody can compress.`,
   },
   {
     type: "callout",
@@ -332,7 +332,7 @@ const enContent: ArticleBlock[] = [
       },
       {
         question: `Is filing before the deadline enough, even if the administration replies after it?`,
-        answer: `As a general rule, yes: what counts is the filing date, not the decision date. Processing can then run for months — often more than twelve in Germany — without affecting your rights, provided you answer any requests for additional documents in time.`,
+        answer: `As a general rule, yes: what counts is the filing date, not the decision date. Processing can then run for months, often more than twelve in Germany, without affecting your rights, provided you answer any requests for additional documents in time.`,
       },
       {
         question: `Can the deadlines change?`,

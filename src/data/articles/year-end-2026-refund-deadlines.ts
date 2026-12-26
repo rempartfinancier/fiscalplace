@@ -302,7 +302,7 @@ const frContent: ArticleBlock[] = [
   {
     type: "callout",
     tone: "info",
-    title: `En bref`,
+    title: `L'échéance de fin d'année`,
     text: `Au **${date(CLIFF_ISO, "fr")}**, le droit de réclamer la retenue à la source prélevée en trop s'éteint, en règle générale, pour les dividendes de ${cohortSummary("fr")}. Il reste ${daysToCliff} jours au ${date(REVIEW_DATE, "fr")}. Plusieurs administrations exigent que la demande leur soit **parvenue** à cette date, et non simplement postée : visez un dépôt avant le ${date(FILING_TARGET_ISO, "fr")}. Aux États-Unis, en Italie, au Danemark et au Japon, il n'y a pas de couperet de fin d'année : chaque dividende expire à sa date anniversaire.`,
   },
   {
@@ -552,7 +552,7 @@ const enContent: ArticleBlock[] = [
   {
     type: "callout",
     tone: "info",
-    title: `In short`,
+    title: `The year-end deadline`,
     text: `On **${date(CLIFF_ISO, "en")}**, the right to reclaim over-withheld tax lapses, as a general rule, for dividends paid in ${cohortSummary("en")}. As of ${date(REVIEW_DATE, "en")}, ${daysToCliff} days remain. Several administrations require the claim to have **reached** them by that date, not merely to have been posted: aim to file before ${date(FILING_TARGET_ISO, "en")}. The United States, Italy, Denmark and Japan have no year-end cliff: each dividend expires on its own anniversary date.`,
   },
   {

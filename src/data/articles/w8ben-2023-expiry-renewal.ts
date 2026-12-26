@@ -117,7 +117,7 @@ const frContent: ArticleBlock[] = [
   {
     type: "callout",
     tone: "info",
-    title: `En bref`,
+    title: `Date d'expiration et conséquence`,
     text: `Un formulaire W-8BEN signé en ${COHORT_YEAR} cesse d'être valable le **${expiry(COHORT_YEAR, "fr")}**, quelle que soit la date de signature dans l'année. Sans nouveau formulaire, la retenue américaine sur vos dividendes repasse de ${pct(usTreaty, "fr")} à ${pct(us.statutoryRate, "fr")} dès le premier versement de ${REVIEW_YEAR + 1} : ${usd(gapPerBase, "fr")} de plus par tranche de ${usd(DIV_BASE, "fr")} de dividendes bruts. Le renouvellement est gratuit : un nouveau W-8BEN signé et remis à chaque établissement qui détient vos titres, avant la fin décembre. Règle vérifiée dans les instructions de l'IRS le 14 novembre 2026.`,
   },
   {
@@ -318,7 +318,7 @@ const enContent: ArticleBlock[] = [
   {
     type: "callout",
     tone: "info",
-    title: `In short`,
+    title: `Expiry date and what follows`,
     text: `A W-8BEN form signed in ${COHORT_YEAR} stops being valid on **${expiry(COHORT_YEAR, "en")}**, whatever the month it was signed. Without a new form, US withholding on your dividends goes back from ${pct(usTreaty, "en")} to ${pct(us.statutoryRate, "en")} from the first payment of ${REVIEW_YEAR + 1}: an extra ${usd(gapPerBase, "en")} per ${usd(DIV_BASE, "en")} of gross dividends. Renewal is free: a new signed W-8BEN handed to every institution holding your securities, before the end of December. Rule checked against the IRS instructions on 14 November 2026.`,
   },
   {

@@ -80,7 +80,7 @@ interface ModalCopy {
 
 const copy: Localized<ModalCopy> = {
   fr: {
-    betaBadge: "Service en ligne · Version bêta",
+    betaBadge: "Ouverture de dossier",
     close: "Fermer",
     title: {
       service: (label) => `Une question sur : ${label}`,
@@ -88,9 +88,9 @@ const copy: Localized<ModalCopy> = {
     },
     intro: {
       service:
-        "L'ouverture de dossier en ligne est encore en version bêta. Cette demande n'ouvre pas un dossier automatiquement : elle nous prévient, et nous la traitons manuellement, dans les plus brefs délais.",
+        "Chaque dossier est ouvert à la main, après un premier échange. Cette demande n'ouvre pas un dossier automatiquement : elle prévient l'équipe FiscalPlace, qui la traite dans les plus brefs délais.",
       login:
-        "La connexion en ligne est encore en version bêta : aucun compte réel n'est ouvert pour l'instant. Laissez-nous vos coordonnées, nous revenons vers vous manuellement pour vous donner accès, dans les plus brefs délais.",
+        "Les accès à l'espace client sont ouverts à la main, après un premier échange. Laissez-nous vos coordonnées : l'équipe FiscalPlace revient vers vous pour vous donner accès, dans les plus brefs délais.",
     },
     detailLabel: "Ce que nous transmettrons avec votre demande",
     demoLink: "Ou explorez d'abord le compte de démonstration, sans inscription →",
@@ -127,7 +127,7 @@ const copy: Localized<ModalCopy> = {
     },
   },
   en: {
-    betaBadge: "Online service · Beta",
+    betaBadge: "Claim opening",
     close: "Close",
     title: {
       service: (label) => `A question about: ${label}`,
@@ -135,9 +135,9 @@ const copy: Localized<ModalCopy> = {
     },
     intro: {
       service:
-        "Opening a claim online is still in beta. This request does not open a file automatically: it notifies us, and we handle it manually, as quickly as possible.",
+        "Every claim is opened by hand, after a first conversation. This request does not open a file automatically: it notifies the FiscalPlace team, who handle it as quickly as possible.",
       login:
-        "Client-area login is still in beta: no real account is open yet. Leave us your details and we'll get back to you manually to grant access, as quickly as possible.",
+        "Client-area access is opened by hand, after a first conversation. Leave us your details and the FiscalPlace team will get back to you to grant access, as quickly as possible.",
     },
     detailLabel: "What we'll pass along with your request",
     demoLink: "Or explore the demo account first, no sign-up →",
@@ -259,7 +259,7 @@ function LeadCaptureModal({
       `Contexte : ${request.serviceLabel} (${request.kind === "login" ? "connexion" : "service"})`,
       request.detail ? `Détail : ${request.detail}` : null,
       note.trim() ? `Message du visiteur : ${note.trim()}` : null,
-      "(Formulaire éphémère — service en ligne bêta, à traiter manuellement)",
+      "(Formulaire éphémère — ouverture manuelle, à traiter manuellement)",
     ].filter((line): line is string => line !== null);
 
     try {

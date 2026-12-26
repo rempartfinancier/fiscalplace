@@ -159,7 +159,7 @@ const frContent: ArticleBlock[] = [
     type: "callout",
     tone: "info",
     title: `En bref`,
-    text: `Le certificat de résidence fiscale est gratuit : c'est votre propre administration qui le signe. Ce qui s'achète, c'est la préparation — le bon support pour le bon pays, la bonne année, le bon nombre d'exemplaires — et le contrôle au retour. Chez FiscalPlace, cette préparation coûte ${eur(PRICE, "fr")} par certificat (un par pays et par année réclamée). Elle se justifie surtout si vous déposez vous-même votre demande à l'étranger et que le montant en jeu dépasse nettement ${eur(BREAK_EVEN, "fr")} par certificat. En dessous, ou si vous ne voulez pas gérer le dépôt, le dossier de récupération complet, qui inclut les certificats, revient souvent moins cher. Et si vous avez du temps, un seul pays et une seule année, vous pouvez tout faire seul sans rien payer.`,
+    text: `Le certificat de résidence fiscale est gratuit : c'est votre propre administration qui le signe. Ce qui s'achète, c'est la préparation, le bon support pour le bon pays, la bonne année, le bon nombre d'exemplaires, et le contrôle au retour. Chez FiscalPlace, cette préparation coûte ${eur(PRICE, "fr")} par certificat (un par pays et par année réclamée). Elle se justifie surtout si vous déposez vous-même votre demande à l'étranger et que le montant en jeu dépasse nettement ${eur(BREAK_EVEN, "fr")} par certificat. En dessous, ou si vous ne voulez pas gérer le dépôt, le dossier de récupération complet, qui inclut les certificats, revient souvent moins cher. Et si vous avez du temps, un seul pays et une seule année, vous pouvez tout faire seul sans rien payer.`,
   },
   {
     type: "p",
@@ -631,7 +631,7 @@ const enContent: ArticleBlock[] = [
     type: "callout",
     tone: "info",
     title: `In short`,
-    text: `A certificate of tax residence is free: your own tax administration signs it. What you can buy is the preparation — the right document for the right country, the right year and the right number of copies — and a check once it comes back. At FiscalPlace that preparation costs ${eur(PRICE, "en")} per certificate (one per country and per income year claimed). It mostly makes sense if you file the foreign claim yourself and the amount at stake is well above ${eur(BREAK_EVEN, "en")} per certificate. Below that, or if you would rather not handle the filing, the full recovery service, which includes the certificates, often works out cheaper. And if you have time, one country and one year, you can do the whole thing yourself for nothing.`,
+    text: `A certificate of tax residence is free: your own tax administration signs it. What you can buy is the preparation, the right document for the right country, the right year and the right number of copies, and a check once it comes back. At FiscalPlace that preparation costs ${eur(PRICE, "en")} per certificate (one per country and per income year claimed). It mostly makes sense if you file the foreign claim yourself and the amount at stake is well above ${eur(BREAK_EVEN, "en")} per certificate. Below that, or if you would rather not handle the filing, the full recovery service, which includes the certificates, often works out cheaper. And if you have time, one country and one year, you can do the whole thing yourself for nothing.`,
   },
   {
     type: "p",

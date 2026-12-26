@@ -26,11 +26,11 @@ const MISSED_DEADLINE_SLUG = {
 const frContent: ArticleBlock[] = [
   {
     type: "p",
-    text: `Aucun prestataire n'aime parler de ses dossiers rejetés. Nous préférons le faire avant que vous ne posiez la question : oui, des demandes de remboursement de retenue à la source sont rejetées — y compris des dossiers préparés sérieusement. Voici les sept motifs que les administrations fiscales étrangères opposent le plus souvent, la façon dont nous les neutralisons en amont, et ce que nous faisons quand le rejet tombe malgré tout.`,
+    text: `Aucun prestataire n'aime parler de ses dossiers rejetés. Nous préférons le faire avant que vous ne posiez la question : oui, des demandes de remboursement de retenue à la source sont rejetées — y compris des dossiers préparés sérieusement. Les sept motifs que les administrations fiscales étrangères opposent le plus souvent, la façon dont nous les neutralisons en amont, et ce que nous faisons quand le rejet tombe malgré tout.`,
   },
   {
     type: "p",
-    text: `Une chose à garder en tête en lisant : notre [commission au succès](${href("fr", "pricing")}) n'est due que sur les montants effectivement récupérés. Un rejet définitif ne vous coûte rien — c'est nous qui portons ce risque. La prévention décrite ci-dessous n'est donc pas un argument marketing : c'est notre modèle économique.`,
+    text: `Une chose à garder en tête en lisant : notre [commission au succès](${href("fr", "pricing")}) n'est due que sur les montants effectivement récupérés. Un rejet définitif ne vous coûte rien — c'est nous qui portons ce risque. La prévention décrite ci-dessous relève de notre modèle économique, pas d'un argument marketing.`,
   },
   {
     type: "ol",
@@ -44,7 +44,7 @@ const frContent: ArticleBlock[] = [
       `**Réponse tardive à une demande de pièces complémentaires** — des fenêtres de 10 à 15 jours dans certains pays.`,
     ],
   },
-  { type: "h2", text: `1. Certificat de résidence absent — ou du mauvais millésime` },
+  { type: "h2", text: `1. Certificat de résidence absent, ou du mauvais millésime` },
   {
     type: "p",
     text: `La quasi-totalité des administrations exigent un certificat de résidence fiscale couvrant **l'année du dividende**, visé par votre centre des impôts. L'erreur la plus banale consiste à joindre un certificat récent pour des dividendes anciens : un certificat émis en 2026 ne prouve pas votre résidence de 2023. Certaines administrations vont plus loin et imposent leur propre modèle — l'Allemagne, par exemple, fait viser un formulaire allemand par le fisc français.`,
@@ -60,7 +60,7 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `2. Chaîne de détention non prouvée (le cas BZSt)` },
   {
     type: "p",
-    text: `Le [Bundeszentralamt für Steuern allemand](${countryHref("fr", de.slug.fr)}) est l'administration la plus exigeante du panel sur la preuve : il faut démontrer la chaîne de détention complète du titre — qui détenait quoi, via quel dépositaire, à la date du détachement — avec attestations de dépôt (Depotbestätigung) et tax vouchers originaux. En compte omnibus, cette preuve ne va pas de soi : votre nom n'apparaît nulle part dans les livres du dépositaire allemand.`,
+    text: `Le [Bundeszentralamt für Steuern allemand](${countryHref("fr", de.slug.fr)}) est l'administration la plus exigeante du panel sur la preuve : il faut démontrer la chaîne de détention complète du titre, qui détenait quoi, via quel dépositaire, à la date du détachement, avec attestations de dépôt (Depotbestätigung) et tax vouchers originaux. En compte omnibus, cette preuve ne va pas de soi : votre nom n'apparaît nulle part dans les livres du dépositaire allemand.`,
   },
   {
     type: "p",
@@ -112,7 +112,7 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `6. Qualité de bénéficiaire effectif contestée` },
   {
     type: "p",
-    text: `L'administration peut contester que vous soyez le **bénéficiaire effectif** des dividendes : titres prêtés ou empruntés, achats-ventes serrés autour de la date de détachement, démembrement de propriété, structures interposées. Depuis les grands scandales d'arbitrage de dividendes, les administrations européennes examinent ce point de très près — et rejettent au moindre doute sérieux.`,
+    text: `L'administration peut contester que vous soyez le **bénéficiaire effectif** des dividendes : titres prêtés ou empruntés, achats-ventes serrés autour de la date de détachement, démembrement de propriété, structures interposées. Depuis les grands scandales d'arbitrage de dividendes, les administrations européennes examinent ce point de très près, et rejettent au moindre doute sérieux.`,
   },
   {
     type: "p",
@@ -125,17 +125,17 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `7. Réponse tardive à une demande de pièces complémentaires` },
   {
     type: "p",
-    text: `Beaucoup de rejets ne sanctionnent pas le dossier initial, mais le silence qui suit. Certaines administrations n'accordent que **10 à 15 jours** pour répondre à une demande de pièces complémentaires. Un courrier papier expédié depuis l'étranger, des vacances, une boîte mail saturée — et un dossier parfaitement valable est rejeté.`,
+    text: `Beaucoup de rejets ne sanctionnent pas le dossier initial, mais le silence qui suit. Certaines administrations n'accordent que **10 à 15 jours** pour répondre à une demande de pièces complémentaires. Un courrier papier expédié depuis l'étranger, des vacances, une boîte mail saturée, et un dossier parfaitement valable est rejeté.`,
   },
   {
     type: "p",
-    text: `**Comment on le prévient.** Le mandat que vous nous confiez fait de nous le destinataire de la correspondance : les requêtes arrivent chez nous, sont tracées, leurs échéances surveillées — et vous êtes notifié de chaque mouvement dans votre espace client.`,
+    text: `**Comment on le prévient.** Le mandat que vous nous confiez fait de nous le destinataire de la correspondance : les requêtes arrivent chez nous, sont tracées, leurs échéances surveillées, et vous êtes notifié de chaque mouvement dans votre espace client.`,
   },
   {
     type: "p",
     text: `**Si ça arrive quand même.** Selon le pays, on demande la réouverture du dossier ou on redépose une demande complète. Possible uniquement si le délai de prescription n'est pas expiré — encore lui.`,
   },
-  { type: "h2", text: `L'honnêteté oblige : un dossier parfait peut quand même traîner` },
+  { type: "h2", text: `Un dossier parfait peut quand même traîner` },
   {
     type: "p",
     text: `Il faut le dire clairement : l'acceptation d'un dossier ne dit rien de sa vitesse de traitement. En Allemagne, l'instruction dépasse fréquemment 12 mois, dossier irréprochable ou non. Aucun prestataire ne contrôle le rythme d'une administration étrangère — quiconque vous promet une date ferme de remboursement l'invente. Ce que nous contrôlons vraiment : la qualité du dossier au moment du dépôt, les relances, et votre visibilité sur chaque étape depuis votre espace client.`,
@@ -192,16 +192,16 @@ const frContent: ArticleBlock[] = [
 const enContent: ArticleBlock[] = [
   {
     type: "p",
-    text: `No provider likes talking about its rejected claims. We would rather do it before you ask: yes, withholding-tax refund claims do get rejected — including carefully prepared ones. Here are the seven grounds foreign tax administrations invoke most often, how we neutralise each one upfront, and what we do when a rejection lands anyway.`,
+    text: `No provider likes talking about its rejected claims. We would rather do it before you ask: yes, withholding-tax refund claims do get rejected — including carefully prepared ones. The seven grounds foreign tax administrations invoke most often, how we neutralise each one upfront, and what we do when a rejection lands anyway.`,
   },
   {
     type: "p",
-    text: `One thing to keep in mind as you read: our [success fee](${href("en", "pricing")}) is only due on amounts actually recovered. A final rejection costs you nothing — we carry that risk. So the prevention work described below is not a marketing line: it is our business model.`,
+    text: `One thing to keep in mind as you read: our [success fee](${href("en", "pricing")}) is only due on amounts actually recovered. A final rejection costs you nothing — we carry that risk. So the prevention work described below is our business model, not a marketing line.`,
   },
   {
     type: "ol",
     items: [
-      `**Missing certificate of tax residence, or the wrong year's** — the file's cornerstone, and the most common omission.`,
+      `**Missing certificate of tax residence, or the wrong year's** — the document most often missing from a file.`,
       `**Unproven chain of custody** — the German administration's speciality.`,
       `**Outdated, incomplete or badly signed forms** — the silly mistake that costs months.`,
       `**Figures that don't match your statements** — gross, net, FX and fees mixed up.`,
@@ -226,7 +226,7 @@ const enContent: ArticleBlock[] = [
   { type: "h2", text: `2. Unproven chain of custody (the BZSt case)` },
   {
     type: "p",
-    text: `Germany's [Federal Central Tax Office (BZSt)](${countryHref("en", de.slug.en)}) is the most demanding administration in our panel when it comes to evidence: you must demonstrate the security's full chain of custody — who held what, through which custodian, on the ex-date — with custody confirmations (Depotbestätigung) and original tax vouchers. In an omnibus account, that proof is anything but automatic: your name appears nowhere in the German custodian's books.`,
+    text: `Germany's [Federal Central Tax Office (BZSt)](${countryHref("en", de.slug.en)}) is the most demanding administration in our panel when it comes to evidence: you must demonstrate the security's full chain of custody, who held what, through which custodian, on the ex-date, with custody confirmations (Depotbestätigung) and original tax vouchers. In an omnibus account, that proof is anything but automatic: your name appears nowhere in the German custodian's books.`,
   },
   {
     type: "p",
@@ -278,7 +278,7 @@ const enContent: ArticleBlock[] = [
   { type: "h2", text: `6. Beneficial ownership challenged` },
   {
     type: "p",
-    text: `The administration may dispute that you are the **beneficial owner** of the dividends: securities on loan, purchases and sales tightly wrapped around the ex-date, split legal ownership, interposed structures. Since the big dividend-arbitrage scandals, European administrations examine this point extremely closely — and reject at the first serious doubt.`,
+    text: `The administration may dispute that you are the **beneficial owner** of the dividends: securities on loan, purchases and sales tightly wrapped around the ex-date, split legal ownership, interposed structures. Since the big dividend-arbitrage scandals, European administrations examine this point extremely closely, and reject at the first serious doubt.`,
   },
   {
     type: "p",
@@ -291,17 +291,17 @@ const enContent: ArticleBlock[] = [
   { type: "h2", text: `7. Replying too late to a follow-up request` },
   {
     type: "p",
-    text: `Many rejections do not punish the original file but the silence that follows. Some administrations grant only **10 to 15 days** to answer a request for additional documents. A paper letter shipped from abroad, a holiday, an overflowing inbox — and a perfectly valid claim is rejected.`,
+    text: `Many rejections do not punish the original file but the silence that follows. Some administrations grant only **10 to 15 days** to answer a request for additional documents. A paper letter shipped from abroad, a holiday, an overflowing inbox, and a perfectly valid claim is rejected.`,
   },
   {
     type: "p",
-    text: `**How we prevent it.** The mandate you give us makes us the recipient of the correspondence: requests land with us, are logged, their deadlines monitored — and you are notified of every movement in your client area.`,
+    text: `**How we prevent it.** The mandate you give us makes us the recipient of the correspondence: requests land with us, are logged, their deadlines monitored, and you are notified of every movement in your client area.`,
   },
   {
     type: "p",
     text: `**If it happens anyway.** Depending on the country, we request that the file be reopened, or we refile a complete claim. Possible only if the statute of limitations has not expired — that deadline again.`,
   },
-  { type: "h2", text: `In all honesty: a flawless file can still drag on` },
+  { type: "h2", text: `A flawless file can still drag on` },
   {
     type: "p",
     text: `Let's say it plainly: a file being accepted says nothing about how fast it will be processed. In Germany, processing frequently exceeds 12 months, immaculate file or not. No provider controls the pace of a foreign administration — anyone promising you a firm refund date is making it up. What we do control: the quality of the file at filing, the follow-ups, and your visibility on every step from your client area.`,

@@ -102,8 +102,8 @@ const copy: Localized<Copy> = {
       "Le pipeline complet de récupération de retenue à la source : ce que fait l'automatisation, où l'humain intervient, ce qui peut mal se passer et les délais réels, pays par pays.",
     hero: {
       kicker: "Comment ça marche",
-      h1: "Ce qui se passe vraiment entre votre relevé et votre virement",
-      lede: "Pas de pipeline mystère, pas de « nos experts s'occupent de tout » : voici les huit étapes exactes que suit chaque dossier, ce que fait l'automatisation, où un humain tranche — et ce qui peut mal se passer en route.",
+      h1: "Ce qui se passe entre votre relevé et votre virement",
+      lede: "Huit étapes que suit chaque dossier, ce que fait l'automatisation, où un humain tranche, et ce qui peut mal se passer en route.",
       stats: [
         {
           value: String(CLAIM_STAGES.length),
@@ -122,7 +122,7 @@ const copy: Localized<Copy> = {
     pipeline: {
       kicker: "Le pipeline",
       title: "Les 8 étapes, sans découpage marketing",
-      lede: "Huit étapes numérotées, parce qu'elles se suivent vraiment. C'est la même chronologie que celle affichée sur chaque dossier de votre espace client : le site et le produit racontent la même histoire.",
+      lede: "Les huit étapes se suivent dans cet ordre. C'est la même chronologie que celle affichée sur chaque dossier de votre espace client.",
       descriptions: {
         eligibility:
           "Vous importez vos relevés de courtage (PDF ou CSV). L'automatisation reconnaît chaque ligne de dividende, applique le taux de la convention applicable et calcule le trop-perçu, pays par pays. Dans votre espace : le diagnostic ligne à ligne — y compris les lignes où il n'y a rien à récupérer, marquées comme telles. Durée typique : quelques minutes.",
@@ -132,7 +132,7 @@ const copy: Localized<Copy> = {
           "Vous signez électroniquement le mandat qui nous autorise à agir en votre nom auprès de l'administration étrangère — rien de plus. Dans votre espace : le mandat consultable à tout moment, avec son périmètre exact. Durée typique : deux minutes.",
         filed: `Le pipeline génère les formulaires officiels de chaque pays (Formulaire 83, ZS-RD1, NR7-R…), dépose en ligne quand l'administration l'accepte, imprime et expédie en recommandé suivi sinon. Au-delà de ${formatCurrency(threshold, "fr")}, un humain valide toujours avant l'envoi. Dans votre espace : la référence de dépôt et la copie intégrale de ce qui est parti. Durée typique : quelques jours ouvrés une fois le dossier complet.`,
         processing:
-          "L'administration instruit. Notre système compare l'ancienneté de votre dossier aux délais habituels du pays et déclenche des relances documentées dès qu'il sort de la norme. Dans votre espace : la date de dépôt, l'âge du dossier et la prochaine relance planifiée. Durée typique : de quelques mois à plus d'un an selon le pays — le détail honnête est un peu plus bas sur cette page.",
+          "L'administration instruit. Notre système compare l'ancienneté de votre dossier aux délais habituels du pays et déclenche des relances documentées dès qu'il sort de la norme. Dans votre espace : la date de dépôt, l'âge du dossier et la prochaine relance planifiée. Durée typique : de quelques mois à plus d'un an selon le pays ; le détail par pays figure plus bas sur cette page.",
         response:
           "Accord, requête complémentaire ou rejet : chaque courrier est analysé, expliqué en clair et versé au dossier. Une requête complémentaire reçoit une réponse préparée dans le délai imparti — parfois court. Dans votre espace : la notification, le courrier original et notre réponse. Durée typique : variable — c'est l'étape que nous surveillons le plus.",
         refundReceived:
@@ -176,7 +176,7 @@ const copy: Localized<Copy> = {
     problems: {
       kicker: "Transparence",
       title: "Ce qui peut mal se passer",
-      lede: "La plupart des sites de récupération s'arrêtent à « déposez, encaissez ». Voici la partie qu'on ne vous montre jamais — et ce que nous faisons, précisément, quand elle arrive.",
+      lede: "Après le dépôt, l'administration instruit le dossier pendant plusieurs mois. Cette section décrit les incidents possibles et ce que nous faisons quand ils surviennent.",
       weDo: "Ce que FiscalPlace fait",
       cases: [
         {
@@ -198,16 +198,16 @@ const copy: Localized<Copy> = {
         },
         {
           title: "L'administration silencieuse",
-          what: "Des mois sans la moindre nouvelle : le scénario le plus frustrant, et aucun prestataire honnête ne peut promettre de l'éviter.",
+          what: "Plusieurs mois sans nouvelle : cela arrive, et personne ne peut garantir de l'éviter.",
           response:
-            "Relances écrites à intervalles réguliers, toutes archivées dans votre journal ; escalade par les canaux propres à chaque administration ; et un état honnête dans votre espace — « en instruction, relancé le 12 mars » plutôt qu'un faux « tout va bien ».",
+            "Relances écrites à intervalles réguliers, toutes archivées dans votre journal ; escalade par les canaux propres à chaque administration ; et un statut précis dans votre espace, par exemple « en instruction, relancé le 12 mars ».",
         },
       ],
     },
     duration: {
       kicker: "Les délais réels",
-      title: "Combien de temps ça prend (vraiment)",
-      lede: "Deux dossiers identiques déposés dans deux pays différents ne vivront pas la même vie. Voici les fourchettes d'instruction constatées après dépôt — pas la version optimiste. Ajoutez en amont la collecte des documents, typiquement 1 à 3 semaines de votre côté.",
+      title: "Combien de temps ça prend",
+      lede: "Deux dossiers identiques déposés dans deux pays différents n'ont pas le même délai. Fourchettes d'instruction constatées après dépôt. Ajoutez en amont la collecte des documents, typiquement 1 à 3 semaines de votre côté.",
       caption: "Fourchettes de délais d'instruction constatés, pays par pays",
       colCountry: "Pays",
       colRange: "Instruction constatée",
@@ -280,7 +280,7 @@ const copy: Localized<Copy> = {
     hero: {
       kicker: "How it works",
       h1: "What actually happens between your statement and your payout",
-      lede: "No mystery pipeline, no “our experts handle everything”: here are the exact eight stages every claim goes through, what the automation does, where a human decides — and what can go wrong along the way.",
+      lede: "The eight stages every claim goes through, what the automation does, where a human decides, and what can go wrong along the way.",
       stats: [
         {
           value: String(CLAIM_STAGES.length),
@@ -299,7 +299,7 @@ const copy: Localized<Copy> = {
     pipeline: {
       kicker: "The pipeline",
       title: "The 8 stages, without the marketing cut",
-      lede: "Eight numbered stages, because they genuinely happen in order. It is the same chronology shown on every claim in your client area: the website and the product tell the same story.",
+      lede: "The eight stages happen in this order. It is the same chronology shown on every claim in your client area.",
       descriptions: {
         eligibility:
           "You import your brokerage statements (PDF or CSV). The automation recognises every dividend line, applies the applicable treaty rate and computes the over-withholding, country by country. In your client area: the line-by-line diagnostic — including the lines with nothing to recover, flagged as such. Typical duration: a few minutes.",
@@ -309,7 +309,7 @@ const copy: Localized<Copy> = {
           "You e-sign the mandate authorising us to act on your behalf before the foreign administration — nothing more. In your client area: the mandate, viewable at any time, with its exact scope. Typical duration: two minutes.",
         filed: `The pipeline generates each country's official forms (Form 83, ZS-RD1, NR7-R…), files online where the administration accepts it, prints and ships by tracked mail where it doesn't. Above ${formatCurrency(threshold, "en")}, a human always signs off before anything leaves. In your client area: the filing reference and a full copy of what was sent. Typical duration: a few working days once the file is complete.`,
         processing:
-          "The administration reviews. Our system compares your claim's age against the country's usual timelines and triggers documented follow-ups as soon as it drifts past the norm. In your client area: the filing date, the claim's age and the next scheduled follow-up. Typical duration: from a few months to over a year depending on the country — the honest detail is further down this page.",
+          "The administration reviews. Our system compares your claim's age against the country's usual timelines and triggers documented follow-ups as soon as it drifts past the norm. In your client area: the filing date, the claim's age and the next scheduled follow-up. Typical duration: from a few months to over a year depending on the country; the country-by-country detail is further down this page.",
         response:
           "Approval, request for further information, or rejection: every letter is analysed, explained in plain language and added to your file. A follow-up request gets a prepared answer within the deadline — sometimes a short one. In your client area: the notification, the original letter and our answer. Typical duration: variable — this is the stage we watch most closely.",
         refundReceived:
@@ -353,7 +353,7 @@ const copy: Localized<Copy> = {
     problems: {
       kicker: "Transparency",
       title: "What can go wrong",
-      lede: "Most recovery websites stop at 'file, get paid'. Here is the part you are never shown — and what we do, precisely, when it happens.",
+      lede: "After filing, the administration reviews the claim for several months. This section describes the incidents that can occur and what we do when they do.",
       weDo: "What FiscalPlace does",
       cases: [
         {
@@ -375,16 +375,16 @@ const copy: Localized<Copy> = {
         },
         {
           title: "The silent administration",
-          what: "Months without a word: the most frustrating scenario, and no honest provider can promise to avoid it.",
+          what: "Several months without news: it happens, and nobody can guarantee to avoid it.",
           response:
-            "Written follow-ups at regular intervals, all archived in your log; escalation through each administration's own channels; and an honest status in your client area — 'under review, chased on 12 March' rather than a fake 'all good'.",
+            "Written follow-ups at regular intervals, all archived in your log; escalation through each administration's own channels; and a precise status in your client area, for example 'under review, chased on 12 March'.",
         },
       ],
     },
     duration: {
       kicker: "Real timelines",
-      title: "How long it (really) takes",
-      lede: "Two identical claims filed in two different countries will not live the same life. Here are the processing ranges we observe after filing — not the optimistic version. Add document collection upfront, typically 1 to 3 weeks on your side.",
+      title: "How long it takes",
+      lede: "Two identical claims filed in two different countries do not take the same time. Processing ranges observed after filing. Add document collection upfront, typically 1 to 3 weeks on your side.",
       caption: "Observed processing-time ranges, country by country",
       colCountry: "Country",
       colRange: "Observed processing",

@@ -162,7 +162,7 @@ const frContent: ArticleBlock[] = [
   {
     type: "callout",
     tone: "info",
-    title: "En bref",
+    title: "Le net, pas le montant récupérable",
     text: `Sur une récupération de retenue à la source, ce qui compte n'est pas le montant « récupérable » mais le **net** qui arrive sur votre compte. Dans nos six cas illustratifs, il va de ${eur(R.ES.net, "fr")} (Espagne, petit dossier : le plancher de ${eur(FLOOR, "fr")} absorbe presque tout) à ${eur(R.CH.net, "fr")} (Suisse, ${eur(R.CH.recoverable, "fr")} récupérables, commission de ${eur(R.CH.fee, "fr")}). La commission est marginale par tranche (${pct(tier1.rate, "fr")} jusqu'à ${eur(tier1.upTo, "fr")}, puis ${pct(tier2.rate, "fr")}, ${pct(tier3.rate, "fr")}…), avec un plancher de ${eur(FLOOR, "fr")} et un plafond de ${eur(CAP, "fr")} par dossier, et rien si la demande échoue. Règle pratique : sous environ ${eur(floorBreakEven, "fr")} de trop-perçu, le plancher pèse plus lourd que le pourcentage ; sous ${eur(FLOOR, "fr")}, le net est nul. Et nous sommes le **${date(REVIEW_DATE, "fr")}** : il reste ${daysLeft} jours avant l'échéance du ${date(CLIFF_ISO, "fr")} pour plusieurs pays.`,
   },
   {
@@ -288,7 +288,7 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `Faire soi-même ou déléguer : où est le point d'équilibre ?` },
   {
     type: "p",
-    text: `La commission est le prix d'un temps et d'un risque. Un dossier fait seul ne coûte rien en honoraires ; il coûte des heures et le risque d'un rejet. Voici le temps que votre commission « achète », selon la valeur que vous donnez à votre heure (hypothèses illustratives) :`,
+    text: `La commission est le prix d'un temps et d'un risque. Un dossier fait seul ne coûte rien en honoraires ; il coûte des heures et le risque d'un rejet. Le temps que votre commission « achète » dépend de la valeur que vous donnez à votre heure (hypothèses illustratives) :`,
   },
   {
     type: "table",
@@ -398,7 +398,7 @@ const enContent: ArticleBlock[] = [
   {
     type: "callout",
     tone: "info",
-    title: "In short",
+    title: "The net, not the recoverable amount",
     text: `On a withholding tax recovery, what counts is not the "recoverable" amount but the **net** that lands in your account. In our six illustrative cases it runs from ${eur(R.ES.net, "en")} (Spain, small claim: the ${eur(FLOOR, "en")} floor absorbs almost everything) to ${eur(R.CH.net, "en")} (Switzerland, ${eur(R.CH.recoverable, "en")} recoverable, ${eur(R.CH.fee, "en")} fee). The fee is marginal by band (${pct(tier1.rate, "en")} up to ${eur(tier1.upTo, "en")}, then ${pct(tier2.rate, "en")}, ${pct(tier3.rate, "en")}…), with a ${eur(FLOOR, "en")} floor and a ${eur(CAP, "en")} cap per claim, and nothing if the claim fails. Rule of thumb: below about ${eur(floorBreakEven, "en")} of over-withholding the floor weighs more than the percentage; below ${eur(FLOOR, "en")} the net is zero. And today is **${date(REVIEW_DATE, "en")}**: ${daysLeft} days remain before the ${date(CLIFF_ISO, "en")} cut-off for several countries.`,
   },
   {
@@ -524,7 +524,7 @@ const enContent: ArticleBlock[] = [
   { type: "h2", text: `Do it yourself or delegate: where is the break-even?` },
   {
     type: "p",
-    text: `The fee is the price of time and risk. A file done alone costs nothing in fees; it costs hours and the risk of a rejection. Here is the time your fee "buys", depending on what you value an hour at (illustrative assumptions):`,
+    text: `The fee is the price of time and risk. A file done alone costs nothing in fees; it costs hours and the risk of a rejection. The time your fee "buys" depends on what you value an hour at (illustrative assumptions):`,
   },
   {
     type: "table",

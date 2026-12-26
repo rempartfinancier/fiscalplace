@@ -39,7 +39,7 @@ const frContent: ArticleBlock[] = [
     type: "p",
     text: `Le PEA a une réputation méritée pour la fiscalité française : plus d'impôt sur le revenu ni de prélèvements sociaux sur les dividendes après cinq ans (hors prélèvements sociaux, qui restent dus). Ce qu'on vous dit rarement, c'est ce qu'il ne fait pas : **le PEA ne vous protège en rien de la retenue à la source prélevée à l'étranger**. Et pour un portefeuille riche en dividendes étrangers, cet angle mort peut coûter plus cher que l'avantage fiscal français ne rapporte.`,
   },
-  { type: "h2", text: `Ce que le PEA change vraiment — et ce qu'il ne change pas` },
+  { type: "h2", text: `Ce que le PEA change vraiment, et ce qu'il ne change pas` },
   {
     type: "p",
     text: `La retenue à la source est prélevée à la frontière du pays qui verse le dividende, avant même que l'argent n'atteigne votre compte-titres ou votre PEA. Cette retenue ne sait pas dans quelle enveloppe française vous logez vos titres : un dividende suisse retenu à ${pct(ch.statutoryRate, "fr")} l'est de la même façon, que le titre soit détenu en direct sur un compte-titres ordinaire (CTO) ou dans un PEA. L'exonération du PEA porte sur l'étage français de l'imposition — pas sur l'étage étranger.`,
@@ -47,11 +47,11 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `Le vrai problème : pas de crédit d'impôt à l'intérieur d'un PEA` },
   {
     type: "p",
-    text: `Sur un compte-titres ordinaire, la mécanique est bien rodée : le dividende étranger net est déclaré, la retenue supportée à l'étranger — dans la limite du taux conventionnel — ouvre droit à un **crédit d'impôt** imputable sur votre impôt français (déclaration annexe dédiée aux revenus de source étrangère). Concrètement, sur un CTO, la part de retenue correspondant au taux conventionnel (souvent 15 %) est neutralisée par ce crédit : vous l'avez payée à l'étranger, mais elle vient en déduction de ce que vous devez au fisc français sur ce même dividende.`,
+    text: `Sur un compte-titres ordinaire, la mécanique est bien rodée : le dividende étranger net est déclaré, la retenue supportée à l'étranger, dans la limite du taux conventionnel, ouvre droit à un **crédit d'impôt** imputable sur votre impôt français (déclaration annexe dédiée aux revenus de source étrangère). Concrètement, sur un CTO, la part de retenue correspondant au taux conventionnel (souvent 15 %) est neutralisée par ce crédit : vous l'avez payée à l'étranger, mais elle vient en déduction de ce que vous devez au fisc français sur ce même dividende.`,
   },
   {
     type: "p",
-    text: `Sur un PEA, ce dividende n'entre dans aucune assiette d'impôt français à compenser : il est hors champ, pas différemment imposé. Sans impôt français sur ce revenu, il n'y a rien sur quoi imputer un crédit. **La part de retenue correspondant au taux conventionnel devient une perte sèche, structurellement irrécupérable** — ni par la voie fiscale française, ni par une demande à l'étranger, puisque ce taux est précisément celui que la convention autorise l'État de la source à prélever sur un résident de France. Ce n'est pas un trop-perçu ; c'est l'impôt normalement dû, simplement perdu pour l'investisseur en PEA faute de mécanisme de compensation.`,
+    text: `Sur un PEA, ce dividende n'entre dans aucune assiette d'impôt français à compenser : il est hors champ, pas différemment imposé. Sans impôt français sur ce revenu, il n'y a rien sur quoi imputer un crédit. **La part de retenue correspondant au taux conventionnel devient une perte sèche, structurellement irrécupérable**, ni par la voie fiscale française, ni par une demande à l'étranger, puisque ce taux est précisément celui que la convention autorise l'État de la source à prélever sur un résident de France. Ce n'est pas un trop-perçu ; c'est l'impôt normalement dû, simplement perdu pour l'investisseur en PEA faute de mécanisme de compensation.`,
   },
   {
     type: "ledger-example",
@@ -84,7 +84,7 @@ const frContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `C'est pour cette raison que notre diagnostic pose systématiquement la question de l'enveloppe : sur un PEA, nous ne pouvons chiffrer et réclamer que la part au-delà du taux conventionnel — jamais le taux conventionnel lui-même, contrairement à ce qu'un CTO permet de neutraliser côté français. Le dire clairement évite une déception fréquente : « vous m'avez seulement récupéré une partie de ce qui a été retenu » n'est pas une limite de notre service, c'est une limite structurelle du PEA face à la fiscalité internationale.`,
+    text: `C'est pour cette raison que notre diagnostic pose systématiquement la question de l'enveloppe : sur un PEA, nous ne pouvons chiffrer et réclamer que la part au-delà du taux conventionnel — jamais le taux conventionnel lui-même, contrairement à ce qu'un CTO permet de neutraliser côté français. Le dire clairement évite une déception fréquente : « vous m'avez seulement récupéré une partie de ce qui a été retenu » tient à une limite structurelle du PEA face à la fiscalité internationale, et non à notre service.`,
   },
   {
     type: "callout",
@@ -116,7 +116,7 @@ const frContent: ArticleBlock[] = [
       },
       {
         question: `Puis-je réclamer la part conventionnelle plus tard, par exemple en clôturant mon PEA ?`,
-        answer: `Non : la clôture du PEA ne rouvre aucun droit sur des dividendes déjà versés et déjà retenus au taux conventionnel. Ce n'est pas une question de calendrier mais d'absence structurelle de mécanisme de compensation pour ce revenu.`,
+        answer: `Non : la clôture du PEA ne rouvre aucun droit sur des dividendes déjà versés et déjà retenus au taux conventionnel. Le blocage tient à l'absence structurelle de mécanisme de compensation pour ce revenu, pas au calendrier.`,
       },
       {
         question: `Un compte-titres est-il alors toujours préférable pour les dividendes étrangers ?`,
@@ -140,7 +140,7 @@ const enContent: ArticleBlock[] = [
     type: "p",
     text: `The PEA (Plan d'Épargne en Actions) has a well-earned reputation on the French side of taxation: no French income tax and no social levies on dividends after five years (social levies still apply). What rarely gets said is what it doesn't do: **a PEA offers zero protection against withholding tax levied abroad**. For a portfolio heavy in foreign dividends, that blind spot can cost more than the French tax break saves.`,
   },
-  { type: "h2", text: `What the PEA actually changes — and what it doesn't` },
+  { type: "h2", text: `What the PEA actually changes, and what it doesn't` },
   {
     type: "p",
     text: `Withholding tax is levied at the border of the paying country, before the money ever reaches your French brokerage account or PEA. That withholding doesn't know which French wrapper holds your shares: a Swiss dividend withheld at ${pct(ch.statutoryRate, "en")} is withheld the same way whether the stock sits in a standard brokerage account (CTO) or inside a PEA. The PEA's exemption sits on the French side of taxation — not on the foreign side.`,
@@ -148,7 +148,7 @@ const enContent: ArticleBlock[] = [
   { type: "h2", text: `The real problem: no tax credit inside a PEA` },
   {
     type: "p",
-    text: `On a standard brokerage account, the mechanics are well established: the net foreign dividend is declared, and the tax withheld abroad — up to the treaty rate — generates a **tax credit** offsettable against your French income tax (via the dedicated foreign-income schedule). In practice, on a CTO the treaty-rate slice of withholding (often 15%) is neutralised by that credit: you paid it abroad, but it comes off what you owe the French tax authority on that same dividend.`,
+    text: `On a standard brokerage account, the mechanics are well established: the net foreign dividend is declared, and the tax withheld abroad, up to the treaty rate, generates a **tax credit** offsettable against your French income tax (via the dedicated foreign-income schedule). In practice, on a CTO the treaty-rate slice of withholding (often 15%) is neutralised by that credit: you paid it abroad, but it comes off what you owe the French tax authority on that same dividend.`,
   },
   {
     type: "p",
@@ -217,7 +217,7 @@ const enContent: ArticleBlock[] = [
       },
       {
         question: `Can I claim the treaty-rate slice later, say by closing my PEA?`,
-        answer: `No: closing the PEA reopens no rights over dividends already paid and already withheld at the treaty rate. It isn't a timing issue — it's the structural absence of an offset mechanism for that income.`,
+        answer: `No: closing the PEA reopens no rights over dividends already paid and already withheld at the treaty rate. The obstacle is the structural absence of an offset mechanism for that income, not timing.`,
       },
       {
         question: `Is a standard brokerage account always better for foreign dividends, then?`,

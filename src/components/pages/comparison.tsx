@@ -98,13 +98,13 @@ interface Copy {
 
 const copy: Localized<Copy> = {
   fr: {
-    metaTitle: "Faire seul, votre courtier ou FiscalPlace : le comparatif honnête",
+    metaTitle: "Faire seul, votre courtier ou FiscalPlace : le comparatif chiffré",
     metaDescription:
-      "Coût, temps passé, prescription, relances, taux de succès : la comparaison franche entre le DIY, votre courtier et FiscalPlace — y compris les cas où vous n'avez pas besoin de nous.",
+      "Coût, temps passé, prescription, relances, taux de succès : la comparaison entre le DIY, votre courtier et FiscalPlace — y compris les cas où vous n'avez pas besoin de nous.",
     hero: {
       kicker: "Comparatif",
-      h1: "Faire seul, passer par votre courtier, ou FiscalPlace : le comparatif honnête",
-      lede: "Nous vendons l'une des trois colonnes de ce comparatif — la méfiance est donc légitime. C'est pourquoi cette page commence par les critères, continue par les deux cas où vous n'avez pas besoin de nous, et ne finit que par le nôtre.",
+      h1: "Faire seul, passer par votre courtier, ou FiscalPlace : le comparatif chiffré",
+      lede: "Nous vendons l'une des trois colonnes de ce comparatif, la méfiance est donc légitime. Cette page commence par les critères, continue par les deux cas où vous n'avez pas besoin de nous et ne présente le nôtre qu'à la fin.",
     },
     video: {
       kicker: "En vidéo",
@@ -117,7 +117,7 @@ const copy: Localized<Copy> = {
     table: {
       kicker: "Les critères qui comptent",
       title: "Trois options, sept critères, zéro langue de bois",
-      lede: "Chaque case est notre lecture du marché, assumée et vérifiable. Aucune colonne ne gagne partout — c'est bien le signe qu'un comparatif est honnête.",
+      lede: "Chaque case est notre lecture du marché, assumée et vérifiable. Aucune colonne ne gagne dans tous les cas.",
       caption:
         "Comparaison du DIY, du courtier/dépositaire et de FiscalPlace selon sept critères",
       colCriterion: "Critère",
@@ -212,7 +212,7 @@ const copy: Localized<Copy> = {
     fp: {
       kicker: "Troisième cas",
       title: "Quand déléguer à FiscalPlace a du sens",
-      lede: "Notre colonne, maintenant. Voici les situations où la délégation se justifie économiquement — pas par confort marketing.",
+      lede: "Situations où la délégation se justifie économiquement.",
       bullets: [
         "Plusieurs pays sources : chaque administration a sa langue, ses formulaires et ses délais ; la coordination devient un travail à part entière.",
         `Plusieurs années d'historique : les prescriptions courent déjà — ${ca.sol.years} ans seulement au Canada — et chaque mois d'attente en efface une partie.`,
@@ -242,18 +242,18 @@ const copy: Localized<Copy> = {
       ],
     },
     final: {
-      title: "Encore indécis ? Demandez le chiffre.",
-      lede: "Le simulateur est le juge de paix de ce comparatif : il calcule ce qu'il y a à récupérer et vous dit donc laquelle des trois colonnes est la vôtre — y compris quand la réponse est « aucune ».",
+      title: "Encore indécis ? Calculez votre chiffre.",
+      lede: "Le simulateur calcule ce qu'il y a à récupérer et indique laquelle des trois colonnes correspond à votre cas, y compris « aucune » quand le gain est trop faible.",
     },
   },
   en: {
-    metaTitle: "DIY, your broker, or FiscalPlace: the honest comparison",
+    metaTitle: "DIY, your broker, or FiscalPlace: the comparison with figures",
     metaDescription:
-      "Cost, time spent, filing deadlines, follow-ups, success rates: a candid comparison of doing it yourself, relying on your broker, and FiscalPlace — including when you don't need us.",
+      "Cost, time spent, filing deadlines, follow-ups, success rates: a comparison of doing it yourself, relying on your broker, and FiscalPlace — including when you don't need us.",
     hero: {
       kicker: "Comparison",
-      h1: "Doing it yourself, your broker, or FiscalPlace: the honest comparison",
-      lede: "We sell one of this comparison's three columns — so scepticism is fair. That's why this page starts with the criteria, moves on to the two cases where you don't need us, and only ends with ours.",
+      h1: "Doing it yourself, your broker, or FiscalPlace: the comparison with figures",
+      lede: "We sell one of this comparison's three columns, so scepticism is fair. This page starts with the criteria, moves on to the two cases where you don't need us, and presents ours last.",
     },
     video: {
       kicker: "Video",
@@ -266,7 +266,7 @@ const copy: Localized<Copy> = {
     table: {
       kicker: "The criteria that matter",
       title: "Three options, seven criteria, zero spin",
-      lede: "Every cell is our reading of the market, stated plainly and checkable. No column wins everywhere — which is exactly what an honest comparison looks like.",
+      lede: "Every cell is our reading of the market, stated plainly and checkable. No column wins in every case.",
       caption:
         "Comparison of DIY, your broker/custodian and FiscalPlace across seven criteria",
       colCriterion: "Criterion",
@@ -359,7 +359,7 @@ const copy: Localized<Copy> = {
     fp: {
       kicker: "Third case",
       title: "When delegating to FiscalPlace makes sense",
-      lede: "Our column, at last. These are the situations where delegating pays for itself — economically, not as a marketing comfort.",
+      lede: "Situations where delegating pays for itself.",
       bullets: [
         "Several source countries: each administration has its own language, forms and timelines; coordinating them becomes a job in itself.",
         `Several years of history: the clocks are already running — only ${ca.sol.years} years in Canada — and every month of waiting erases part of it.`,
@@ -389,8 +389,8 @@ const copy: Localized<Copy> = {
       ],
     },
     final: {
-      title: "Still undecided? Ask for the number.",
-      lede: "The simulator is this comparison's referee: it computes what there is to recover, and therefore tells you which of the three columns is yours — including when the answer is 'none'.",
+      title: "Work out your own number.",
+      lede: "The simulator computes what there is to recover and tells you which of the three columns fits your case, including 'none' when the gain is too small.",
     },
   },
 };

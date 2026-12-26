@@ -463,7 +463,7 @@ const frContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `Le raisonnement honnête est le suivant. Sans veille, cette personne aurait peut-être réclamé elle-même, à temps, et l'abonnement n'aurait rien apporté. La question à vous poser n'est donc pas « combien puis-je récupérer ? », mais « quelle part de cette somme risquerais-je d'oublier ? ». Si la réponse est « aucune », gardez votre argent. Si vous avez déjà laissé passer une échéance, ou si vous ne savez pas dire aujourd'hui laquelle de vos lignes expire en premier, la réponse est différente. Ce que coûte l'inaction est chiffré dans [notre article sur le vrai coût de ne rien faire](${articleHref("fr", SLUGS.doingNothing.fr)}).`,
+    text: `Le raisonnement est le suivant. Sans veille, cette personne aurait peut-être réclamé elle-même, à temps, et l'abonnement n'aurait rien apporté. La question à vous poser n'est donc pas « combien puis-je récupérer ? », mais « quelle part de cette somme risquerais-je d'oublier ? ». Si la réponse est « aucune », gardez votre argent. Si vous avez déjà laissé passer une échéance, ou si vous ne savez pas dire aujourd'hui laquelle de vos lignes expire en premier, la réponse est différente. Ce que coûte l'inaction est chiffré dans [notre article sur le vrai coût de ne rien faire](${articleHref("fr", SLUGS.doingNothing.fr)}).`,
   },
 
   /* ------------------------------------------------------------------ */
@@ -526,7 +526,7 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `Quels sont les risques et les limites d'un abonnement de veille ?` },
   {
     type: "p",
-    text: `Un service de veille crée un risque particulier : le sentiment d'être couvert. Voici ce qui peut mal tourner, y compris avec notre abonnement.`,
+    text: `Un service de veille crée un risque particulier : le sentiment d'être couvert. Plusieurs choses peuvent mal tourner, y compris avec notre abonnement.`,
   },
   {
     type: "ul",
@@ -987,7 +987,7 @@ const enContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `The honest reasoning runs as follows. Without monitoring, this person might have claimed in time on their own, and the subscription would have added nothing. So the question to ask is not "how much can I recover?" but "what share of that sum would I risk forgetting?". If the answer is "none", keep your money. If you have already let a deadline pass, or cannot say today which of your lines expires first, the answer is different. What inaction costs is worked out in [our article on the true cost of doing nothing](${articleHref("en", SLUGS.doingNothing.en)}).`,
+    text: `The reasoning runs as follows. Without monitoring, this person might have claimed in time on their own, and the subscription would have added nothing. So the question to ask is not "how much can I recover?" but "what share of that sum would I risk forgetting?". If the answer is "none", keep your money. If you have already let a deadline pass, or cannot say today which of your lines expires first, the answer is different. What inaction costs is worked out in [our article on the true cost of doing nothing](${articleHref("en", SLUGS.doingNothing.en)}).`,
   },
 
   /* ------------------------------------------------------------------ */
@@ -1050,7 +1050,7 @@ const enContent: ArticleBlock[] = [
   { type: "h2", text: `What are the risks and limits of a monitoring subscription?` },
   {
     type: "p",
-    text: `A watch service creates a risk of its own: the feeling of being covered. Here is what can go wrong, our subscription included.`,
+    text: `A watch service creates a risk of its own: the feeling of being covered. Several things can go wrong, our subscription included.`,
   },
   {
     type: "ul",

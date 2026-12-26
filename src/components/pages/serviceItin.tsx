@@ -103,7 +103,7 @@ const copy: Localized<ItinCopy> = {
       kicker: "Service à forfait · ITIN",
       h1: "L'identifiant qui débloque certains remboursements de l'IRS — obtenu proprement, sans risquer votre passeport.",
       sub: (price) =>
-        `L'ITIN (Individual Taxpayer Identification Number) est le numéro fiscal que l'IRS attribue aux personnes sans numéro de sécurité sociale américain. Certaines demandes de remboursement l'exigent. Nous préparons le dossier W-7 complet pour ${price} — et nous commençons par vérifier, gratuitement, que vous en avez vraiment besoin.`,
+        `L'ITIN (Individual Taxpayer Identification Number) est le numéro fiscal que l'IRS attribue aux personnes sans numéro de sécurité sociale américain. Certaines demandes de remboursement l'exigent. Nous préparons le dossier W-7 complet pour ${price}, après avoir vérifié gratuitement que vous en avez besoin.`,
       secondary: "Voir le service de récupération",
     },
     deduction: {
@@ -133,7 +133,7 @@ const copy: Localized<ItinCopy> = {
       items: [
         {
           title: "Nous vérifions que vous en avez besoin — gratuitement",
-          body: "Dans beaucoup de situations, votre numéro fiscal national suffit et l'ITIN est superflu. Ce diagnostic est gratuit et son verdict est honnête : si la réponse est non, vous ne payez rien et nous vous disons quoi faire à la place.",
+          body: "Dans beaucoup de situations, votre numéro fiscal national suffit et l'ITIN est superflu. Ce diagnostic est gratuit : si l'ITIN n'est pas nécessaire, vous ne payez rien et nous vous disons quoi faire à la place.",
         },
         {
           title: "Nous préparons le formulaire W-7 complet",
@@ -215,7 +215,7 @@ const copy: Localized<ItinCopy> = {
             "Non, en règle générale. Le W-8BEN accepte votre numéro fiscal national dans la case prévue, et le taux conventionnel s'applique à la source sans ITIN. Celui-ci ne devient nécessaire que pour certaines demandes de remboursement déposées directement auprès de l'IRS — si un prestataire vous vend un ITIN « obligatoire » pour un simple portefeuille d'actions, demandez pourquoi.",
         },
         {
-          question: "Dois-je vraiment envoyer mon passeport original aux États-Unis ?",
+          question: "Dois-je envoyer mon passeport original aux États-Unis ?",
           answer:
             "Pas forcément. L'IRS accepte aussi une copie certifiée par l'autorité qui a émis le passeport, et d'autres voies existent selon les situations. C'est le point que nous verrouillons avant tout envoi : vous connaissez les options, leurs délais et leurs risques avant de poster quoi que ce soit.",
         },
@@ -226,7 +226,7 @@ const copy: Localized<ItinCopy> = {
         },
         {
           question: `Pourquoi les ${price} sont-ils déduits ensuite ?`,
-          answer: `Parce que l'ITIN n'est pas une fin en soi : si vous nous confiez la récupération qui le motive, le forfait de ${price} vient intégralement en déduction de la commission au succès. La démarche administrative ne doit jamais vous coûter deux fois.`,
+          answer: `Parce que l'ITIN n'est qu'un moyen : si vous nous confiez la récupération qui le motive, le forfait de ${price} vient intégralement en déduction de la commission au succès. Vous ne payez donc pas deux fois la démarche.`,
         },
       ],
     },
@@ -245,7 +245,7 @@ const copy: Localized<ItinCopy> = {
       kicker: "Fixed-fee service · ITIN",
       h1: "The identifier that unlocks certain IRS refunds — obtained cleanly, without gambling with your passport.",
       sub: (price) =>
-        `The ITIN (Individual Taxpayer Identification Number) is the tax number the IRS assigns to people without a US social security number. Certain refund claims require it. We prepare the complete W-7 file for ${price} — and we start by checking, for free, that you actually need one.`,
+        `The ITIN (Individual Taxpayer Identification Number) is the tax number the IRS assigns to people without a US social security number. Certain refund claims require it. We prepare the complete W-7 file for ${price}, after checking for free that you need one.`,
       secondary: "See the recovery service",
     },
     deduction: {
@@ -270,12 +270,12 @@ const copy: Localized<ItinCopy> = {
     },
     steps: {
       kicker: "The process",
-      title: "What we actually do",
-      lede: "The first step costs nothing: checking that this service is actually useful to you.",
+      title: "What we do",
+      lede: "The first step costs nothing: checking that this service is useful to you.",
       items: [
         {
           title: "We check that you need one — for free",
-          body: "In many situations your national tax number is enough and the ITIN is superfluous. The diagnostic is free and its verdict is honest: if the answer is no, you pay nothing and we tell you what to do instead.",
+          body: "In many situations your national tax number is enough and the ITIN is superfluous. The diagnostic is free: if the ITIN is not needed, you pay nothing and we tell you what to do instead.",
         },
         {
           title: "We prepare the complete W-7 form",
@@ -357,7 +357,7 @@ const copy: Localized<ItinCopy> = {
             "As a general rule, no. The W-8BEN accepts your national tax number in the relevant box, and the treaty rate applies at source without an ITIN. It only becomes necessary for certain refund claims filed directly with the IRS — if a provider sells you a “mandatory” ITIN for a plain stock portfolio, ask why.",
         },
         {
-          question: "Do I really have to send my original passport to the United States?",
+          question: "Do I have to send my original passport to the United States?",
           answer:
             "Not necessarily. The IRS also accepts a copy certified by the authority that issued the passport, and other routes exist depending on the situation. This is the point we lock down before anything is sent: you know the options, their timelines and their risks before posting a thing.",
         },
@@ -368,7 +368,7 @@ const copy: Localized<ItinCopy> = {
         },
         {
           question: `Why is the ${price} deducted later?`,
-          answer: `Because the ITIN is not an end in itself: if you entrust us with the recovery that motivates it, the ${price} fee is fully deducted from the success fee. The paperwork should never cost you twice.`,
+          answer: `Because the ITIN is only a means: if you entrust us with the recovery that motivates it, the ${price} fee is fully deducted from the success fee. You therefore do not pay twice for the paperwork.`,
         },
       ],
     },

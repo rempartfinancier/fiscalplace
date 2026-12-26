@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction 4 · Le dossier de nuit · FiscalPlace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--night:#0d1a14;--surface:#13251d;--surface2:#183026;--ivory:#efe9da;--muted:#a9b3aa;--line:#2a4136;--brass:#c9a227;--brass-soft:#e3c873;--green:#46b383;--debit:#e8846f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--night);color:var(--ivory);font:17px/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;margin:0;line-height:1.1;text-wrap:balance}
+  .m{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+  .w{max-width:1180px;margin:0 auto;padding:0 22px}
+  a{color:var(--brass-soft)}
+  .ph{display:inline-block;font:500 12px/1.4 "IBM Plex Mono",monospace;color:var(--brass-soft);background:rgba(201,162,39,.1);border:1px dashed var(--brass);border-radius:3px;padding:3px 8px}
+  .hatch{background-image:repeating-linear-gradient(45deg,var(--brass) 0,var(--brass) 1px,transparent 1px,transparent 6px)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font:700 15px/1 Manrope,sans-serif;border-radius:4px;padding:15px 22px;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+  .btn-b{background:var(--brass);color:#14110a}.btn-b:hover{background:var(--brass-soft)}
+  .btn-g{border-color:var(--line);color:var(--ivory);background:transparent}
+  .label{font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin:0 0 16px}
+
+  /* barre de question collante */
+  .askbar{position:sticky;top:0;z-index:5;background:rgba(13,26,20,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .askbar .w{display:grid;grid-template-columns:auto 1fr 220px auto;gap:12px;align-items:center;padding-top:10px;padding-bottom:10px}
+  .logo{font:400 22px/1 "DM Serif Display",serif;color:var(--ivory);text-decoration:none;margin-right:12px}
+  .logo span{color:var(--brass)}
+  .askbar label{position:absolute;left:-9999px}
+  .askbar input{width:100%;font:15px Manrope,sans-serif;color:var(--ivory);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:12px 14px}
+  .askbar input::placeholder{color:var(--muted)}
+  .askbar .btn{padding:12px 16px;font-size:14px}
+  @media(max-width:860px){.askbar .w{grid-template-columns:1fr auto}.askbar .logo{grid-column:1/-1}.askbar .email{display:none}}
+
+  .hero{padding:80px 0 72px;border-bottom:1px solid var(--line)}
+  .hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .hero .big{font:400 clamp(64px,11vw,148px)/0.9 "DM Serif Display",serif;color:var(--brass-soft);letter-spacing:-.02em}
+  .hero .big small{font:500 .22em "IBM Plex Mono",monospace;color:var(--muted);letter-spacing:0;vertical-align:top;margin-left:6px}
+  .hero h1{font-size:clamp(26px,3vw,36px);margin:22px 0 18px}
+  .hero p{color:var(--muted);max-width:54ch;margin:0 0 28px}
+  .acts{display:flex;gap:12px;flex-wrap:wrap}
+  .trust{font:12px "IBM Plex Mono",monospace;color:var(--muted);margin-top:12px}
+  @media(max-width:900px){.hero .w{grid-template-columns:1fr;gap:40px}.hero{padding-top:48px}}
+
+  /* dossier */
+  .file{background:var(--ivory);color:#1d2620;border-radius:4px;padding:26px;position:relative;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+  .file::before{content:"";position:absolute;top:-12px;left:24px;width:120px;height:14px;background:#ddd3bd;border-radius:4px 4px 0 0}
+  .file h2{font-size:22px;margin-bottom:4px;color:#1d2620}
+  .file .ref{font:12px "IBM Plex Mono",monospace;color:#5a645c}
+  .rows{margin:18px 0;border-top:1px solid #d7cfbd}
+  .rows div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #d7cfbd;font-size:15px}
+  .rows .m{font-size:15px}
+  .rows .d{color:#9e2b1f}.rows .ok{color:#0a5c3e}
+  .rows .gap{background:#f5e7b2;margin:0 -10px;padding:10px}
+  ol.tl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  ol.tl li{font:11px/1.35 "IBM Plex Mono",monospace;color:#5a645c;border-top:3px solid #0a5c3e;padding-top:8px}
+  ol.tl li.todo{border-top-color:#c9a227}
+  .stamp{position:absolute;right:20px;top:58px;transform:rotate(-8deg);border:2px solid #0a5c3e;color:#0a5c3e;font:600 11px/1.2 "IBM Plex Mono",monospace;padding:6px 8px;text-align:center;border-radius:3px;background:rgba(239,233,218,.85)}
+  .signoff{display:flex;gap:10px;align-items:center;margin-top:16px;font-size:13px;color:#5a645c}
+  .signoff i{width:34px;height:34px;border-radius:50%;border:1px dashed #b38c1d;display:block;flex:none}
+
+  section{padding:88px 0}
+  h2.t{font-size:clamp(30px,4vw,48px);max-width:22ch;margin-bottom:18px}
+  .lede{color:var(--muted);max-width:60ch;margin:0}
+
+  /* team */
+  .team{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin-top:44px}
+  .person .frame{aspect-ratio:3/4;background:var(--surface);border:1px solid var(--line);display:flex;align-items:flex-end;padding:14px;margin-bottom:16px;filter:grayscale(1)}
+  .person h3{font-size:22px;margin-bottom:6px}
+  .person p{margin:0;color:var(--muted);font-size:15px}
+  .human{margin-top:44px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:var(--surface);border:1px solid var(--line);padding:26px;border-radius:4px}
+  .human .m{font-size:44px;color:var(--brass-soft)}
+  .human p{margin:0}
+  @media(max-width:860px){.team{grid-template-columns:1fr 1fr}.human{grid-template-columns:minmax(0,1fr);padding:20px}.human .m{font-size:34px}}
+  @media(max-width:520px){.team{grid-template-columns:1fr}}
+
+  /* registre en tuiles */
+  .light{background:var(--ivory);color:#1d2620}
+  .light .label{color:#7a6017}.light .lede{color:#55605a}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d7cfbd;border:1px solid #d7cfbd;margin-top:40px}
+  .tile{background:var(--ivory);padding:22px}
+  .tile h3{font-size:22px;color:#1d2620}
+  .tile .m{font-size:13px;color:#55605a}
+  .gbar{height:8px;display:flex;margin:14px 0 10px;background:#e2dac6}
+  .gbar b{background:#0a5c3e}
+  .tile .gapv{font:500 26px "IBM Plex Mono",monospace;color:#7a6017}
+  .tile.none .gapv{color:#55605a;font-size:16px}
+  .note{font-size:13px;margin-top:14px;color:#55605a}
+  @media(max-width:860px){.tiles{grid-template-columns:1fr 1fr}}@media(max-width:520px){.tiles{grid-template-columns:1fr}}
+
+  /* méthode */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+  .steps div{border-left:1px solid var(--brass);padding:0 0 0 20px}
+  .steps .m{color:var(--brass);font-size:13px}
+  .steps h3{font-size:24px;margin:10px 0}
+  .steps p{margin:0;color:var(--muted);font-size:16px}
+  @media(max-width:860px){.steps{grid-template-columns:1fr}}
+
+  /* tarifs */
+  .price{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
+  .tiers div{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+  .tiers .m{font-size:26px;color:var(--brass-soft)}
+  .calc{background:var(--surface);border:1px solid var(--line);padding:26px;border-radius:4px}
+  .calc div{display:flex;justify-content:space-between;padding:8px 0;font-size:15px}
+  .calc .net{border-top:3px double var(--ivory);margin-top:10px;padding-top:14px;font-size:18px}
+  .calc .net .m{color:var(--green);font-size:28px}
+  @media(max-width:860px){.price{grid-template-columns:1fr}}
+
+  .honest{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+  .honest div{background:var(--surface);border:1px solid var(--line);padding:22px;border-radius:4px}
+  .honest h3{font-size:21px;margin-bottom:8px}
+  .honest p{margin:0;color:var(--muted);font-size:15px}
+  @media(max-width:860px){.honest{grid-template-columns:1fr}}
+
+  .quote{font:italic 400 clamp(24px,3vw,34px)/1.35 "DM Serif Display",serif;max-width:30ch;margin:0 0 18px}
+  .legal{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px;font-size:14px;color:#55605a}
+  .legal b{display:block;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#7a6017;margin-bottom:6px}
+  @media(max-width:860px){.legal{grid-template-columns:1fr}}
+
+  .final{text-align:center}
+  .final h2{font-size:clamp(34px,5vw,60px);margin-bottom:16px}
+  .final p{color:var(--muted);max-width:54ch;margin:0 auto 28px}
+  footer{border-top:1px solid var(--line);padding:36px 0 52px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<form class="askbar" action="#" method="post" aria-label="Poser une question à l'équipe">
+  <div class="w">
+    <a class="logo" href="#">Fiscal<span>Place</span></a>
+    <label for="q4">Votre question</label>
+    <input id="q4" name="question" placeholder="Posez votre question à l'équipe, par exemple sur vos dividendes suisses">
+    <label for="e4">Votre e-mail</label>
+    <input class="email" id="e4" type="email" name="email" autocomplete="email" placeholder="Votre e-mail">
+    <button class="btn btn-b" type="submit">Envoyer</button>
+  </div>
+</form>
+
+<main>
+  <section class="hero">
+    <div class="w">
+      <div>
+        <p class="label">Retenue à la source · dividendes étrangers</p>
+        <div class="big m" style="font-family:'DM Serif Display',serif">2&nbsp;000<small>CHF</small></div>
+        <h1>C'est ce que la Suisse doit rendre sur 10&nbsp;000&nbsp;CHF de dividendes versés à un résident de France.</h1>
+        <p>La Suisse retient 35&nbsp;% à la source alors que la convention fiscale avec la France n'autorise que 15&nbsp;%. Nous déposons la demande de remboursement pour vous, nous la suivons jusqu'à son terme, et nous ne sommes payés qu'une fois l'argent reversé.</p>
+        <div class="acts">
+          <a class="btn btn-b" href="#">Calculer mon trop-perçu</a>
+          <a class="btn btn-g" href="#equipe">Rencontrer l'équipe</a>
+        </div>
+        <p class="trust">No win, no fee · Tarifs 100 % publics · FR / EN</p>
+      </div>
+
+      <article class="file" aria-label="Exemple de dossier de remboursement suisse">
+        <h2>Dossier de remboursement</h2>
+        <span class="ref">SUISSE · FORMULAIRE 83 · ART.&nbsp;10 CDI FR-CH</span>
+        <span class="stamp">RELU AVANT<br>DÉPÔT</span>
+        <div class="rows">
+          <div><span>Dividendes bruts</span><span class="m">10&nbsp;000,00 CHF</span></div>
+          <div><span>Retenue prélevée, 35&nbsp;%</span><span class="m d">3&nbsp;500,00</span></div>
+          <div><span>Dû par convention, 15&nbsp;%</span><span class="m ok">1&nbsp;500,00</span></div>
+          <div class="gap"><strong>À récupérer</strong><strong class="m">2&nbsp;000,00 CHF</strong></div>
+        </div>
+        <ol class="tl">
+          <li>Relevés reçus</li><li>Attestation de résidence</li><li class="todo">Déposé auprès de l'AFC</li><li class="todo">Net versé</li>
+        </ol>
+        <div class="signoff"><i class="hatch" aria-hidden="true"></i><span>Dossier suivi par <span class="ph">[PRÉNOM NOM À COMPLÉTER]</span></span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="equipe">
+    <div class="w">
+      <p class="label">L'équipe</p>
+      <h2 class="t">Des personnes préparent, déposent et défendent votre dossier.</h2>
+      <p class="lede">Nos outils lisent vos relevés et remplissent les formulaires, ce qui rend rentables des dossiers que le secteur refuse d'ordinaire. Ce sont des membres de l'équipe qui vérifient chaque pièce et répondent à vos questions.</p>
+      <div class="team">
+        <div class="person"><div class="frame"><span class="ph">[PORTRAIT À COMPLÉTER]</span></div><h3><span class="ph">[PRÉNOM NOM À COMPLÉTER]</span></h3><p><span class="ph">[RÔLE ET PARCOURS À COMPLÉTER]</span></p></div>
+        <div class="person"><div class="frame"><span class="ph">[PORTRAIT À COMPLÉTER]</span></div><h3><span class="ph">[PRÉNOM NOM À COMPLÉTER]</span></h3><p><span class="ph">[RÔLE ET PARCOURS À COMPLÉTER]</span></p></div>
+        <div class="person"><div class="frame"><span class="ph">[PORTRAIT À COMPLÉTER]</span></div><h3><span class="ph">[PRÉNOM NOM À COMPLÉTER]</span></h3><p><span class="ph">[RÔLE ET PARCOURS À COMPLÉTER]</span></p></div>
+      </div>
+      <div class="human">
+        <span class="m">10&nbsp;000&nbsp;€</span>
+        <p>Toute demande dont le remboursement estimé dépasse ce montant est relue par une personne de l'équipe avant son dépôt. Vous pouvez aussi joindre l'équipe au <a href="tel:+33184163791" class="m">01&nbsp;84&nbsp;16&nbsp;37&nbsp;91</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="light">
+    <div class="w">
+      <p class="label">Le registre des pays</p>
+      <h2 class="t" style="color:#1d2620">Nous couvrons 19 pays et nous affichons l'écart récupérable pour chacun.</h2>
+      <p class="lede">La barre verte montre ce que la convention autorise, la partie claire ce qui a été prélevé en trop.</p>
+      <div class="tiles">
+        <div class="tile"><h3>🇨🇭 Suisse</h3><span class="m">35 % prélevés · 15 % dus</span><div class="gbar"><b style="width:42.9%"></b></div><span class="gapv">20 pts</span></div>
+        <div class="tile"><h3>🇺🇸 États-Unis</h3><span class="m">30 % prélevés · 15 % dus</span><div class="gbar"><b style="width:50%"></b></div><span class="gapv">15 pts</span></div>
+        <div class="tile"><h3>🇩🇪 Allemagne</h3><span class="m">26,375 % prélevés · 15 % dus</span><div class="gbar"><b style="width:56.9%"></b></div><span class="gapv">11,375 pts</span></div>
+        <div class="tile"><h3>🇮🇪 Irlande</h3><span class="m">25 % prélevés · 0 % dû</span><div class="gbar"><b style="width:0"></b></div><span class="gapv">25 pts</span></div>
+        <div class="tile"><h3>🇫🇮 Finlande</h3><span class="m">30 % prélevés · 0 % dû</span><div class="gbar"><b style="width:0"></b></div><span class="gapv">30 pts</span></div>
+        <div class="tile none"><h3>🇬🇧 Royaume-Uni</h3><span class="m">0 % prélevé · 0 % dû</span><div class="gbar"></div><span class="gapv">Il n'y a rien à récupérer.</span></div>
+      </div>
+      <p class="note">Taux indicatifs pour une résidence fiscale en France, revus au 15 juillet 2026 et vérifiés dossier par dossier avant tout dépôt.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <p class="label">La méthode</p>
+      <h2 class="t">Vous transmettez vos relevés une fois, et nous gérons le reste avec chaque administration.</h2>
+      <div class="steps">
+        <div><span class="m">ÉTAPE 1</span><h3>Vos relevés sont analysés</h3><p>Nous repérons les dividendes sur-prélevés et les délais de prescription, qui vont de deux à cinq ans selon le pays.</p></div>
+        <div><span class="m">ÉTAPE 2</span><h3>Nous déposons et relançons</h3><p>Nous préparons le formulaire et les pièces de chaque pays, puis nous suivons la demande. Certaines administrations, comme l'Allemagne, dépassent souvent douze mois d'instruction.</p></div>
+        <div><span class="m">ÉTAPE 3</span><h3>Vous recevez le net</h3><p>Le remboursement arrive, notre commission est déduite à ce moment-là, et le solde vous est reversé.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--surface2)" id="tarifs">
+    <div class="w">
+      <p class="label">Tarifs</p>
+      <h2 class="t">Notre commission se calcule par tranche, et elle est publiée en entier.</h2>
+      <p class="lede">Vous ne payez rien à l'avance. Le plancher est de 39&nbsp;€ par dossier abouti, le plafond de 5&nbsp;000&nbsp;€, et une demande refusée ne vous coûte rien.</p>
+      <div class="price">
+        <div class="tiers">
+          <div><span>Jusqu'à 2&nbsp;500&nbsp;€</span><span class="m">25 %</span></div>
+          <div><span>De 2&nbsp;500 à 15&nbsp;000&nbsp;€</span><span class="m">18 %</span></div>
+          <div><span>De 15&nbsp;000 à 75&nbsp;000&nbsp;€</span><span class="m">12 %</span></div>
+          <div><span>Au-delà de 75&nbsp;000&nbsp;€</span><span class="m">8 %</span></div>
+        </div>
+        <div class="calc">
+          <div><span>Montant récupéré</span><span class="m">2&nbsp;840,00 €</span></div>
+          <div><span>25 % sur 2&nbsp;500 €</span><span class="m">−625,00</span></div>
+          <div><span>18 % sur 340 €</span><span class="m">−61,20</span></div>
+          <div class="net"><span>Net versé pour vous</span><span class="m">2&nbsp;153,80 €</span></div>
+          <p style="margin:10px 0 0;color:var(--muted);font-size:14px">Le taux effectif est de 24,2&nbsp;% sur cet exemple.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <p class="label">Transparence</p>
+      <h2 class="t">Nous vous disons quand il vaut mieux ne rien déposer.</h2>
+      <div class="honest">
+        <div><h3>🇬🇧 Actions britanniques</h3><p>Le Royaume-Uni ne prélève rien sur les dividendes ordinaires, il n'y a donc rien à réclamer.</p></div>
+        <div><h3>🇳🇱 Actions néerlandaises</h3><p>La retenue de 15&nbsp;% correspond déjà au taux conventionnel pour un particulier résident de France.</p></div>
+        <div><h3>Très petits montants</h3><p>Avec un plancher de 39&nbsp;€, nous vous conseillons de regrouper plusieurs années avant de déposer une demande.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light">
+    <div class="w">
+      <p class="label">Avis clients</p>
+      <p class="quote"><span class="ph">[À REMPLACER PAR UN VRAI TÉMOIGNAGE CLIENT]</span></p>
+      <p style="margin:0;color:#55605a"><span class="ph">[PRÉNOM, VILLE ET PAYS DU DOSSIER À COMPLÉTER]</span></p>
+      <div class="legal">
+        <div><b>Société</b><span class="ph">[DÉNOMINATION SOCIALE ET SIREN À COMPLÉTER]</span></div>
+        <div><b>Assurance</b><span class="ph">[ASSUREUR RC PRO ET N° DE CONTRAT À COMPLÉTER]</span></div>
+        <div><b>Notre rôle</b>Nous préparons, déposons et suivons des demandes de remboursement de retenue à la source. Nous ne donnons pas de conseil fiscal personnalisé.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="w">
+      <h2>Combien vous doit-on&nbsp;?</h2>
+      <p>Le simulateur vous donne un montant net en deux minutes, sans e-mail. Si vous préférez commencer par une question, la barre en haut de page reste toujours visible.</p>
+      <div class="acts" style="justify-content:center">
+        <a class="btn btn-b" href="#">Calculer mon trop-perçu</a>
+        <a class="btn btn-g" href="#q4">Poser ma question</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="w">
+    <p>FiscalPlace fournit un service spécialisé de démarches administratives et fiscales. Les taux et délais affichés sont indicatifs et vérifiés dossier par dossier avant tout dépôt.</p>
+    <p>© 2026 FiscalPlace · <span class="ph">[DÉNOMINATION SOCIALE ET SIREN À COMPLÉTER]</span></p>
+  </div>
+</footer>
+</body>
+</html>

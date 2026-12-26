@@ -190,7 +190,7 @@ const copy: Localized<CookiesCopy> = {
     clearing: {
       title: "Effacer ces stockages",
       p: [
-        "Vous pouvez supprimer ces entrées à tout moment via les réglages de votre navigateur (« effacer les données de site »). Conséquences, honnêtement modestes : le bandeau d'information réapparaîtra et l'état de la démonstration sera réinitialisé. Rien d'autre.",
+        "Vous pouvez supprimer ces entrées à tout moment via les réglages de votre navigateur (« effacer les données de site »). Conséquences : le bandeau d'information réapparaîtra et l'état de la démonstration sera réinitialisé.",
       ],
     },
     contact: {
@@ -262,7 +262,7 @@ const copy: Localized<CookiesCopy> = {
     clearing: {
       title: "Clearing this storage",
       p: [
-        "You can delete these entries at any time through your browser settings (“clear site data”). The consequences, honestly modest: the information banner will reappear and the demo state will reset. Nothing else.",
+        "You can delete these entries at any time through your browser settings (“clear site data”). The consequences: the information banner will reappear and the demo state will reset.",
       ],
     },
     contact: {

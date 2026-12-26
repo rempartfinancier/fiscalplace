@@ -137,7 +137,7 @@ const copy: Localized<CertCopy> = {
       items: (deName) => [
         {
           title: "Nous identifions le bon support",
-          body: `Certains pays acceptent une attestation générique de votre administration ; d'autres, comme l'${deName}, exigent leur propre formulaire national, visé par votre centre des impôts. Se tromper de support, c'est repartir de zéro.`,
+          body: `Certains pays acceptent une attestation générique de votre administration ; d'autres, comme l'${deName}, exigent leur propre formulaire national, visé par votre centre des impôts. Avec un mauvais support, la demande doit être refaite.`,
         },
         {
           title: "Nous pré-remplissons tout, au bon millésime",
@@ -281,7 +281,7 @@ const copy: Localized<CertCopy> = {
       items: (deName) => [
         {
           title: "We identify the right medium",
-          body: `Some countries accept a generic attestation from your administration; others, like ${deName}, require their own national form, stamped by your tax office. Pick the wrong medium and you start over.`,
+          body: `Some countries accept a generic attestation from your administration; others, like ${deName}, require their own national form, stamped by your tax office. With the wrong medium, the claim has to be redone.`,
         },
         {
           title: "We pre-complete everything, for the right year",

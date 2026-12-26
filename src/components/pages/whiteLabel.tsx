@@ -203,8 +203,8 @@ const copy: Localized<WhiteLabelCopy> = {
       ],
     },
     finalCta: {
-      title: "Parlons de votre cabinet.",
-      lede: "Décrivez-nous votre clientèle et ses portefeuilles : nous vous répondons avec une estimation chiffrée du gisement récupérable, pas avec une plaquette commerciale.",
+      title: "Décrivez votre cabinet et ses portefeuilles.",
+      lede: "Décrivez-nous votre clientèle et ses portefeuilles : nous vous répondons avec une estimation chiffrée du montant récupérable.",
       paidLink: "Comment nous sommes payés",
     },
   },
@@ -326,8 +326,8 @@ const copy: Localized<WhiteLabelCopy> = {
       ],
     },
     finalCta: {
-      title: "Let's talk about your firm.",
-      lede: "Tell us about your client base and their portfolios: we reply with a figure for the recoverable pool, not with a sales brochure.",
+      title: "Describe your firm and its portfolios.",
+      lede: "Tell us about your client base and their portfolios: we reply with an estimate of the recoverable amount.",
       paidLink: "How we get paid",
     },
   },

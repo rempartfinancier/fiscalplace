@@ -41,12 +41,12 @@ const COST_OF_RECOVERY_SLUG = {
 const frContent: ArticleBlock[] = [
   {
     type: "p",
-    text: `On compare souvent le coût d'une récupération à zéro — comme si « ne rien faire » était une option neutre. Ce n'est pas le cas : chaque année, une partie de ce que vous auriez pu réclamer franchit sa date de prescription et disparaît définitivement. Le vrai calcul n'oppose pas « payer une commission » à « ne rien payer » : il oppose un trop-perçu qui s'éteint, silencieusement, à un trop-perçu récupéré moins une commission qui n'existe que sur ce qui est réellement encaissé.`,
+    text: `On compare souvent le coût d'une récupération à zéro — comme si « ne rien faire » était une option neutre. Ce n'est pas le cas : chaque année, une partie de ce que vous auriez pu réclamer franchit sa date de prescription et disparaît définitivement. Le vrai calcul compare un trop-perçu qui s'éteint, silencieusement, à un trop-perçu récupéré moins une commission qui n'existe que sur ce qui est réellement encaissé.`,
   },
   { type: "h2", text: `Ce qui expire pendant que le dossier attend` },
   {
     type: "p",
-    text: `Chaque pays de notre panel a son propre délai de prescription, et certains sont beaucoup plus courts qu'on ne l'imagine. Voici les cinq fenêtres les plus courtes parmi les pays où un écart existe réellement pour un résident de France :`,
+    text: `Chaque pays de notre panel a son propre délai de prescription, et certains sont beaucoup plus courts qu'on ne l'imagine. Les cinq fenêtres les plus courtes, parmi les pays où un écart existe réellement pour un résident de France :`,
   },
   {
     type: "table",
@@ -90,7 +90,7 @@ const frContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `Ce n'est pas un argument marketing : c'est de l'arithmétique. Une commission prélevée uniquement sur un montant recouvré laisse toujours plus qu'un montant qui n'a jamais été réclamé. Le détail complet du barème — et les cas où faire soi-même reste préférable — se trouve dans [notre article sur le coût réel d'une récupération](${articleHref("fr", COST_OF_RECOVERY_SLUG.fr)}).`,
+    text: `C'est de l'arithmétique. Une commission prélevée uniquement sur un montant recouvré laisse toujours plus qu'un montant qui n'a jamais été réclamé. Le détail complet du barème, et les cas où faire soi-même reste préférable, se trouve dans [notre article sur le coût réel d'une récupération](${articleHref("fr", COST_OF_RECOVERY_SLUG.fr)}).`,
   },
   { type: "h2", text: `Pourquoi l'inaction coûte plus cher qu'elle n'en a l'air` },
   {
@@ -98,7 +98,7 @@ const frContent: ArticleBlock[] = [
     items: [
       `**Le compteur ne se met pas en pause.** Un dividende versé aujourd'hui commence à courir vers sa date de prescription dès son versement, que vous ayez ou non commencé une démarche.`,
       `**L'historique s'accumule, mais ne se rattrape pas.** Attendre trois ans pour s'y mettre ne donne pas trois ans de trop-perçu à réclamer : les années les plus anciennes sont déjà prescrites, pays par pays, à des rythmes différents.`,
-      `**Le coût de la préparation ne baisse pas avec le temps.** Rassembler des relevés de courtage vieux de plusieurs années est plus long et plus incertain que de traiter un dossier récent — sans que le montant récupérable augmente en proportion.`,
+      `**Le coût de la préparation ne baisse pas avec le temps.** Rassembler des relevés de courtage vieux de plusieurs années est plus long et plus incertain que de traiter un dossier récent, sans que le montant récupérable augmente en proportion.`,
     ],
   },
   {
@@ -135,12 +135,12 @@ const frContent: ArticleBlock[] = [
 const enContent: ArticleBlock[] = [
   {
     type: "p",
-    text: `Recovery cost is usually compared to zero — as if "doing nothing" were a neutral option. It isn't: every year, part of what you could have claimed crosses its statute-of-limitations date and disappears for good. The real comparison isn't "paying a commission" versus "paying nothing" — it's an over-withholding that quietly expires versus an over-withholding recovered, minus a commission that only exists on what is actually collected.`,
+    text: `Recovery cost is usually compared to zero, as if "doing nothing" were a neutral option. It isn't: every year, part of what you could have claimed crosses its statute-of-limitations date and disappears for good. The real comparison sets an over-withholding that quietly expires against one that is recovered, minus a commission that only exists on what is actually collected.`,
   },
   { type: "h2", text: `What expires while the file waits` },
   {
     type: "p",
-    text: `Every country in our panel has its own statute of limitations, and some are far shorter than most investors assume. Here are the five shortest windows among countries with a genuine gap for a French resident:`,
+    text: `Every country in our panel has its own statute of limitations, and some are far shorter than most investors assume. The five shortest windows, among countries with a genuine gap for a French resident:`,
   },
   {
     type: "table",
@@ -184,7 +184,7 @@ const enContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `This isn't a marketing line — it's arithmetic. A commission charged only on a recovered amount always leaves more than an amount that was never claimed at all. The full pricing breakdown — and the cases where doing it yourself is still preferable — is in [our article on the real cost of a recovery claim](${articleHref("en", COST_OF_RECOVERY_SLUG.en)}).`,
+    text: `This is arithmetic. A commission charged only on a recovered amount always leaves more than an amount that was never claimed at all. The full pricing breakdown, and the cases where doing it yourself is still preferable, are in [our article on the real cost of a recovery claim](${articleHref("en", COST_OF_RECOVERY_SLUG.en)}).`,
   },
   { type: "h2", text: `Why inaction costs more than it looks` },
   {
@@ -192,7 +192,7 @@ const enContent: ArticleBlock[] = [
     items: [
       `**The clock doesn't pause.** A dividend paid today starts running toward its statute-of-limitations date the moment it's paid, whether or not you've started a claim.`,
       `**History accumulates but doesn't get a grace period.** Waiting three years to start doesn't leave three years of over-withholding to claim: the oldest years are already time-barred, at different paces per country.`,
-      `**Preparation cost doesn't drop over time.** Gathering multi-year-old brokerage statements is slower and less certain than handling a recent file — without the recoverable amount growing to match.`,
+      `**Preparation cost doesn't drop over time.** Gathering multi-year-old brokerage statements is slower and less certain than handling a recent file, without the recoverable amount growing to match.`,
     ],
   },
   {

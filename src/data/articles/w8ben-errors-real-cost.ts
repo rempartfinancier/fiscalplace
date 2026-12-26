@@ -104,7 +104,7 @@ const frContent: ArticleBlock[] = [
   {
     type: "callout",
     tone: "info",
-    title: `En bref`,
+    title: `Ce que coûte un W-8BEN invalide`,
     text: `Pour votre courtier, un W-8BEN invalide ou expiré équivaut à un W-8BEN absent : il retient ${pct(us.statutoryRate, "fr")} au lieu de ${pct(usTreaty, "fr")} sur vos dividendes américains. Chaque année sans certificat utilisable vous coûte donc ${pct(gapRate, "fr")} du dividende brut, soit ${usd(2_000 * gapRate, "fr")} pour ${usd(2_000, "fr")} de dividendes, et ${usd(2_000 * gapRate * 3, "fr")} sur trois ans. Les erreurs qui invalident le formulaire sont peu nombreuses et se contrôlent en dix minutes. Notre forfait de préparation coûte ${eur(FIXED.w8ben, "fr")} pour une personne physique (${eur(FIXED.w8benE, "fr")} pour une entité, W-8BEN-E) ; il ne se justifie que si l'écart annuel dépasse ce prix ou si vous ne voulez pas courir le risque d'une erreur. Si le formulaire a été signé en ${SIGNED_YEAR}, il expire le 31 décembre ${EXPIRY_YEAR}.`,
   },
   {
@@ -337,7 +337,7 @@ const enContent: ArticleBlock[] = [
   {
     type: "callout",
     tone: "info",
-    title: `In short`,
+    title: `What an invalid W-8BEN costs`,
     text: `To your broker, an invalid or expired W-8BEN is the same as no W-8BEN: it withholds ${pct(us.statutoryRate, "en")} instead of ${pct(usTreaty, "en")} on your US dividends. Every year without a usable certificate therefore costs ${pct(gapRate, "en")} of the gross dividend: ${usd(2_000 * gapRate, "en")} on ${usd(2_000, "en")} of dividends, ${usd(2_000 * gapRate * 3, "en")} over three years. The errors that invalidate the form are few and can be checked in ten minutes. Our preparation fee is ${eur(FIXED.w8ben, "en")} for an individual (${eur(FIXED.w8benE, "en")} for an entity, W-8BEN-E); it only pays off if the yearly gap exceeds that price or if you do not want to risk a mistake. A form signed in ${SIGNED_YEAR} expires on 31 December ${EXPIRY_YEAR}.`,
   },
   {

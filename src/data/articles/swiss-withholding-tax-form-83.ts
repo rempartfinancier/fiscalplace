@@ -111,7 +111,7 @@ const frContent: ArticleBlock[] = [
   {
     type: "callout",
     tone: "info",
-    title: `En bref`,
+    title: `Impôt anticipé suisse et formulaire 83`,
     text: `La Suisse prélève un impôt anticipé de **${pct(ch.statutoryRate, "fr")}** sur les dividendes, alors que la convention franco-suisse limite l'impôt à **${pct(chTreaty, "fr")}** pour un résident fiscal de France. Les **${pct(chGap, "fr")}** de différence se réclament à l'Administration fédérale des contributions (AFC) avec le **formulaire 83**, que votre centre des finances publiques doit d'abord attester. La demande doit parvenir à Berne dans les **${ch.sol.years} ans** qui suivent la fin de l'année civile du dividende : jusqu'au ${date(cliffIso, "fr")} pour les dividendes de ${cliffYear}. Données vérifiées le ${date(REVIEW_DATE, "fr")}.`,
   },
   {
@@ -268,7 +268,7 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `Quelles erreurs font échouer une demande de remboursement suisse ?` },
   {
     type: "p",
-    text: `Les échecs viennent rarement du calcul, presque toujours du dossier : une pièce absente, un formulaire périmé, une demande arrivée trop tard. Voici les erreurs à écarter avant d'envoyer.`,
+    text: `Les échecs viennent rarement du calcul, presque toujours du dossier : une pièce absente, un formulaire périmé, une demande arrivée trop tard. Les erreurs ci-dessous sont à écarter avant l'envoi.`,
   },
   {
     type: "ul",
@@ -364,7 +364,7 @@ const enContent: ArticleBlock[] = [
   {
     type: "callout",
     tone: "info",
-    title: `In short`,
+    title: `Swiss withholding tax and Form 83`,
     text: `Switzerland deducts a **${pct(ch.statutoryRate, "en")}** withholding tax (Verrechnungssteuer, "impôt anticipé") on dividends, while the France–Switzerland tax treaty caps the tax at **${pct(chTreaty, "en")}** for a French tax resident. The **${pct(chGap, "en")}** difference is reclaimed from the Swiss Federal Tax Administration (FTA) on **Form 83**, which your French tax office must certify first. The claim must reach Bern within **${ch.sol.years} years** of the end of the calendar year of the dividend: by ${date(cliffIso, "en")} for ${cliffYear} dividends. Checked on ${date(REVIEW_DATE, "en")}.`,
   },
   {

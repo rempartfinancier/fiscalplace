@@ -37,7 +37,7 @@ const FORMS_BY_COUNTRY_SLUG = {
 const frContent: ArticleBlock[] = [
   {
     type: "p",
-    text: `Regardez la liste des pièces exigées pour presque n'importe quel pays de notre panel — ${NEEDING_CERTIFICATE} sur les 19 que nous couvrons — et un document revient systématiquement : le **certificat de résidence fiscale**. Pour un résident de France, il se demande au service des impôts des particuliers (SIP) avec le formulaire n° 731 (Cerfa 16221), ou en visant le formulaire propre au pays étranger. C'est souvent la toute première pièce qui bloque un dossier, avant même que la question du pays étranger ne se pose.`,
+    text: `Regardez la liste des pièces exigées pour presque n'importe quel pays de notre panel, ${NEEDING_CERTIFICATE} sur les 19 que nous couvrons, et un document revient systématiquement : le **certificat de résidence fiscale**. Pour un résident de France, il se demande au service des impôts des particuliers (SIP) avec le formulaire n° 731 (Cerfa 16221), ou en visant le formulaire propre au pays étranger. C'est souvent la toute première pièce qui bloque un dossier, avant même que la question du pays étranger ne se pose.`,
   },
   { type: "h2", text: `À quoi sert exactement le certificat de résidence fiscale` },
   {
@@ -59,8 +59,8 @@ const frContent: ArticleBlock[] = [
     items: [
       `**Le formulaire couvre la mauvaise année fiscale.** Une attestation datée pour l'année N ne vaut pas systématiquement pour les dividendes versés en N-1 ou N+1 : chaque demande a sa propre fenêtre de validité, à vérifier avant l'envoi.`,
       `**Le mauvais formulaire pays a été utilisé.** Le formulaire à viser change selon le pays de destination et le type de revenu — une confusion fréquente quand le même contribuable détient des dividendes dans plusieurs pays la même année.`,
-      `**Le SIP est surchargé et le délai de traitement dépasse la fenêtre disponible.** Le traitement manuel prend en général plusieurs semaines ; sur un dossier au délai de prescription serré — le Canada ou le Portugal, par exemple, avec ${ca.sol.years} et ${pt.sol.years} ans seulement pour agir — une demande envoyée trop tard n'a plus le temps d'aboutir avant que le droit à réclamation à l'étranger ne s'éteigne. Voir [notre classement des délais par pays](${articleHref("fr", SOL_RANKING_SLUG.fr)}).`,
-      `**Une signature électronique est refusée par l'administration étrangère.** Certains pays du panel — la Suisse en particulier depuis le passage à la procédure en ligne — acceptent le dépôt dématérialisé, mais d'autres exigent encore un original signé à l'encre : envoyer un scan là où un original est requis fait perdre le bénéfice du dépôt sans que l'erreur soit toujours signalée clairement en retour.`,
+      `**Le SIP est surchargé et le délai de traitement dépasse la fenêtre disponible.** Le traitement manuel prend en général plusieurs semaines ; sur un dossier au délai de prescription serré, le Canada ou le Portugal, par exemple, avec ${ca.sol.years} et ${pt.sol.years} ans seulement pour agir, une demande envoyée trop tard n'a plus le temps d'aboutir avant que le droit à réclamation à l'étranger ne s'éteigne. Voir [notre classement des délais par pays](${articleHref("fr", SOL_RANKING_SLUG.fr)}).`,
+      `**Une signature électronique est refusée par l'administration étrangère.** Certains pays du panel, la Suisse en particulier depuis le passage à la procédure en ligne, acceptent le dépôt dématérialisé, mais d'autres exigent encore un original signé à l'encre : envoyer un scan là où un original est requis fait perdre le bénéfice du dépôt sans que l'erreur soit toujours signalée clairement en retour.`,
       `**Un formulaire par pays et par année s'accumule sans être anticipé.** Un portefeuille sur ${ch.name.fr}, l'Allemagne et le Canada la même année réclame trois démarches distinctes auprès du même SIP : sans les regrouper en une seule fois, chaque relance repart du début du circuit.`,
     ],
   },
@@ -111,7 +111,7 @@ const frContent: ArticleBlock[] = [
 const enContent: ArticleBlock[] = [
   {
     type: "p",
-    text: `Look at the documents required for almost any country in our panel — ${NEEDING_CERTIFICATE} of the 19 we cover — and one document keeps coming up: the **certificate of tax residence**. For a French resident, it is requested from your local tax office (SIP) using Form 731 (Cerfa 16221), or by having the foreign country's own form stamped. It's often the very first piece that stalls a claim, before the destination country even comes into play.`,
+    text: `Look at the documents required for almost any country in our panel, ${NEEDING_CERTIFICATE} of the 19 we cover, and one document keeps coming up: the **certificate of tax residence**. For a French resident, it is requested from your local tax office (SIP) using Form 731 (Cerfa 16221), or by having the foreign country's own form stamped. It's often the very first piece that stalls a claim, before the destination country even comes into play.`,
   },
   { type: "h2", text: `What the tax residence certificate is actually for` },
   {
@@ -133,8 +133,8 @@ const enContent: ArticleBlock[] = [
     items: [
       `**The form covers the wrong tax year.** An attestation dated for year N doesn't automatically cover dividends paid in N-1 or N+1: each request has its own validity window, worth checking before sending.`,
       `**The wrong country form was used.** The form to be stamped changes with the destination country and income type — a frequent mix-up when the same taxpayer holds dividends in several countries the same year.`,
-      `**The tax office is backlogged and processing outlasts the available window.** Manual processing typically takes several weeks; on a file with a tight statute of limitations — Canada or Portugal, for instance, with only ${ca.sol.years} and ${pt.sol.years} years to act — a request sent too late no longer has time to land before the foreign claim right expires. See [our statute-of-limitations ranking by country](${articleHref("en", SOL_RANKING_SLUG.en)}).`,
-      `**An electronic signature gets rejected by the foreign administration.** Some countries in our panel — Switzerland in particular since moving to online filing — accept dematerialised submission, but others still require a wet-ink original: sending a scan where an original is required forfeits the filing, and the rejection isn't always clearly flagged back.`,
+      `**The tax office is backlogged and processing outlasts the available window.** Manual processing typically takes several weeks; on a file with a tight statute of limitations, Canada or Portugal, for instance, with only ${ca.sol.years} and ${pt.sol.years} years to act, a request sent too late no longer has time to land before the foreign claim right expires. See [our statute-of-limitations ranking by country](${articleHref("en", SOL_RANKING_SLUG.en)}).`,
+      `**An electronic signature gets rejected by the foreign administration.** Some countries in our panel, Switzerland in particular since moving to online filing, accept dematerialised submission, but others still require a wet-ink original: sending a scan where an original is required forfeits the filing, and the rejection isn't always clearly flagged back.`,
       `**One form per country per year piles up unanticipated.** A portfolio spanning ${ch.name.en}, Germany and Canada in the same year requires three separate requests to the same tax office: without bundling them into one pass, each follow-up restarts the whole circuit.`,
     ],
   },
@@ -167,7 +167,7 @@ const enContent: ArticleBlock[] = [
       },
       {
         question: `What happens if my form is rejected by the foreign administration?`,
-        answer: `The rejection generally states the reason (wrong year, missing form, non-compliant signature): correcting and refiling remains possible as long as the source country's statute of limitations hasn't been reached — which is why it pays not to wait until the last stretch to start the process.`,
+        answer: `The rejection generally states the reason (wrong year, missing form, non-compliant signature): correcting and refiling remains possible as long as the source country's statute of limitations hasn't been reached, which is why it pays not to wait until the last stretch to start the process.`,
       },
     ],
   },

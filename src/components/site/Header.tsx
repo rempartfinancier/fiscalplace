@@ -160,6 +160,7 @@ export function Header({ locale, altHref }: { locale: Locale; altHref: string })
     { key: "services", label: t.nav.services },
     { key: "pricing", label: t.nav.pricing },
     { key: "countries", label: t.nav.countries },
+    { key: "contact", label: t.nav.contact },
   ];
   const otherLocale = locale === "fr" ? "EN" : "FR";
   return (

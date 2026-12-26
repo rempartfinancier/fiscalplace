@@ -192,7 +192,7 @@ const copy: Localized<W8Copy> = {
     pitfalls: {
       kicker: "Transparence",
       title: "Ce qui peut coincer",
-      lede: "Le W-8BEN est simple en apparence. Voici les quatre pièges que nous voyons le plus souvent — et ce que nous y faisons.",
+      lede: "Quatre erreurs reviennent sur les W-8BEN, et voici ce que nous faisons pour chacune :",
       items: [
         {
           title: "L'expiration silencieuse",
@@ -338,7 +338,7 @@ const copy: Localized<W8Copy> = {
     pitfalls: {
       kicker: "Straight talk",
       title: "What can go wrong",
-      lede: "The W-8BEN looks simple. Here are the four traps we see most often — and what we do about them.",
+      lede: "Four mistakes recur on W-8BEN forms, and this is what we do about each:",
       items: [
         {
           title: "The silent expiry",

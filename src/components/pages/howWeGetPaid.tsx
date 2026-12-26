@@ -101,11 +101,11 @@ const copy: Localized<PaidCopy> = {
     hero: {
       kicker: "Transparence · notre rémunération",
       h1: "Comment nous sommes payés, exactement.",
-      sub: "La plupart des prestataires du secteur ne publient ni leurs taux, ni le moment où ils facturent, ni ce qu'ils touchent des intermédiaires. Voici la page que nous aurions aimé trouver chez eux — appliquée à nous-mêmes, zone d'ombre par zone d'ombre.",
+      sub: "La plupart des prestataires du secteur ne publient ni leurs taux, ni le moment où ils facturent, ni ce qu'ils touchent des intermédiaires. Cette page indique nos taux, le moment où nous facturons et ce que nous percevons des intermédiaires.",
     },
     success: {
       kicker: "Le principe",
-      title: "Payés au succès. Sinon, pas payés.",
+      title: "Une commission uniquement au succès.",
       lede: "Notre commission n'existe que si de l'argent revient effectivement sur votre compte. Elle est dégressive et marginale par tranche, comme le barème de l'impôt sur le revenu : chaque tranche du montant récupéré est facturée à son propre taux.",
       caption: "Barème de la commission au succès, par tranche du montant récupéré",
       colTier: "Tranche du montant récupéré",
@@ -122,11 +122,11 @@ const copy: Localized<PaidCopy> = {
     chronology: {
       kicker: "Qui paie quoi, quand",
       title: "La chronologie complète d'une facture FiscalPlace.",
-      lede: "Un seul événement déclenche une facture : l'arrivée effective du remboursement. Tout ce qui précède est gratuit — voici le déroulé, étape par étape.",
+      lede: "Un seul événement déclenche une facture : l'arrivée effective du remboursement. Tout ce qui précède est gratuit, étape par étape :",
       steps: [
         {
           title: "À l'ouverture du dossier",
-          body: "Diagnostic, estimation du trop-perçu, vérification des délais de prescription : gratuit, sans engagement, sans carte bancaire. Si le dossier ne vaut pas le coup, c'est ici qu'on vous le dit.",
+          body: "Diagnostic, estimation du trop-perçu, vérification des délais de prescription : gratuit, sans engagement, sans carte bancaire. Si le dossier n'en vaut pas la peine, le diagnostic gratuit vous le dit avant tout paiement.",
         },
         {
           title: "Pendant toute l'instruction",
@@ -157,7 +157,7 @@ const copy: Localized<PaidCopy> = {
     },
     flow: {
       kicker: "Le circuit de l'argent",
-      title: "Où atterrit le remboursement, honnêtement.",
+      title: "Sur quel compte arrive le remboursement.",
       lede: "Cela dépend du pays : chaque administration a son propre circuit de paiement. Deux cas existent, et vous suivez l'un comme l'autre pas à pas dans votre espace.",
       direct: {
         badge: "Cas 1",
@@ -181,7 +181,7 @@ const copy: Localized<PaidCopy> = {
     conflicts: {
       kicker: "Conflits d'intérêts",
       title: "Nos conflits d'intérêts, assumés et contrés.",
-      lede: "Tout modèle de rémunération crée des incitations, y compris le nôtre. Voici les nôtres, et ce qui les contrebalance — jugez sur pièces.",
+      lede: "Notre rémunération au pourcentage nous incite à déposer les dossiers qui aboutissent. Ce qui limite ce biais, ce sont la commission plancher et le refus des dossiers perdus d'avance.",
       conflictLabel: "Le conflit",
       counterLabel: "Le contre-poids",
       ruleLabel: "Notre règle",
@@ -189,7 +189,7 @@ const copy: Localized<PaidCopy> = {
         conflict:
           "Payés au succès, nous serions tentés de ne traiter que les gros dossiers et de laisser les petits de côté.",
         counter: (floor) =>
-          `Notre chaîne automatisée abaisse le coût de traitement de chaque dossier, et la commission plancher de ${floor} rend les petits dossiers viables. Et quand un dépôt ne vaut vraiment pas le coup, le diagnostic gratuit et le simulateur vous le disent — plutôt que de vous facturer pour rien.`,
+          `Notre chaîne automatisée abaisse le coût de traitement de chaque dossier, et la commission plancher de ${floor} rend les petits dossiers viables. Quand un dépôt n'en vaut pas la peine, le diagnostic gratuit et le simulateur vous le disent, sans facturation.`,
       },
       fastFiling: {
         conflict:
@@ -224,10 +224,10 @@ const copy: Localized<PaidCopy> = {
         },
         {
           question: `Pourquoi une commission plancher de ${floor} ?`,
-          answer: `Parce qu'un dossier abouti, même minuscule, a un coût incompressible : contrôles, dépôt, suivi, reversement. Conséquence honnête : sous environ ${small} de trop-perçu, le plancher absorberait l'essentiel de votre gain — nous vous conseillons alors d'attendre et de regrouper plusieurs années de dividendes. Le simulateur fait ce calcul pour vous, gratuitement.`,
+          answer: `Parce qu'un dossier abouti, même minuscule, a un coût incompressible : contrôles, dépôt, suivi, reversement. En pratique, sous environ ${small} de trop-perçu, le plancher absorberait l'essentiel de votre gain — nous vous conseillons alors d'attendre et de regrouper plusieurs années de dividendes. Le simulateur fait ce calcul pour vous, gratuitement.`,
         },
         {
-          question: "Le taux baisse-t-il vraiment quand le montant augmente ?",
+          question: "Le taux baisse-t-il quand le montant augmente ?",
           answer: `Oui, mécaniquement : la grille est marginale par tranche, donc chaque euro supplémentaire récupéré est facturé au taux de sa tranche, de plus en plus bas. Le taux effectif global diminue à mesure que le montant grandit, et la commission est de toute façon plafonnée à ${cap} par dossier.`,
         },
       ],
@@ -244,11 +244,11 @@ const copy: Localized<PaidCopy> = {
     hero: {
       kicker: "Transparency · our remuneration",
       h1: "How we get paid, exactly.",
-      sub: "Most providers in this industry publish neither their rates, nor when they invoice, nor what they receive from intermediaries. This is the page we wish we had found on their sites — applied to ourselves, grey area by grey area.",
+      sub: "Most providers in this industry publish neither their rates, nor when they invoice, nor what they receive from intermediaries. This page states our rates, when we invoice and what we receive from intermediaries.",
     },
     success: {
       kicker: "The principle",
-      title: "Paid on success. Otherwise, not paid.",
+      title: "A fee on success only.",
       lede: "Our fee only exists if money actually lands back on your account. It is degressive and marginal by tranche, like income-tax brackets: each slice of the recovered amount is charged at its own rate.",
       caption: "Success-fee schedule, by slice of the recovered amount",
       colTier: "Slice of the recovered amount",
@@ -300,7 +300,7 @@ const copy: Localized<PaidCopy> = {
     },
     flow: {
       kicker: "The money flow",
-      title: "Where the refund lands, honestly.",
+      title: "Which account the refund lands on.",
       lede: "It depends on the country: each administration has its own payment circuit. Two cases exist, and you follow either one step by step in your account.",
       direct: {
         badge: "Case 1",
@@ -324,7 +324,7 @@ const copy: Localized<PaidCopy> = {
     conflicts: {
       kicker: "Conflicts of interest",
       title: "Our conflicts of interest, owned and countered.",
-      lede: "Every remuneration model creates incentives — ours included. Here they are, together with what counterbalances them. Judge for yourself.",
+      lede: "Our percentage-based fee gives us an incentive to file the claims that succeed. What limits that bias is the minimum fee and our refusal of claims lost in advance.",
       conflictLabel: "The conflict",
       counterLabel: "The counterweight",
       ruleLabel: "Our rule",
@@ -332,7 +332,7 @@ const copy: Localized<PaidCopy> = {
         conflict:
           "Paid on success, we would be tempted to handle only large claims and leave the small ones aside.",
         counter: (floor) =>
-          `Our automated pipeline lowers the processing cost of every claim, and the ${floor} minimum fee makes small claims viable. And when filing genuinely is not worth it, the free diagnostic and the simulator tell you so — rather than billing you for nothing.`,
+          `Our automated pipeline lowers the processing cost of every claim, and the ${floor} minimum fee makes small claims viable. When filing is not worth it, the free diagnostic and the simulator tell you so, without any billing.`,
       },
       fastFiling: {
         conflict:
@@ -367,7 +367,7 @@ const copy: Localized<PaidCopy> = {
         },
         {
           question: `Why a ${floor} minimum fee?`,
-          answer: `Because a successful claim, however tiny, has an incompressible cost: checks, filing, follow-up, payout. The honest consequence: below roughly ${small} of over-withholding, the minimum would absorb most of your gain — we then advise you to wait and pool several years of dividends. The simulator runs that calculation for you, free.`,
+          answer: `Because a successful claim, however tiny, has an incompressible cost: checks, filing, follow-up, payout. In practice, below roughly ${small} of over-withholding, the minimum would absorb most of your gain — we then advise you to wait and pool several years of dividends. The simulator runs that calculation for you, free.`,
         },
         {
           question: "Does the rate really fall as the amount grows?",

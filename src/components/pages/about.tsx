@@ -52,9 +52,6 @@ interface AboutCopy {
     kicker: string;
     title: string;
     lede: string;
-    slots: string[];
-    emptyValue: string;
-    placeholder: string;
     facts: (countries: string, floor: string) => string;
   };
   company: {
@@ -84,8 +81,8 @@ const copy: Localized<AboutCopy> = {
     },
     angle: {
       kicker: "Notre angle",
-      title: "Trois choix qui nous distinguent — et nous engagent.",
-      lede: "La récupération de retenue à la source existe depuis des décennies. Ce qui n'existait pas, c'est une version construite pour vous.",
+      title: "Trois choix qui nous distinguent et nous engagent.",
+      lede: "La récupération de retenue à la source existe depuis des décennies ; FiscalPlace en propose une version conçue pour l'investisseur particulier.",
       direct: {
         title: "En direct pour l'investisseur",
         body: "L'industrie du recouvrement travaille pour les banques dépositaires et les fonds ; le particulier n'y est qu'une ligne dans le fichier d'un intermédiaire. Nous avons choisi l'autre camp : un mandat signé directement entre vous et nous, un espace où vous voyez chaque dossier, et personne entre les deux.",
@@ -93,11 +90,11 @@ const copy: Localized<AboutCopy> = {
       small: {
         title: "Les petits dossiers sont les bienvenus",
         body: (floor) =>
-          `« Dossier trop petit » est la réponse standard du secteur sous plusieurs milliers d'euros. Notre chaîne de traitement automatisée rend viables les dossiers de quelques centaines d'euros, avec une commission plancher de ${floor} facturée uniquement au succès — et quand un dépôt ne vaut vraiment pas le coup, notre diagnostic gratuit vous le dit.`,
+          `« Dossier trop petit » est la réponse standard du secteur sous plusieurs milliers d'euros. Notre chaîne de traitement automatisée rend viables les dossiers de quelques centaines d'euros, avec une commission plancher de ${floor} facturée uniquement au succès. Quand un dépôt n'en vaut pas la peine, notre diagnostic gratuit vous le dit.`,
       },
       radical: {
         title: "Transparence radicale",
-        body: "Nos tarifs sont publics jusqu'au dernier euro, notre modèle de rémunération est documenté page par page, et nous écrivons noir sur blanc ce qui peut mal tourner : rejets, prescriptions, administrations qui répondent en douze mois. Vous pouvez tout vérifier avant de nous confier quoi que ce soit :",
+        body: "Nos tarifs sont publiés sur la page Tarifs avec des exemples chiffrés, notre modèle de rémunération est détaillé sur une page dédiée, et nous décrivons ce qui peut mal tourner : rejets, prescriptions, administrations qui répondent en douze mois. Vous pouvez tout vérifier avant de nous confier quoi que ce soit :",
         pricingLink: "Les tarifs, du premier au dernier euro",
         paidLink: "Comment nous sommes payés",
         problemsLink: "Ce qui peut mal tourner, et comment on le traite",
@@ -105,7 +102,7 @@ const copy: Localized<AboutCopy> = {
     },
     team: {
       kicker: "L'équipe",
-      title: "On vous montre qui nous sommes.",
+      title: "Ce que nous publions : tarifs, forme juridique, siège.",
       lede: "Vous nous confiez des mandats fiscaux, des relevés de courtage et des remboursements en transit : cela ne se fait pas avec un logo anonyme. Cette section présentera les personnes réelles qui traitent vos dossiers — leurs visages, leurs parcours, leurs responsabilités.",
       photoPlaceholder: "[PHOTO]",
       members: [
@@ -126,33 +123,28 @@ const copy: Localized<AboutCopy> = {
     },
     figures: {
       kicker: "Nos chiffres",
-      title: "Les compteurs sont à zéro — et nous préférons vous le dire.",
-      lede: "Beaucoup de sites affichent des « millions récupérés » invérifiables. Nous publierons ici nos chiffres réels — dossiers soldés, montants récupérés, délais constatés — dès que les premiers dossiers seront terminés, et pas avant.",
-      slots: [
-        "Trop-perçu récupéré pour nos clients",
-        "Dossiers soldés",
-        "Délai médian constaté",
-      ],
-      emptyValue: "—",
-      placeholder: "[CHIFFRES DE LANCEMENT À PUBLIER APRÈS LES PREMIERS DOSSIERS]",
+      title: "Ce que vous pouvez vérifier dès aujourd'hui.",
+      lede: "Nous publierons ici nos chiffres réels — dossiers soldés, montants récupérés, délais constatés — lorsque les premiers dossiers seront terminés.",
       facts: (countries, floor) =>
         `Ce qui est déjà vérifiable aujourd'hui : ${countries} fiches pays documentées et datées, un barème public du premier au dernier euro, et une commission plancher de ${floor} facturée uniquement au succès.`,
     },
     company: {
       kicker: "L'entreprise",
-      title: "Qui vous avez en face, juridiquement.",
-      lede: "Les informations d'immatriculation seront complétées avant l'ouverture commerciale — nous ne publions pas de données juridiques provisoires.",
+      title: "Les informations légales de l'éditeur.",
+      lede: "FiscalPlace est un site édité par EXP Capital. Les informations d'immatriculation ci-dessous sont celles des mentions légales.",
       rows: [
-        { label: "Forme juridique", value: "[FORME JURIDIQUE À COMPLÉTER]" },
-        { label: "SIREN", value: "[SIREN À COMPLÉTER]" },
-        { label: "Siège social", value: "[SIÈGE SOCIAL À COMPLÉTER]" },
+        { label: "Dénomination sociale", value: "EXP Capital" },
+        { label: "Forme juridique", value: "SASU" },
+        { label: "Immatriculation", value: "RCS Versailles n° 987 986 247" },
+        { label: "Siège social", value: "25 bis rue de la Côte, 78220 Viroflay" },
+        { label: "ORIAS", value: "N° 25005915 (www.orias.fr)" },
       ],
-      note: "Ces informations figureront aussi, en version complète, dans les mentions légales.",
+      note: "La version complète figure dans les mentions légales.",
       legalLink: "Consulter les mentions légales",
     },
     finalCta: {
       title: "Vérifiez-nous avant de nous confier quoi que ce soit.",
-      lede: "Lisez nos ressources — prix, échecs, comparaisons honnêtes —, testez le simulateur, puis écrivez-nous : un humain vous répond.",
+      lede: "Lisez nos ressources (prix, échecs, comparaisons chiffrées), testez le simulateur, puis écrivez-nous : l'équipe FiscalPlace vous répond.",
       resourcesLink: "Parcourir les ressources",
     },
   },
@@ -167,8 +159,8 @@ const copy: Localized<AboutCopy> = {
     },
     angle: {
       kicker: "Our angle",
-      title: "Three choices that set us apart — and hold us to account.",
-      lede: "Withholding-tax recovery has existed for decades. What did not exist is a version built for you.",
+      title: "Three choices that set us apart and hold us to account.",
+      lede: "Withholding-tax recovery has existed for decades; FiscalPlace offers a version designed for the individual investor.",
       direct: {
         title: "Directly for the investor",
         body: "The recovery industry works for custodian banks and funds; the individual is a row in an intermediary's file. We picked the other side: a mandate signed directly between you and us, an account where you see every claim, and nobody in between.",
@@ -176,11 +168,11 @@ const copy: Localized<AboutCopy> = {
       small: {
         title: "Small claims are welcome",
         body: (floor) =>
-          `“Too small to bother” is the industry's standard answer below several thousand euros. Our automated pipeline makes claims of a few hundred euros viable, with a ${floor} minimum fee charged only on success — and when filing genuinely is not worth it, our free diagnostic tells you so.`,
+          `“Too small to bother” is the industry's standard answer below several thousand euros. Our automated pipeline makes claims of a few hundred euros viable, with a ${floor} minimum fee charged only on success. When filing is not worth it, our free diagnostic tells you so.`,
       },
       radical: {
         title: "Radical transparency",
-        body: "Our pricing is public down to the last euro, our revenue model is documented page by page, and we spell out what can go wrong: rejections, expired deadlines, administrations that take twelve months to answer. You can check everything before entrusting us with anything:",
+        body: "Our pricing is published on the Pricing page with worked examples, our revenue model has its own page, and we describe what can go wrong: rejections, expired deadlines, administrations that take twelve months to answer. You can check everything before entrusting us with anything:",
         pricingLink: "Pricing, from the first euro to the last",
         paidLink: "How we get paid",
         problemsLink: "What can go wrong, and how we handle it",
@@ -188,7 +180,7 @@ const copy: Localized<AboutCopy> = {
     },
     team: {
       kicker: "The team",
-      title: "We show you who we are.",
+      title: "What we publish: pricing, legal form, registered office.",
       lede: "You entrust us with tax mandates, brokerage statements and refunds in transit: that does not happen with an anonymous logo. This section will introduce the real people handling your claims — their faces, their backgrounds, their responsibilities.",
       photoPlaceholder: "[PHOTO]",
       members: [
@@ -209,33 +201,28 @@ const copy: Localized<AboutCopy> = {
     },
     figures: {
       kicker: "Our numbers",
-      title: "The counters read zero — and we would rather tell you.",
-      lede: "Many sites display unverifiable “millions recovered”. We will publish our real figures here — claims settled, amounts recovered, observed processing times — once the first claims are complete, and not before.",
-      slots: [
-        "Over-withholding recovered for clients",
-        "Claims settled",
-        "Median observed processing time",
-      ],
-      emptyValue: "—",
-      placeholder: "[LAUNCH FIGURES TO BE PUBLISHED AFTER THE FIRST CLAIMS]",
+      title: "What you can check today.",
+      lede: "We will publish our real figures here — claims settled, amounts recovered, observed processing times — once the first claims are complete.",
       facts: (countries, floor) =>
         `What is already verifiable today: ${countries} documented, dated country guides, a fee schedule public down to the last euro, and a ${floor} minimum fee charged only on success.`,
     },
     company: {
       kicker: "The company",
-      title: "Who you are dealing with, legally.",
-      lede: "Registration details will be completed before commercial launch — we do not publish provisional legal data.",
+      title: "The publisher's legal information.",
+      lede: "FiscalPlace is published by EXP Capital. The registration details below are those of the legal notice.",
       rows: [
-        { label: "Legal form", value: "[LEGAL FORM TO BE COMPLETED]" },
-        { label: "SIREN", value: "[SIREN TO BE COMPLETED]" },
-        { label: "Registered office", value: "[REGISTERED OFFICE TO BE COMPLETED]" },
+        { label: "Company name", value: "EXP Capital" },
+        { label: "Legal form", value: "SASU" },
+        { label: "Registration", value: "Versailles RCS no. 987 986 247" },
+        { label: "Registered office", value: "25 bis rue de la Côte, 78220 Viroflay, France" },
+        { label: "ORIAS", value: "No. 25005915 (www.orias.fr)" },
       ],
-      note: "This information will also appear, in full, in the legal notice.",
+      note: "The full version is in the legal notice.",
       legalLink: "Read the legal notice",
     },
     finalCta: {
       title: "Check up on us before entrusting us with anything.",
-      lede: "Read our resources — costs, failures, honest comparisons —, try the simulator, then write to us: a human answers.",
+      lede: "Read our resources (costs, failures, comparisons with figures), try the simulator, then write to us: the FiscalPlace team answers.",
       resourcesLink: "Browse the resources",
     },
   },
@@ -379,31 +366,14 @@ export default function Page({ locale }: { locale: Locale }) {
             title={t.figures.title}
             lede={t.figures.lede}
           />
-          <Card className="mt-8 p-6">
-            <div className="grid gap-6 sm:grid-cols-3">
-              {t.figures.slots.map((label) => (
-                <div key={label}>
-                  <p className="font-mono text-2xl font-medium text-mine">
-                    {t.figures.emptyValue}
-                  </p>
-                  <p className="mt-1 text-sm text-mine">{label}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-6 rounded-[4px] bg-tint-gold px-3 py-2.5">
-              <p className="font-mono text-[13px] leading-relaxed text-gold-ink">
-                {t.figures.placeholder}
-              </p>
-            </div>
-          </Card>
-          <p className="mt-5 max-w-[75ch] text-[15px] leading-relaxed text-mine">
+          <p className="mt-6 max-w-[75ch] text-[15px] leading-relaxed text-mine">
             {t.figures.facts(String(COUNTRIES.length), floor)}
           </p>
         </Container>
       </section>
 
       {/* ---------------------------------------------------------- */}
-      {/* THE COMPANY — clean legal placeholders                      */}
+      {/* THE COMPANY — from the legal notice                          */}
       {/* ---------------------------------------------------------- */}
       <section>
         <Container className="py-14 sm:py-16">
@@ -422,7 +392,7 @@ export default function Page({ locale }: { locale: Locale }) {
                   <dt className="font-mono text-xs font-medium uppercase tracking-wide text-mine">
                     {row.label}
                   </dt>
-                  <dd className="font-mono text-[13px] leading-relaxed text-gold-ink">
+                  <dd className="font-mono text-[13px] leading-relaxed text-ink">
                     {row.value}
                   </dd>
                 </div>

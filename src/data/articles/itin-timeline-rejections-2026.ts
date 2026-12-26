@@ -411,7 +411,7 @@ const frContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `Le message du tableau est brutal : ce n'est pas le prix du dossier qui compte, c'est le mois de départ. Un rejet unique coûte ${eur(LOSS_ONE_REJECT_NOW, "fr")} si l'on part aujourd'hui, et ${eur(LOSS_ONE_REJECT_LATE, "fr")} cumulés avec un départ le 1er mars, soit plus de ${Math.floor(LOSS_ONE_REJECT_LATE / ITIN_FEE)} fois le prix de l'ITIN. En visant la totalité du trop-perçu ouvert, notre commission serait de ${eur(FEE_FULL, "fr")} (${eur(FEE_FULL_AFTER_ITIN, "fr")} une fois les ${eur(ITIN_FEE, "fr")} de l'ITIN déduits), pour ${eur(openRefund - FEE_FULL, "fr")} nets. Chaque trimestre qui s'échappe retire environ ${eur(REFUND_PER_PAYMENT, "fr")} bruts. Le [vrai coût de ne rien faire](${articleHref("fr", TRUE_COST_SLUG.fr)}) détaille ce mécanisme sur d'autres pays.`,
+    text: `Dans ce tableau, le mois de départ pèse plus lourd que le prix du dossier. Un rejet unique coûte ${eur(LOSS_ONE_REJECT_NOW, "fr")} si l'on part aujourd'hui, et ${eur(LOSS_ONE_REJECT_LATE, "fr")} cumulés avec un départ le 1er mars, soit plus de ${Math.floor(LOSS_ONE_REJECT_LATE / ITIN_FEE)} fois le prix de l'ITIN. En visant la totalité du trop-perçu ouvert, notre commission serait de ${eur(FEE_FULL, "fr")} (${eur(FEE_FULL_AFTER_ITIN, "fr")} une fois les ${eur(ITIN_FEE, "fr")} de l'ITIN déduits), pour ${eur(openRefund - FEE_FULL, "fr")} nets. Chaque trimestre qui s'échappe retire environ ${eur(REFUND_PER_PAYMENT, "fr")} bruts. Le [vrai coût de ne rien faire](${articleHref("fr", TRUE_COST_SLUG.fr)}) détaille ce mécanisme sur d'autres pays.`,
   },
   {
     type: "callout",
@@ -424,7 +424,7 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `Quels sont les motifs de rejet les plus fréquents d'un W-7 ?` },
   {
     type: "p",
-    text: `L'IRS ne publie pas de statistiques de rejet par motif, et nous n'en inventerons pas. Les instructions du W-7 listent en revanche, ici et là, des causes précises de refus ou de retard. Voici celles que nous avons relevées, avec leur source et le moyen de les éviter. Aucun ordre de fréquence n'est sous-entendu.`,
+    text: `L'IRS ne publie pas de statistiques de rejet par motif, et nous n'en inventerons pas. Les instructions du W-7 listent en revanche, ici et là, des causes précises de refus ou de retard. Nous avons relevé celles-ci, avec leur source et le moyen de les éviter. Aucun ordre de fréquence n'est sous-entendu.`,
   },
   {
     type: "table",
@@ -528,7 +528,7 @@ const frContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `La conclusion pratique est contre-intuitive : sur ces dossiers, la meilleure assurance n'est pas un prestataire moins cher, c'est un envoi plus tôt et une relecture plus stricte. Demandez à tout prestataire, nous compris, ce qu'il fait des honoraires en cas de rejet, qui prépare la correction, et dans quel délai. Chez nous, le diagnostic gratuit calcule vos échéances avant toute commande, et le dossier est relu avant l'envoi. Nous ne pouvons pas, en revanche, promettre l'acceptation : la décision est celle de l'IRS.`,
+    text: `La conclusion pratique est contre-intuitive : sur ces dossiers, la meilleure assurance est un envoi plus tôt et une relecture plus stricte ; un prestataire moins cher n'y change pas grand-chose. Demandez à tout prestataire, nous compris, ce qu'il fait des honoraires en cas de rejet, qui prépare la correction, et dans quel délai. Chez nous, le diagnostic gratuit calcule vos échéances avant toute commande, et le dossier est relu avant l'envoi. Nous ne pouvons pas, en revanche, promettre l'acceptation : la décision est celle de l'IRS.`,
   },
 
   /* ------------------------------------------------------------------ */
@@ -969,7 +969,7 @@ const enContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `The practical conclusion is counter-intuitive: on these files the best insurance is not a cheaper provider, it is posting sooner and proofreading harder. Ask any provider, us included, what happens to its fee on a rejection, who prepares the correction, and how fast. With us, the free check calculates your deadlines before any order, and the file is proofread before posting. We cannot, however, promise acceptance: the decision is the IRS's.`,
+    text: `The practical conclusion is counter-intuitive: on these files the best insurance is posting sooner and proofreading harder; a cheaper provider changes little. Ask any provider, us included, what happens to its fee on a rejection, who prepares the correction, and how fast. With us, the free check calculates your deadlines before any order, and the file is proofread before posting. We cannot, however, promise acceptance: the decision is the IRS's.`,
   },
 
   /* ------------------------------------------------------------------ */

@@ -8,10 +8,11 @@ import {
   SectionHeading,
 } from "@/components/ui/primitives";
 import { ContactForm } from "@/components/site/ContactForm";
+import { CalWidget } from "@/components/site/CalWidget";
 
 /**
- * CONTACT — honest reply promise (2 business days), mocked form, no invented
- * phone number or address (conventions §5), and Sheridan-style assignment
+ * CONTACT — honest reply promise (2 business days), form relayed through
+ * /api/lead, Cal.com booking, and Sheridan-style assignment
  * selling: three readings that make the conversation more useful.
  */
 
@@ -38,6 +39,7 @@ interface ContactCopy {
     lede: string;
     cards: { key: RouteKey; title: string; body: string; linkLabel: string }[];
   };
+  booking: { title: string; lede: string };
   selfService: {
     title: string;
     body: string;
@@ -52,7 +54,7 @@ const copy: Localized<ContactCopy> = {
       "Écrivez-nous : question sur un dossier, partenariat CGP, presse. Réponse utile sous 2 jours ouvrés, pas d'accusé de réception automatique — et pas de séquence commerciale derrière.",
     kicker: "Contact",
     h1: "Écrivez-nous : une vraie réponse sous 2 jours ouvrés",
-    lede: "Votre message arrive à l'équipe qui traite les dossiers — pas dans un logiciel de relance commerciale. Nous répondons sous 2 jours ouvrés, avec une réponse utile ; et si votre question dépasse notre périmètre, nous vous le dirons aussi.",
+    lede: "Votre message arrive à l'équipe qui traite les dossiers, pas dans un logiciel de relance commerciale. Nous répondons sous 2 jours ouvrés ; si votre question dépasse notre périmètre, nous vous le disons.",
     channels: {
       email: {
         title: "Par email",
@@ -61,7 +63,7 @@ const copy: Localized<ContactCopy> = {
       mail: {
         title: "Par courrier",
         body: "Pour les documents qui l'exigent uniquement : rien ne circule plus vite ni plus sûrement que l'espace client.",
-        placeholder: "[ADRESSE DU SIÈGE À COMPLÉTER]",
+        placeholder: "EXP Capital, 25 bis rue de la Côte, 78220 Viroflay",
       },
       phone: {
         title: "Par téléphone",
@@ -71,12 +73,12 @@ const copy: Localized<ContactCopy> = {
     },
     scope: {
       title: "Ce que ce formulaire ne fait pas",
-      body: "Il n'ouvre pas de dossier (les comptes réels ouvrent à la mise en production) et ne doit pas transporter de documents sensibles : quand un dossier s'ouvre, tout passe par l'espace client chiffré.",
+      body: "Il n'ouvre pas de dossier : chaque dossier est ouvert à la main, après un premier échange. Il ne doit pas transporter de documents sensibles : quand un dossier s'ouvre, tout passe par l'espace client chiffré.",
     },
     readings: {
       kicker: "Avant l'échange",
       title: "Trois lectures qui rendront la conversation plus utile",
-      lede: "La plupart des premières questions trouvent déjà leur réponse dans ces pages. Les lire avant d'écrire, c'est souvent gagner un aller-retour — et arriver à l'échange avec les bonnes questions.",
+      lede: "La plupart des premières questions trouvent déjà leur réponse dans ces pages. Les lire avant d'écrire évite souvent un échange de messages.",
       cards: [
         {
           key: "pricing",
@@ -92,11 +94,15 @@ const copy: Localized<ContactCopy> = {
         },
         {
           key: "comparison",
-          title: "Le comparatif honnête",
+          title: "Comparatif : faire seul, courtier ou FiscalPlace",
           body: "FiscalPlace face au faire soi-même, au courtier et à ne rien faire — y compris les cas où nous ne sommes pas la bonne option.",
           linkLabel: "Lire le comparatif",
         },
       ],
+    },
+    booking: {
+      title: "Vous préférez en parler ?",
+      lede: "Réservez un échange visio de 30 minutes avec l'équipe FiscalPlace. Choisissez le créneau qui vous convient.",
     },
     selfService: {
       title: "Et si votre question est « combien ? »",
@@ -110,7 +116,7 @@ const copy: Localized<ContactCopy> = {
       "Write to us: a claim question, a wealth-manager partnership, press. A useful reply within 2 business days, no automated acknowledgement — and no sales sequence behind it.",
     kicker: "Contact",
     h1: "Write to us: a real answer within 2 business days",
-    lede: "Your message reaches the team that handles the claims — not a sales-automation tool. We reply within 2 business days with a useful answer; and if your question is outside our scope, we will say that too.",
+    lede: "Your message reaches the team that handles the claims, not a sales-automation tool. We reply within 2 business days; if your question is outside our scope, we tell you.",
     channels: {
       email: {
         title: "By email",
@@ -119,7 +125,7 @@ const copy: Localized<ContactCopy> = {
       mail: {
         title: "By post",
         body: "Only for documents that require it: nothing travels faster or more safely than the client area.",
-        placeholder: "[REGISTERED OFFICE ADDRESS TO BE COMPLETED]",
+        placeholder: "EXP Capital, 25 bis rue de la Côte, 78220 Viroflay, France",
       },
       phone: {
         title: "By phone",
@@ -129,12 +135,12 @@ const copy: Localized<ContactCopy> = {
     },
     scope: {
       title: "What this form does not do",
-      body: "It does not open a claim (real accounts open at go-live) and it should not carry sensitive documents: once a claim opens, everything goes through the encrypted client area.",
+      body: "It does not open a claim: every claim is opened by hand, after a first conversation. It should not carry sensitive documents: once a claim opens, everything goes through the encrypted client area.",
     },
     readings: {
       kicker: "Before we talk",
       title: "Three readings that will make the conversation more useful",
-      lede: "Most first questions are already answered on these pages. Reading them before writing often saves a round-trip — and gets you to the conversation with the right questions.",
+      lede: "Most first questions are already answered on these pages. Reading them before writing often saves an exchange of messages.",
       cards: [
         {
           key: "pricing",
@@ -150,11 +156,15 @@ const copy: Localized<ContactCopy> = {
         },
         {
           key: "comparison",
-          title: "The honest comparison",
+          title: "Comparison: DIY, broker or FiscalPlace",
           body: "FiscalPlace against doing it yourself, going through your broker, and doing nothing — including the cases where we are not the right option.",
           linkLabel: "Read the comparison",
         },
       ],
+    },
+    booking: {
+      title: "Prefer to talk it through?",
+      lede: "Book a 30-minute video call with the FiscalPlace team and pick the slot that suits you.",
     },
     selfService: {
       title: "And if your question is “how much?”",
@@ -245,6 +255,15 @@ export default function Page({ locale }: { locale: Locale }) {
                 <p className="mt-2 text-[15px] leading-relaxed text-mine">{t.scope.body}</p>
               </div>
             </div>
+          </div>
+        </Container>
+      </section>
+
+      <section>
+        <Container className="py-14 sm:py-16">
+          <SectionHeading title={t.booking.title} lede={t.booking.lede} />
+          <div className="mt-6">
+            <CalWidget locale={locale} containerId="cal-contact" minHeight={720} />
           </div>
         </Container>
       </section>

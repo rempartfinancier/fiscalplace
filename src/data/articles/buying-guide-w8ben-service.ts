@@ -337,7 +337,7 @@ const frContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `La lecture honnête de ce tableau est la suivante. Pour un particulier, le forfait n'est pas moins cher que le faire seul : avec ces hypothèses, il coûte même un peu plus. Ce que vous achetez, c'est la vérification et le suivi, pas une économie. Pour une entité, le rapport s'inverse, parce que le temps d'apprentissage du W-8BEN-E est long et que le risque d'erreur de classification est réel. Dans tous les cas, le coût à comparer n'est pas le prix du formulaire : c'est ce prix rapporté à l'écart de retenue qu'un formulaire mal rempli ou expiré laisse courir, soit ${usd(1_000 * gapRate, "fr")} par an pour ${usd(1_000, "fr")} de dividendes bruts.`,
+    text: `Ce tableau se lit ainsi. Pour un particulier, le forfait n'est pas moins cher que le faire seul : avec ces hypothèses, il coûte même un peu plus. Ce que vous achetez, c'est la vérification et le suivi, pas une économie. Pour une entité, le rapport s'inverse, parce que le temps d'apprentissage du W-8BEN-E est long et que le risque d'erreur de classification est réel. Dans tous les cas, le coût à comparer n'est pas le prix du formulaire : c'est ce prix rapporté à l'écart de retenue qu'un formulaire mal rempli ou expiré laisse courir, soit ${usd(1_000 * gapRate, "fr")} par an pour ${usd(1_000, "fr")} de dividendes bruts.`,
   },
   {
     type: "ledger-example",
@@ -828,7 +828,7 @@ const enContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `The honest reading of this table is as follows. For an individual, the fixed fee is not cheaper than doing it alone: on these assumptions it even costs a little more. What you are buying is the check and the follow-up, not a saving. For an entity the balance tips the other way, because the W-8BEN-E takes a long time to learn and the risk of misclassification is real. In every case, the cost to weigh is not the price of the form. It is that price set against the withholding gap that a badly completed or expired form leaves running, which is ${usd(1_000 * gapRate, "en")} a year on ${usd(1_000, "en")} of gross dividends.`,
+    text: `The table reads as follows. For an individual, the fixed fee is not cheaper than doing it alone: on these assumptions it even costs a little more. What you are buying is the check and the follow-up, not a saving. For an entity the balance tips the other way, because the W-8BEN-E takes a long time to learn and the risk of misclassification is real. In every case, the cost to weigh is not the price of the form. It is that price set against the withholding gap that a badly completed or expired form leaves running, which is ${usd(1_000 * gapRate, "en")} a year on ${usd(1_000, "en")} of gross dividends.`,
   },
   {
     type: "ledger-example",
