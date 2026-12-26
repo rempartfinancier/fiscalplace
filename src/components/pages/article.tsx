@@ -10,6 +10,7 @@ import { QuestionBox } from "@/components/site/QuestionBox";
 import { Badge, ButtonLink, Card, Container, TrustLine } from "@/components/ui/primitives";
 import { LedgerEntry } from "@/components/ui/ledger";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
+import { LeadCaptureButton } from "@/components/site/LeadCaptureButton";
 
 /**
  * Article template — renders the typed blocks of @/data/articles/types.
@@ -23,8 +24,10 @@ const copy: Localized<{
   authorNote: string;
   relatedTitle: string;
   finalCta: { title: string; text: string };
+  askQuestion: string;
 }> = {
   fr: {
+    askQuestion: "Poser ma question",
     readingTime: (min) => `${min} min de lecture`,
     writtenBy: "Rédigé par",
     authorName: "L'équipe FiscalPlace",
@@ -37,6 +40,7 @@ const copy: Localized<{
     },
   },
   en: {
+    askQuestion: "Ask my question",
     readingTime: (min) => `${min} min read`,
     writtenBy: "Written by",
     authorName: "The FiscalPlace team",
@@ -303,6 +307,18 @@ export function ArticlePage({ locale, article }: { locale: Locale; article: Arti
     publisher: { "@type": "Organization", name: "FiscalPlace" },
   };
 
+  // Early CTA: the article's own first CTA block (chosen for its topic),
+  // otherwise the simulator, pre-filled when the article covers one country.
+  const simulatorHref =
+    relatedCountries.length === 1
+      ? `${href(locale, "simulator")}?country=${relatedCountries[0].id}`
+      : href(locale, "simulator");
+  const ownCta = article.content[locale].find((block) => block.type === "cta");
+  const early =
+    ownCta && ownCta.routeKey !== "simulator"
+      ? { href: href(locale, ownCta.routeKey), label: ownCta.label }
+      : { href: simulatorHref, label: common.cta.simulate };
+
   return (
     <div className="py-12 sm:py-16">
       <script
@@ -344,6 +360,12 @@ export function ArticlePage({ locale, article }: { locale: Locale; article: Arti
               <span aria-hidden="true"> · </span>
               {t.readingTime(article.readingMinutes)}
             </p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-2">
+              <ButtonLink href={early.href}>{early.label}</ButtonLink>
+              <LeadCaptureButton variant="ghost" serviceLabel={article.title[locale]}>
+                {t.askQuestion}
+              </LeadCaptureButton>
+            </div>
             <div className="mt-8 border-t border-rule" aria-hidden="true" />
           </header>
 
@@ -405,7 +427,12 @@ export function ArticlePage({ locale, article }: { locale: Locale; article: Arti
                   {t.finalCta.text}
                 </p>
                 <div className="mt-5 flex flex-col items-start gap-3">
-                  <ButtonLink href={href(locale, "simulator")}>{common.cta.simulate}</ButtonLink>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <ButtonLink href={simulatorHref}>{common.cta.simulate}</ButtonLink>
+                    <LeadCaptureButton variant="secondary" serviceLabel={article.title[locale]}>
+                      {t.askQuestion}
+                    </LeadCaptureButton>
+                  </div>
                   <TrustLine text={common.trustLine} />
                 </div>
               </Card>
