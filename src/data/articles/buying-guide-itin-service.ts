@@ -553,7 +553,7 @@ const frContent: ArticleBlock[] = [
   { type: "h3", text: `Détenir des ETF domiciliés en Irlande plutôt qu'aux États-Unis` },
   {
     type: "p",
-    text: `Un ETF irlandais qui détient des actions américaines subit la retenue américaine au niveau du fonds, à un taux fixé par la convention entre l'Irlande et les États-Unis. Vous n'avez alors aucune démarche américaine à accomplir. Ce n'est pas un conseil d'investissement : c'est une différence de traitement fiscal que nous détaillons dans notre comparatif [ETF domicilié en Irlande ou aux États-Unis](${articleHref("fr", ETF_DOMICILE_SLUG.fr)}), avec ses contreparties.`,
+    text: `Un ETF irlandais qui détient des actions américaines subit la retenue américaine au niveau du fonds, à un taux fixé par la convention entre l'Irlande et les États-Unis. Vous n'avez alors aucune démarche américaine à accomplir. Il ne s'agit pas d'un conseil d'investissement mais d'une différence de traitement fiscal, que nous détaillons dans notre comparatif [ETF domicilié en Irlande ou aux États-Unis](${articleHref("fr", ETF_DOMICILE_SLUG.fr)}), avec ses contreparties.`,
   },
   { type: "h3", text: `Préparer la demande vous-même` },
   {

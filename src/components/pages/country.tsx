@@ -22,6 +22,7 @@ import { simulate } from "@/lib/simulator";
 import { ARTICLES } from "@/data/articles";
 import { CATEGORY_LABELS } from "@/data/articles/types";
 import { getCommon } from "@/content/common";
+import { QuestionBox } from "@/components/site/QuestionBox";
 import { PRICING } from "@/config/pricing";
 import {
   Badge,
@@ -136,8 +137,8 @@ function buildCountryFaq(country: CountryTaxProfile, locale: Locale): FAQItem[] 
   const rasAnswer =
     country.reliefAtSource && gap === 0
       ? locale === "fr"
-        ? `La question ne se pose pas vraiment ici : sans écart entre le taux prélevé et le taux conventionnel, il n'y a rien à corriger dès le versement — la case « réduction à la source » de ce pays répond surtout aux cas particuliers listés plus haut, pas au cas général.`
-        : `The question barely applies here: with no gap between the withheld rate and the treaty rate, there is nothing to correct at payment time — this country's relief-at-source option mostly serves the specific exceptions covered above, not the standard case.`
+        ? `La question se pose peu ici : sans écart entre le taux prélevé et le taux conventionnel, il n'y a rien à corriger dès le versement. La réduction à la source de ce pays sert surtout aux cas particuliers listés plus haut.`
+        : `The question barely applies here: with no gap between the withheld rate and the treaty rate, there is nothing to correct at payment time. This country's relief at source mostly serves the specific exceptions covered above.`
       : country.reliefAtSource
         ? locale === "fr"
           ? `Oui, en théorie : ce pays rend la réduction à la source possible pour un particulier — de quoi éviter l'intégralité des ${ptsStr} points d'écart avant même le versement. En pratique, cela suppose que votre courtier transmette votre statut fiscal jusqu'au dépositaire local — vérifiez-le auprès de lui, faute de quoi le taux plein continue de s'appliquer malgré tout.`
@@ -304,12 +305,12 @@ const copy: Localized<CountryCopy> = {
       </>
     ),
     ledeNoWht:
-      "Réponse honnête : en général, non. Ce pays ne prélève aucune retenue à la source sur les dividendes ordinaires — il n'y a donc rien à récupérer pour la plupart des investisseurs. Les vraies exceptions, et les fausses alertes, sont détaillées plus bas.",
+      "En général, non : ce pays ne prélève aucune retenue à la source sur les dividendes ordinaires, il n'y a donc rien à récupérer pour la plupart des investisseurs. Les exceptions réelles et les fausses alertes sont détaillées plus bas.",
     ledeTreatyEqual: (statutory) => (
       <>
-        {"Réponse honnête : pour un particulier résident de France, rarement. La retenue prélevée ("}
+        {"Pour un particulier résident de France, rarement : la retenue prélevée ("}
         {statutory}
-        {") correspond déjà au taux prévu par la convention : l'écriture est déjà soldée. Les exceptions existent — nous les listons plus bas, sans vendre de faux espoir."}
+        {") correspond déjà au taux prévu par la convention, il n'y a donc rien à réclamer dans le cas général. Les exceptions sont listées plus bas."}
       </>
     ),
     treatyRef: (id, rate) => `CDI FR–${id} · ${rate}`,
@@ -360,7 +361,7 @@ const copy: Localized<CountryCopy> = {
       kicker: "Transparence",
       title: "Pourquoi nous ne vous vendrons pas ce dossier",
       bodyNone:
-        "Aucune retenue n'est prélevée sur les dividendes ordinaires : un dossier de récupération n'aurait tout simplement pas d'objet, et personne ne devrait vous facturer pour le découvrir. Si un prélèvement apparaît malgré tout sur votre relevé, il s'agit d'un cas particulier (type de titre, juridiction réelle de distribution) qui mérite un examen — pas un dossier standard.",
+        "Aucune retenue n'est prélevée sur les dividendes ordinaires : un dossier de récupération n'aurait tout simplement pas d'objet, et personne ne devrait vous facturer pour le découvrir. Si un prélèvement apparaît malgré tout sur votre relevé, il s'agit d'un cas particulier (type de titre, juridiction réelle de distribution) qui mérite un examen.",
       bodyLow:
         "La retenue prélevée correspond déjà, dans le cas général, au taux conventionnel : il n'y a pas de trop-perçu à réclamer pour un particulier. Notre diagnostic gratuit vous le dira tel quel — nous préférons vous voir partir informé que rester client d'un dossier qui ne rapportera rien.",
       reorientTitle: "Ce qui vaut la peine, en revanche :",
@@ -386,7 +387,7 @@ const copy: Localized<CountryCopy> = {
         "Deux minutes, sans inscription : le simulateur applique les taux ci-dessus à vos montants réels et affiche nos honoraires avant que vous ne décidiez quoi que ce soit.",
       titleZero: "Un doute sur votre situation ?",
       ledeZero:
-        "Le simulateur vous donnera la même réponse honnête que cette page — et vérifiera au passage les autres pays de votre portefeuille.",
+        "Le simulateur vous donne la même réponse que cette page et vérifie aussi les autres pays de votre portefeuille.",
       secondary: "Calculer mes délais de prescription",
     },
     meta: {
@@ -396,9 +397,9 @@ const copy: Localized<CountryCopy> = {
         `${statutory} retenus à la source, ${treaty} dus par convention pour un résident de France. Procédure, formulaire, délai de ${years} ans et coût réel : la fiche complète, sans jargon ni surprise.`,
       titleQuestion: (name) => `${name} : faut-il réclamer la retenue à la source sur vos dividendes ?`,
       descNone:
-        "Réponse honnête : rien à récupérer dans le cas général — aucune retenue n'est prélevée sur les dividendes ordinaires. Les exceptions qui méritent un examen, expliquées simplement.",
+        "Rien à récupérer dans le cas général : aucune retenue n'est prélevée sur les dividendes ordinaires. Les exceptions qui méritent un examen sont expliquées simplement.",
       descLow: (rate) =>
-        `Réponse honnête : le taux prélevé (${rate}) est déjà le taux conventionnel — rien à récupérer dans le cas général. Les exceptions qui méritent un examen, expliquées simplement.`,
+        `Le taux prélevé (${rate}) est déjà le taux conventionnel : rien à récupérer dans le cas général. Les exceptions qui méritent un examen sont expliquées simplement.`,
     },
   },
   en: {
@@ -420,12 +421,12 @@ const copy: Localized<CountryCopy> = {
       </>
     ),
     ledeNoWht:
-      "Honest answer: usually, no. This country levies no withholding tax on ordinary dividends — so for most investors there is nothing to recover. The genuine exceptions, and the false alarms, are covered below.",
+      "Usually, no: this country levies no withholding tax on ordinary dividends, so for most investors there is nothing to recover. The genuine exceptions and the false alarms are covered below.",
     ledeTreatyEqual: (statutory) => (
       <>
-        {"Honest answer: for an individual French resident, rarely. The "}
+        {"For an individual French resident, rarely: the "}
         {statutory}
-        {" withheld already matches the treaty rate — the entry is already settled. Exceptions exist, and we list them below without selling false hope."}
+        {" withheld already matches the treaty rate, so there is nothing to claim in the standard case. The exceptions are listed below."}
       </>
     ),
     treatyRef: (id, rate) => `FR–${id} tax treaty · ${rate}`,
@@ -476,7 +477,7 @@ const copy: Localized<CountryCopy> = {
       kicker: "Transparency",
       title: "Why we won't sell you this claim",
       bodyNone:
-        "No withholding tax is levied on ordinary dividends: a recovery claim would simply have no object, and nobody should charge you to find that out. If a deduction does show up on your statement, it points to a specific situation (security type, actual distributing jurisdiction) that deserves a look — not a standard claim.",
+        "No withholding tax is levied on ordinary dividends: a recovery claim would simply have no object, and nobody should charge you to find that out. If a deduction does show up on your statement, it points to a specific situation (security type, actual distributing jurisdiction) that deserves a look.",
       bodyLow:
         "In the standard case, the tax withheld already matches the treaty rate: there is no over-withholding for an individual to claim. Our free diagnostic will tell you exactly that — we would rather see you leave informed than keep you as the client of a claim that will return nothing.",
       reorientTitle: "What is worth your time instead:",
@@ -502,7 +503,7 @@ const copy: Localized<CountryCopy> = {
         "Two minutes, no sign-up: the simulator applies the rates above to your real amounts and shows our fee before you commit to anything.",
       titleZero: "Unsure about your own case?",
       ledeZero:
-        "The simulator will give you the same honest answer as this page — and check the other countries in your portfolio while it's at it.",
+        "The simulator gives you the same answer as this page and also checks the other countries in your portfolio.",
       secondary: "Compute my filing deadlines",
     },
     meta: {
@@ -511,9 +512,9 @@ const copy: Localized<CountryCopy> = {
         `${statutory} withheld at source, ${treaty} owed under the treaty for a French resident. Procedure, form, ${years}-year deadline and real cost: the full country file, no jargon, no surprises.`,
       titleQuestion: (name) => `${name}: should you claim dividend withholding tax back?`,
       descNone:
-        "Honest answer: in the standard case there is nothing to recover — no withholding is levied on ordinary dividends. The exceptions worth a look, explained simply.",
+        "In the standard case there is nothing to recover: no withholding is levied on ordinary dividends. The exceptions worth a look are explained simply.",
       descLow: (rate) =>
-        `Honest answer: the ${rate} withheld already matches the treaty rate — nothing to recover in the standard case. The exceptions worth a look, explained simply.`,
+        `The ${rate} withheld already matches the treaty rate: nothing to recover in the standard case. The exceptions worth a look are explained simply.`,
     },
   },
 };
@@ -879,6 +880,16 @@ export function CountryPage({ locale, country }: { locale: Locale; country: Coun
           </Container>
         </section>
       )}
+
+      {/* ——— Question box (contexte : pays) ——— */}
+      <section className="border-t border-rule py-10 sm:py-14">
+        <Container>
+          <QuestionBox
+            locale={locale}
+            context={`${locale === "fr" ? "Fiche pays" : "Country page"} : ${country.name[locale]}`}
+          />
+        </Container>
+      </section>
 
       {/* ——— Final CTA ——— */}
       <section className="border-t border-rule bg-white py-10 sm:py-14">

@@ -162,6 +162,7 @@ const copy: Localized<LegalNoticeCopy> = {
       rows: [
         { label: "Hébergeur", value: "Vercel Inc." },
         { label: "Adresse", value: "340 Pine Street, Suite 701, San Francisco, CA 94104, États-Unis" },
+        { label: "Prise de rendez-vous", value: "Cal.com, sous-traitant qui reçoit les données saisies lors d'une réservation (nom, courriel, créneau)" },
       ],
     },
     service: {
@@ -234,6 +235,7 @@ const copy: Localized<LegalNoticeCopy> = {
       rows: [
         { label: "Hosting provider", value: "Vercel Inc." },
         { label: "Address", value: "340 Pine Street, Suite 701, San Francisco, CA 94104, United States" },
+        { label: "Appointment booking", value: "Cal.com, a processor that receives the data entered when booking (name, email, time slot)" },
       ],
     },
     service: {

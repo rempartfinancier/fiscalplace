@@ -6,6 +6,7 @@ import { articleHref, countryHref, href } from "@/lib/routes";
 import { CATEGORY_LABELS, type Article, type ArticleBlock } from "@/data/articles/types";
 import { getCountryById, type CountryTaxProfile } from "@/data/countries";
 import { getCommon } from "@/content/common";
+import { QuestionBox } from "@/components/site/QuestionBox";
 import { Badge, ButtonLink, Card, Container, TrustLine } from "@/components/ui/primitives";
 import { LedgerEntry } from "@/components/ui/ledger";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
@@ -384,6 +385,13 @@ export function ArticlePage({ locale, article }: { locale: Locale; article: Arti
                 </ul>
               </aside>
             )}
+
+            <div className="mt-12">
+              <QuestionBox
+                locale={locale}
+                context={`Article : ${article.title[locale]}`}
+              />
+            </div>
 
             <section className="mt-12" aria-labelledby="article-final-cta">
               <Card className="p-6 sm:p-8">

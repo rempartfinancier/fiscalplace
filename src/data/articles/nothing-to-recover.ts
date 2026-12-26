@@ -31,7 +31,7 @@ const BROKER_SLUG = {
 const frContent: ArticleBlock[] = [
   {
     type: "p",
-    text: `Un prestataire payé au succès a toutes les raisons de vous laisser croire qu'il y a de l'argent à récupérer partout. Il n'y en a pas. Sur plusieurs des marchés les plus détenus par les investisseurs français, le trop-perçu est **nul par construction** — et le savoir vous évite deux erreurs : payer quelqu'un pour rien, et soupçonner à tort votre courtier. Voici la liste honnête des zéros, les cas conditionnels, et le plus grand faux espoir du métier : les ETF.`,
+    text: `Un prestataire payé au succès a toutes les raisons de vous laisser croire qu'il y a de l'argent à récupérer partout. Il n'y en a pas. Sur plusieurs des marchés les plus détenus par les investisseurs français, le trop-perçu est **nul par construction**, et le savoir vous évite deux erreurs : payer quelqu'un pour rien, et soupçonner à tort votre courtier.`,
   },
   {
     type: "table",
@@ -66,7 +66,7 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `Pays-Bas : le taux retenu est déjà le bon` },
   {
     type: "p",
-    text: `Les [Pays-Bas](${countryHref("fr", nl.slug.fr)}) retiennent ${pct(nl.statutoryRate, "fr")} — et la convention franco-néerlandaise autorise… ${pct(treatyRateFor(nl, "FR"), "fr")}. Pour un particulier, l'écriture est soldée d'avance : ASML, Shell (part NL) ou ING ne cachent aucun trop-perçu. Les exceptions existent (organismes exonérés, fonds, erreurs techniques de sur-prélèvement) mais elles ne concernent pas l'investisseur individuel type. Quiconque vous facture un « dossier Pays-Bas » sans avoir vérifié votre statut au préalable vous vend du vent.`,
+    text: `Les [Pays-Bas](${countryHref("fr", nl.slug.fr)}) retiennent ${pct(nl.statutoryRate, "fr")}, et la convention franco-néerlandaise autorise… ${pct(treatyRateFor(nl, "FR"), "fr")}. Pour un particulier, l'écriture est soldée d'avance : ASML, Shell (part NL) ou ING ne cachent aucun trop-perçu. Les exceptions existent (organismes exonérés, fonds, erreurs techniques de sur-prélèvement) mais elles ne concernent pas l'investisseur individuel type. Quiconque vous facture un « dossier Pays-Bas » sans avoir vérifié votre statut au préalable vous vend du vent.`,
   },
   { type: "h2", text: `La France vue de l'étranger : moins que le taux conventionnel` },
   {
@@ -81,7 +81,7 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `Le plus grand faux espoir : les ETF et les fonds` },
   {
     type: "p",
-    text: `C'est la question qui revient le plus, et la réponse déplaît : dans un ETF ou un fonds, c'est **le fonds** qui est juridiquement l'actionnaire des titres. La retenue à la source prélevée sur les dividendes que le fonds encaisse est son affaire, traitée (ou non) à son niveau selon sa domiciliation — elle ne vous appartient pas et ne peut pas être réclamée par vous. Ce que vous recevez du fonds est une distribution d'OPC, un autre objet fiscal. Un portefeuille 100 % ETF n'a, en règle générale, **aucun dossier de récupération à ouvrir** — et nous préférons vous le dire avant le diagnostic plutôt qu'après un mandat.`,
+    text: `C'est la question qui revient le plus, et la réponse déplaît : dans un ETF ou un fonds, c'est **le fonds** qui est juridiquement l'actionnaire des titres. La retenue à la source prélevée sur les dividendes que le fonds encaisse est son affaire, traitée (ou non) à son niveau selon sa domiciliation — elle ne vous appartient pas et ne peut pas être réclamée par vous. Ce que vous recevez du fonds est une distribution d'OPC, un autre objet fiscal. Un portefeuille 100 % ETF n'a, en règle générale, **aucun dossier de récupération à ouvrir**, et nous préférons vous le dire avant le diagnostic plutôt qu'après un mandat.`,
   },
   {
     type: "callout",
@@ -104,7 +104,7 @@ const frContent: ArticleBlock[] = [
     items: [
       {
         question: `Mon courtier a retenu quelque chose sur une action britannique : que faire ?`,
-        answer: `Identifier avant d'agir : regardez si la ligne est une distribution de REIT (retenue de 20 % réelle, souvent réductible), un titre à double cotation qui distribue depuis une autre juridiction, ou de simples frais. Si c'est une vraie retenue mal appliquée, elle se conteste — mais auprès du bon interlocuteur, qui n'est pas toujours une administration fiscale.`,
+        answer: `Identifier avant d'agir : regardez si la ligne est une distribution de REIT (retenue de 20 % réelle, souvent réductible), un titre à double cotation qui distribue depuis une autre juridiction, ou de simples frais. Si c'est une vraie retenue mal appliquée, elle se conteste, mais auprès du bon interlocuteur, qui n'est pas toujours une administration fiscale.`,
       },
       {
         question: `Pourquoi dites-vous publiquement où il n'y a rien à gagner ?`,
@@ -124,14 +124,14 @@ const frContent: ArticleBlock[] = [
     type: "cta",
     routeKey: "simulator",
     label: `Vérifier ce que mon portefeuille contient vraiment`,
-    note: `Gratuit, sans compte — et si le résultat est zéro, il affiche zéro.`,
+    note: `Gratuit, sans compte, et si le résultat est zéro, il affiche zéro.`,
   },
 ];
 
 const enContent: ArticleBlock[] = [
   {
     type: "p",
-    text: `A provider paid on success has every incentive to let you believe there is money to recover everywhere. There isn't. On several of the markets French investors hold most, the over-withholding is **nil by construction** — and knowing it spares you two mistakes: paying someone for nothing, and wrongly suspecting your broker. Here is the honest list of the zeros, the conditional cases, and the trade's greatest false hope: ETFs.`,
+    text: `A provider paid on success has every incentive to let you believe there is money to recover everywhere. There isn't. On several of the markets French investors hold most, the over-withholding is **nil by construction**, and knowing it spares you two mistakes: paying someone for nothing, and wrongly suspecting your broker.`,
   },
   {
     type: "table",
@@ -166,7 +166,7 @@ const enContent: ArticleBlock[] = [
   { type: "h2", text: `The Netherlands: the rate withheld is already the right one` },
   {
     type: "p",
-    text: `The [Netherlands](${countryHref("en", nl.slug.en)}) withholds ${pct(nl.statutoryRate, "en")} — and the French-Dutch treaty allows… ${pct(treatyRateFor(nl, "FR"), "en")}. For an individual, the entry is settled in advance: ASML, Shell (NL line) or ING hide no over-withholding. Exceptions exist (exempt bodies, funds, technical over-withholding errors) but they do not concern the typical individual investor. Anyone billing you for a "Netherlands file" without first checking your status is selling you air.`,
+    text: `The [Netherlands](${countryHref("en", nl.slug.en)}) withholds ${pct(nl.statutoryRate, "en")}, and the French-Dutch treaty allows… ${pct(treatyRateFor(nl, "FR"), "en")}. For an individual, the entry is settled in advance: ASML, Shell (NL line) or ING hide no over-withholding. Exceptions exist (exempt bodies, funds, technical over-withholding errors) but they do not concern the typical individual investor. Anyone billing you for a "Netherlands file" without first checking your status is selling you air.`,
   },
   { type: "h2", text: `France seen from abroad: below the treaty rate` },
   {
@@ -181,7 +181,7 @@ const enContent: ArticleBlock[] = [
   { type: "h2", text: `The greatest false hope: ETFs and funds` },
   {
     type: "p",
-    text: `It is the most frequent question, and the answer disappoints: in an ETF or fund, **the fund** is legally the shareholder of the securities. The withholding levied on the dividends the fund collects is its business, handled (or not) at its level according to its domicile — it does not belong to you and cannot be claimed by you. What you receive from the fund is a fund distribution, a different tax object. A 100% ETF portfolio has, as a general rule, **no recovery file to open** — and we would rather tell you before the diagnostic than after a mandate.`,
+    text: `It is the most frequent question, and the answer disappoints: in an ETF or fund, **the fund** is legally the shareholder of the securities. The withholding levied on the dividends the fund collects is its business, handled (or not) at its level according to its domicile — it does not belong to you and cannot be claimed by you. What you receive from the fund is a fund distribution, a different tax object. A 100% ETF portfolio has, as a general rule, **no recovery file to open**, and we would rather tell you before the diagnostic than after a mandate.`,
   },
   {
     type: "callout",
@@ -204,7 +204,7 @@ const enContent: ArticleBlock[] = [
     items: [
       {
         question: `My broker withheld something on a UK share: what should I do?`,
-        answer: `Identify before acting: check whether the line is a REIT distribution (a genuine 20% withholding, often reducible), a dual-listed security distributing from another jurisdiction, or simply fees. If it is a genuinely misapplied withholding, it can be challenged — but with the right counterpart, which is not always a tax administration.`,
+        answer: `Identify before acting: check whether the line is a REIT distribution (a genuine 20% withholding, often reducible), a dual-listed security distributing from another jurisdiction, or simply fees. If it is a genuinely misapplied withholding, it can be challenged, but with the right counterpart, which is not always a tax administration.`,
       },
       {
         question: `Why do you say publicly where there is nothing to gain?`,
@@ -224,7 +224,7 @@ const enContent: ArticleBlock[] = [
     type: "cta",
     routeKey: "simulator",
     label: `Check what my portfolio really contains`,
-    note: `Free, no account — and if the result is zero, it shows zero.`,
+    note: `Free, no account, and if the result is zero, it shows zero.`,
   },
 ];
 

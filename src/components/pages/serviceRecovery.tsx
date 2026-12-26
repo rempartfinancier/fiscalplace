@@ -229,8 +229,8 @@ const copy: Localized<Copy> = {
     },
     delays: {
       kicker: "Délais",
-      title: "Les délais réalistes, sans enjolivement",
-      lede: "La vitesse finale dépend de l'administration étrangère, pas de nous. Voici ce qu'il faut vraiment prévoir.",
+      title: "Les délais à prévoir",
+      lede: "La vitesse finale dépend de l'administration étrangère, pas de nous. Délais à prévoir :",
       filing: {
         title: "Montage et dépôt : quelques semaines",
         desc: "Une fois vos documents réunis, le dossier est monté, contrôlé et déposé rapidement — c'est la partie que nous maîtrisons. L'étape la plus lente côté client est souvent le certificat de résidence à faire viser par votre centre des impôts.",
@@ -249,7 +249,7 @@ const copy: Localized<Copy> = {
     notPromised: {
       kicker: "Transparence",
       title: "Ce qu'on ne vous promet pas",
-      lede: "Un prestataire qui promet tout doit vous inquiéter. Voici nos limites, écrites noir sur blanc.",
+      lede: "Ce que nous ne garantissons pas : l'issue de l'instruction par l'administration, les délais et les dossiers prescrits.",
       guarantee: {
         title: "Aucune garantie de succès",
         desc: "C'est l'administration étrangère qui décide, pas nous. Nous ne déposons que des dossiers que nous jugeons solides — et si la demande échoue malgré tout, vous ne payez rien.",
@@ -421,8 +421,8 @@ const copy: Localized<Copy> = {
     },
     delays: {
       kicker: "Timelines",
-      title: "Realistic timelines, no sugar-coating",
-      lede: "The final speed depends on the foreign administration, not on us. Here is what to actually expect.",
+      title: "Timelines to expect",
+      lede: "The final speed depends on the foreign administration, not on us. Timelines to expect:",
       filing: {
         title: "Preparation and filing: a few weeks",
         desc: "Once your documents are in, the file is built, checked and filed quickly — that is the part we control. The slowest step on the client side is usually the certificate of residence to be stamped by your local tax office.",
@@ -441,7 +441,7 @@ const copy: Localized<Copy> = {
     notPromised: {
       kicker: "Transparency",
       title: "What we do not promise you",
-      lede: "A provider who promises everything should worry you. Here are our limits, in black and white.",
+      lede: "What we do not guarantee: the outcome of the administration's review, the timelines and time-barred claims.",
       guarantee: {
         title: "No guarantee of success",
         desc: "The foreign administration decides, not us. We only file claims we judge solid — and if the claim fails anyway, you pay nothing.",

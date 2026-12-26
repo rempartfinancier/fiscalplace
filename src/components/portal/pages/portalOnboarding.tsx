@@ -224,7 +224,7 @@ const copy: Localized<OnboardingCopy> = {
     },
     kycStep: {
       realIntro:
-        "Avant d'agir auprès d'une administration fiscale en votre nom, la réglementation nous impose de vérifier votre identité. Voici exactement ce qui se passerait en réel :",
+        "Avant d'agir auprès d'une administration fiscale en votre nom, la réglementation nous impose de vérifier votre identité. En conditions réelles, la vérification se déroulerait ainsi :",
       realSteps: [
         "Vous photographiez ou chargez une pièce d'identité (carte nationale d'identité ou passeport) — quelques minutes, depuis votre téléphone.",
         "Un prestataire spécialisé, [NOM DU PRESTATAIRE KYC RÉEL], vérifie automatiquement le document et effectue le filtrage sanctions et personnes politiquement exposées (PEP).",
@@ -282,7 +282,7 @@ const copy: Localized<OnboardingCopy> = {
         "Vous signez électroniquement un mandat de représentation par pays — c'est lui qui nous autorise à agir auprès de chaque administration.",
         "Vous déposez vos relevés dans l'espace Documents : nous en extrayons les lignes de dividendes et montons chaque dossier.",
         "Nous obtenons ou vérifions votre certificat de résidence fiscale, pièce exigée par toutes les administrations.",
-        "Nous déposons, suivons et relançons chaque administration — vous suivez tout depuis votre tableau de bord, et la commission n'est facturée qu'au succès.",
+        "Nous déposons, suivons et relançons chaque administration ; vous suivez tout depuis votre tableau de bord, et la commission n'est facturée qu'au succès.",
       ],
       signatureNote:
         "La signature de mandat n'est pas simulée dans cet assistant : elle se vit dans le détail d'un dossier. Le dossier irlandais du compte démo en a justement une en attente.",
@@ -300,7 +300,7 @@ const copy: Localized<OnboardingCopy> = {
         portfolioLead:
           "Dans quels pays vos dividendes sont-ils prélevés à la source ? Sélectionnez les pays concernés, puis indiquez un montant brut annuel approximatif — une estimation suffit.",
         resultLead:
-          "Voici ce que donnerait votre portefeuille, pays par pays. Les montants sont indicatifs : chaque dossier est vérifié sur vos relevés avant tout dépôt.",
+          "Estimation de votre portefeuille, pays par pays. Les montants sont indicatifs : chaque dossier est vérifié sur vos relevés avant tout dépôt.",
         netLabel: "Net pour vous",
       },
       familyOffice: {
@@ -312,7 +312,7 @@ const copy: Localized<OnboardingCopy> = {
         portfolioLead:
           "Dans quels pays les dividendes du portefeuille sont-ils prélevés à la source ? Sélectionnez les pays concernés, puis indiquez un montant brut annuel par pays.",
         resultLead:
-          "Voici ce que donnerait ce portefeuille, pays par pays. Les montants sont indicatifs : chaque dossier est vérifié sur relevés avant tout dépôt.",
+          "Estimation de ce portefeuille, pays par pays. Les montants sont indicatifs : chaque dossier est vérifié sur relevés avant tout dépôt.",
         netLabel: "Net pour le bénéficiaire",
       },
       advisor: {
@@ -324,7 +324,7 @@ const copy: Localized<OnboardingCopy> = {
         portfolioLead:
           "Dans quels pays les dividendes de votre client sont-ils prélevés à la source ? Sélectionnez les pays concernés, puis indiquez un montant brut annuel approximatif.",
         resultLead:
-          "Voici ce que donnerait le portefeuille de votre client, pays par pays. Montants indicatifs — et en réel, les dossiers de vos clients apparaissent dans votre espace partenaire, avec votre rétrocession de {share} de notre commission.",
+          "Estimation du portefeuille de votre client, pays par pays. Montants indicatifs ; en réel, les dossiers de vos clients apparaissent dans votre espace partenaire, avec votre rétrocession de {share} de notre commission.",
         netLabel: "Net pour votre client",
       },
       company: {
@@ -336,7 +336,7 @@ const copy: Localized<OnboardingCopy> = {
         portfolioLead:
           "Dans quels pays les dividendes de la société sont-ils prélevés à la source ? Sélectionnez les pays concernés, puis indiquez un montant brut annuel par pays.",
         resultLead:
-          "Voici ce que donnerait le portefeuille de la société, pays par pays. Montants indicatifs — et attention : pour une société, les taux conventionnels peuvent différer des taux par défaut affichés, pensés pour un particulier. Nous les confirmons à l'étude du dossier.",
+          "Estimation du portefeuille de la société, pays par pays. Montants indicatifs. Attention : pour une société, les taux conventionnels peuvent différer des taux par défaut affichés, pensés pour un particulier. Nous les confirmons à l'étude du dossier.",
         netLabel: "Net pour la société",
       },
     },
@@ -399,7 +399,7 @@ const copy: Localized<OnboardingCopy> = {
     },
     kycStep: {
       realIntro:
-        "Before acting with a foreign tax administration on your behalf, regulations require us to verify your identity. Here is exactly what would happen for real:",
+        "Before acting with a foreign tax administration on your behalf, regulations require us to verify your identity. In the real flow, the check would go like this:",
       realSteps: [
         "You photograph or upload an ID document (national ID card or passport) — a few minutes, from your phone.",
         "A specialised provider, [REAL KYC PROVIDER NAME], checks the document automatically and runs sanctions and politically-exposed-person (PEP) screening.",
@@ -456,7 +456,7 @@ const copy: Localized<OnboardingCopy> = {
         "You e-sign one representation mandate per country — it is what authorises us to act with each administration.",
         "You drop your statements in the Documents area: we extract the dividend lines and build each claim.",
         "We obtain or verify your certificate of tax residence, required by every administration.",
-        "We file, track and chase each administration — you follow everything from your dashboard, and the fee is only charged on success.",
+        "We file, track and chase each administration; you follow everything from your dashboard, and the fee is only charged on success.",
       ],
       signatureNote:
         "Mandate signing is not simulated in this assistant: it lives in the claim detail. The demo account's Irish claim has one waiting right now.",
@@ -474,7 +474,7 @@ const copy: Localized<OnboardingCopy> = {
         portfolioLead:
           "Where are your dividends taxed at source? Select the countries concerned, then enter a rough gross annual amount — an estimate is enough.",
         resultLead:
-          "Here is what your portfolio would yield, country by country. Amounts are indicative: every claim is verified against your statements before anything is filed.",
+          "Estimate for your portfolio, country by country. Amounts are indicative: every claim is verified against your statements before anything is filed.",
         netLabel: "Net for you",
       },
       familyOffice: {
@@ -486,7 +486,7 @@ const copy: Localized<OnboardingCopy> = {
         portfolioLead:
           "Where are the portfolio's dividends taxed at source? Select the countries concerned, then enter a rough gross annual amount per country.",
         resultLead:
-          "Here is what this portfolio would yield, country by country. Amounts are indicative: every claim is verified against statements before anything is filed.",
+          "Estimate for this portfolio, country by country. Amounts are indicative: every claim is verified against statements before anything is filed.",
         netLabel: "Net for the beneficiary",
       },
       advisor: {
@@ -498,7 +498,7 @@ const copy: Localized<OnboardingCopy> = {
         portfolioLead:
           "Where are your client's dividends taxed at source? Select the countries concerned, then enter a rough gross annual amount.",
         resultLead:
-          "Here is what your client's portfolio would yield, country by country. Indicative amounts — and in the real flow, your clients' claims appear in your partner area, with your {share} share of our fee.",
+          "Estimate for your client's portfolio, country by country. Indicative amounts; in the real flow, your clients' claims appear in your partner area, with your {share} share of our fee.",
         netLabel: "Net for your client",
       },
       company: {
@@ -510,7 +510,7 @@ const copy: Localized<OnboardingCopy> = {
         portfolioLead:
           "Where are the company's dividends taxed at source? Select the countries concerned, then enter a rough gross annual amount per country.",
         resultLead:
-          "Here is what the company's portfolio would yield, country by country. Indicative amounts — one caution: for an entity, applicable treaty rates can differ from the individual-investor defaults shown. We confirm them during the file review.",
+          "Estimate for the company's portfolio, country by country. Indicative amounts. One caution: for an entity, applicable treaty rates can differ from the individual-investor defaults shown. We confirm them during the file review.",
         netLabel: "Net for the company",
       },
     },

@@ -72,7 +72,7 @@ const copy: Localized<SecurityCopy> = {
       "Chiffrement en transit et au repos, hébergement UE, accès cloisonnés, vérification d'identité, journal d'audit des décisions automatisées, durées de conservation, droits RGPD — concrètement, sans badge que nous n'avons pas.",
     kicker: "Sécurité & confidentialité",
     h1: "Comment vos documents et vos données sont protégés",
-    lede: "Vous nous confiez des relevés bancaires, des pièces d'identité et des mandats signés. Voici, mesure par mesure, ce que nous en faisons — concrètement, sans jargon creux, et sans afficher un seul badge que nous n'avons pas.",
+    lede: "Vous nous confiez des relevés bancaires, des pièces d'identité et des mandats signés. Cette page décrit, mesure par mesure, ce que nous en faisons.",
     measures: {
       kicker: "Les mesures",
       title: "Six protections, décrites sans marketing",
@@ -130,7 +130,7 @@ const copy: Localized<SecurityCopy> = {
     },
     rights: {
       title: "Vos droits RGPD, et comment les exercer",
-      body: "Vous restez propriétaire de vos données. Vous pouvez à tout moment exercer les droits suivants — depuis votre espace ou par écrit — avec une seule limite honnête : nous ne pouvons pas effacer ce que la loi nous oblige à conserver avant l'expiration des durées légales.",
+      body: "Vous restez propriétaire de vos données. Vous pouvez à tout moment exercer les droits suivants — depuis votre espace ou par écrit — avec une seule limite : nous ne pouvons pas effacer ce que la loi nous oblige à conserver avant l'expiration des durées légales.",
       list: [
         "Accès : obtenir la copie de tout ce que nous détenons sur vous",
         "Rectification : corriger une donnée inexacte",
@@ -150,7 +150,7 @@ const copy: Localized<SecurityCopy> = {
     },
     honesty: {
       title: "Ce que nous n'affichons pas",
-      body: "Aucun badge SOC 2, ISO 27001 ou équivalent ne figure sur ce site : nous n'affichons aucune certification que nous n'avons pas encore obtenue. Le jour où une certification sera acquise, elle sera publiée ici avec son périmètre exact et son rapport vérifiable — pas juste un logo dans un pied de page.",
+      body: "Aucun badge SOC 2, ISO 27001 ou équivalent ne figure sur ce site : nous n'affichons aucune certification que nous n'avons pas encore obtenue. Le jour où une certification sera acquise, elle sera publiée ici avec son périmètre exact et son rapport vérifiable : pas seulement un logo dans un pied de page.",
     },
     finalCta: {
       title: "Jugez sur pièces, pas sur promesses",
@@ -164,7 +164,7 @@ const copy: Localized<SecurityCopy> = {
       "Encryption in transit and at rest, EU hosting, partitioned access, identity verification, an audit log of automated decisions, retention periods, GDPR rights — concretely, with no badge we do not hold.",
     kicker: "Security & privacy",
     h1: "How your documents and your data are protected",
-    lede: "You entrust us with bank statements, identity documents and signed mandates. Here is, measure by measure, what we do with them — concretely, without hollow jargon, and without displaying a single badge we do not hold.",
+    lede: "You entrust us with bank statements, identity documents and signed mandates. This page describes, measure by measure, what we do with them.",
     measures: {
       kicker: "The measures",
       title: "Six protections, described without marketing",
@@ -222,7 +222,7 @@ const copy: Localized<SecurityCopy> = {
     },
     rights: {
       title: "Your GDPR rights, and how to exercise them",
-      body: "Your data remains yours. You can exercise the following rights at any time — from your account or in writing — with one honest limit: we cannot erase what the law requires us to keep before the legal retention periods expire.",
+      body: "Your data remains yours. You can exercise the following rights at any time — from your account or in writing — with one limit: we cannot erase what the law requires us to keep before the legal retention periods expire.",
       list: [
         "Access: obtain a copy of everything we hold about you",
         "Rectification: correct inaccurate data",
@@ -242,7 +242,7 @@ const copy: Localized<SecurityCopy> = {
     },
     honesty: {
       title: "What we do not display",
-      body: "No SOC 2, ISO 27001 or equivalent badge appears on this site: we display no certification we have not yet obtained. The day a certification is earned, it will be published here with its exact scope and its verifiable report — not just a logo in a footer.",
+      body: "No SOC 2, ISO 27001 or equivalent badge appears on this site: we display no certification we have not yet obtained. The day a certification is earned, it will be published here with its exact scope and its verifiable report, not just a logo in a footer.",
     },
     finalCta: {
       title: "Judge on evidence, not on promises",

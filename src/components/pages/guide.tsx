@@ -56,13 +56,13 @@ const copy: Localized<GuideCopy> = {
     ],
     formTitle: "Recevez le guide",
     scopeNote:
-      "Ce guide part du principe que vous savez déjà, via le simulateur gratuit, que vous avez un trop-perçu récupérable, et que vous avez vérifié via le calculateur de délais qu'il n'est pas prescrit. Il ne recalcule ni l'un ni l'autre.",
+      "Ce guide suppose que le simulateur gratuit vous a déjà indiqué un trop-perçu récupérable et que le calculateur de délais a confirmé qu'il n'est pas prescrit. Il ne refait pas ces calculs.",
     faqTitle: "Questions fréquentes",
     faq: [
       {
         question: "Ce guide remplace-t-il le simulateur ou le calculateur de délais ?",
         answer:
-          "Non. Il part du principe que vous avez déjà utilisé le simulateur de récupération et le calculateur de délais de prescription pour savoir combien récupérer et si ce n'est pas prescrit. Ce guide ne recalcule ni l'un ni l'autre : il vous dit uniquement quels documents réunir, pays par pays, et comment les obtenir.",
+          "Non : il suppose que vous avez déjà utilisé le simulateur de récupération et le calculateur de délais de prescription pour savoir combien récupérer et si le dossier n'est pas prescrit. Il ne refait pas ces calculs et indique quels documents réunir, pays par pays, et comment les obtenir.",
       },
       {
         question: "Le guide couvre-t-il d'autres pays que la Suisse, les États-Unis et l'Allemagne ?",

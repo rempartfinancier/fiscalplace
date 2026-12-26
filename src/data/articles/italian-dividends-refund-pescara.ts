@@ -254,7 +254,7 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `Comment décider en dix minutes si le dossier vaut la peine ?` },
   {
     type: "p",
-    text: `Inutile de se lancer dans une procédure papier sans avoir fait le calcul. Voici une méthode simple, qui ne demande aucun outil particulier : un relevé fiscal annuel de votre courtier suffit.`,
+    text: `Inutile de se lancer dans une procédure papier sans avoir fait le calcul. Une méthode simple suffit, sans outil particulier : un relevé fiscal annuel de votre courtier suffit.`,
   },
   {
     type: "ol",
@@ -547,7 +547,7 @@ const enContent: ArticleBlock[] = [
   { type: "h2", text: `How to decide in ten minutes whether the file is worth it?` },
   {
     type: "p",
-    text: `There is no point launching a paper procedure without doing the sums. Here is a simple method needing no special tool: an annual tax statement from your broker is enough.`,
+    text: `There is no point launching a paper procedure without doing the sums. A simple method needs no special tool: an annual tax statement from your broker is enough.`,
   },
   {
     type: "ol",

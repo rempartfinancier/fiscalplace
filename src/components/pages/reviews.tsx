@@ -33,8 +33,6 @@ interface ReviewsCopy {
     rules: { title: string; body: string }[];
   };
   state: {
-    counterLabel: string;
-    counterValue: string;
     title: string;
     body: string;
   };
@@ -70,7 +68,7 @@ const copy: Localized<ReviewsCopy> = {
       "Notre politique d'avis avant nos avis : collectés après versement effectif uniquement, jamais incités ni réécrits, les négatifs publiés et répondus. Zéro faux avis, même au lancement.",
     kicker: "Avis clients",
     h1: "Les avis de nos clients — vérifiés, jamais achetés",
-    lede: "Cette page est prête pour nos premiers retours : nous avons choisi de ne jamais afficher de faux avis, même au lancement. Voici d'abord les règles que chaque avis publié ici devra respecter — puis, en attendant, tout ce que vous pouvez déjà vérifier par vous-même.",
+    lede: "Cette page accueillera les retours de nos clients, tels qu'ils sont écrits. Aucun avis n'est encore publié ; les règles que chaque avis devra respecter figurent ci-dessous, suivies de ce que vous pouvez déjà vérifier par vous-même.",
     policy: {
       kicker: "La politique, avant les avis",
       title: "Cinq règles, publiées avant le premier avis",
@@ -99,10 +97,8 @@ const copy: Localized<ReviewsCopy> = {
       ],
     },
     state: {
-      counterLabel: "Avis publiés à ce jour",
-      counterValue: "0",
-      title: "Zéro avis affiché, et c'est volontaire",
-      body: "FiscalPlace est en lancement : aucun client réel n'a encore été remboursé, donc aucun avis réel n'existe. Plutôt que d'acheter des étoiles ou d'inventer des prénoms, nous publions la maquette exacte des futurs avis — note, date, pays du dossier, montant — et la laissons vide jusqu'aux premiers dossiers clôturés.",
+      title: "Chaque avis sera publié sur ce modèle",
+      body: "Un avis rejoint cette page une fois le dossier concerné clôturé. Il suit le modèle ci-dessous : note, date, pays du dossier, montant récupéré.",
     },
     grid: {
       kicker: "L'emplacement",
@@ -151,7 +147,7 @@ const copy: Localized<ReviewsCopy> = {
       "Our review policy before our reviews: collected only after the refund is actually paid out, never incentivised or rewritten, negatives published and answered. Zero fake reviews, even at launch.",
     kicker: "Client reviews",
     h1: "Our clients' reviews — verified, never bought",
-    lede: "This page is ready for our first feedback: we chose never to display fake reviews, even at launch. Here are, first, the rules every review published here will have to meet — then everything you can already verify for yourself in the meantime.",
+    lede: "This page will host our clients' feedback exactly as written. No review is published yet; the rules every review will have to meet are set out below, followed by what you can already verify for yourself.",
     policy: {
       kicker: "The policy, before the reviews",
       title: "Five rules, published before the first review",
@@ -180,10 +176,8 @@ const copy: Localized<ReviewsCopy> = {
       ],
     },
     state: {
-      counterLabel: "Reviews published to date",
-      counterValue: "0",
-      title: "Zero reviews shown — on purpose",
-      body: "FiscalPlace is launching: no real client has been refunded yet, so no real review exists. Rather than buying stars or inventing first names, we publish the exact template of future reviews — rating, date, claim country, amount — and leave it empty until the first claims close.",
+      title: "Every review will be published on this template",
+      body: "A review joins this page once the claim it concerns is closed. It follows the template below: rating, date, claim country, amount recovered.",
     },
     grid: {
       kicker: "The slot",
@@ -289,15 +283,7 @@ export default function Page({ locale }: { locale: Locale }) {
       <section>
         <Container className="py-14 sm:py-16">
           <Card className="p-5 sm:p-6">
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className="font-mono text-2xl font-medium text-ink">
-                {t.state.counterValue}
-              </span>
-              <span className="font-mono text-xs font-medium uppercase tracking-wide text-mine">
-                {t.state.counterLabel}
-              </span>
-            </div>
-            <h2 className="mt-3 font-display text-2xl font-semibold text-ink">
+            <h2 className="font-display text-2xl font-semibold text-ink">
               {t.state.title}
             </h2>
             <p className="mt-3 max-w-[75ch] text-[15px] leading-relaxed text-mine">

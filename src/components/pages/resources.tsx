@@ -50,11 +50,11 @@ const copy: Localized<{
   fr: {
     metaTitle: "Ressources — prix, problèmes, comparaisons",
     metaDescription:
-      "Les réponses publiques aux questions qui précèdent un dossier de récupération de retenue à la source : ce que ça coûte vraiment, ce qui peut mal tourner, et les comparaisons honnêtes entre solutions.",
+      "Les réponses publiques aux questions qui précèdent un dossier de récupération de retenue à la source : les coûts, ce qui peut mal tourner et les comparaisons entre solutions.",
     kicker: "Ressources",
     h1: "Tout ce qu'on nous demande, répondu en public",
     manifesto:
-      "Les questions que vous vous posez avant de nous confier un dossier — prix, problèmes, comparaisons — méritent des réponses publiques, pas un rendez-vous commercial.",
+      "Les questions que vous vous posez avant de nous confier un dossier (prix, problèmes, comparaisons) reçoivent ici des réponses publiques, sans rendez-vous commercial.",
     note: "Lecture libre, sans inscription. Chaque article affiche la date de sa dernière revue.",
     readingTime: (min) => `${min} min de lecture`,
     tools: {
@@ -93,7 +93,7 @@ const copy: Localized<{
     sections: {
       cost: {
         kicker: "Prix",
-        title: "Ce que ça coûte, vraiment",
+        title: "Ce que ça coûte",
         lede: "Notre commission, les coûts cachés du fait-maison, et pourquoi ce secteur cache si souvent ses prix : tout est chiffré.",
       },
       problems: {
@@ -104,7 +104,7 @@ const copy: Localized<{
       comparisons: {
         kicker: "Comparaisons",
         title: "Nous, votre courtier, ou vous-même",
-        lede: "Des comparaisons honnêtes entre les options — y compris quand la meilleure option n'est pas nous.",
+        lede: "Comparaisons chiffrées entre faire seul, passer par votre courtier et FiscalPlace, y compris les cas où FiscalPlace n'est pas l'option la moins chère.",
       },
       best: {
         kicker: "Classements",
@@ -126,11 +126,11 @@ const copy: Localized<{
   en: {
     metaTitle: "Resources — pricing, problems, comparisons",
     metaDescription:
-      "Public answers to the questions that come before any withholding-tax claim: what it really costs, what can go wrong, and honest comparisons between your options.",
+      "Public answers to the questions that come before any withholding-tax claim: what it costs, what can go wrong, and comparisons between your options.",
     kicker: "Resources",
     h1: "Everything we get asked, answered in public",
     manifesto:
-      "The questions you ask yourself before trusting us with a claim — price, problems, comparisons — deserve public answers, not a sales call.",
+      "The questions you ask yourself before trusting us with a claim (price, problems, comparisons) get public answers here, with no sales call.",
     note: "Free to read, no sign-up. Every article shows the date of its last review.",
     readingTime: (min) => `${min} min read`,
     tools: {
@@ -169,7 +169,7 @@ const copy: Localized<{
     sections: {
       cost: {
         kicker: "Pricing",
-        title: "What it really costs",
+        title: "What it costs",
         lede: "Our fee, the hidden costs of doing it yourself, and why this industry so often hides its prices: everything in figures.",
       },
       problems: {
@@ -180,7 +180,7 @@ const copy: Localized<{
       comparisons: {
         kicker: "Comparisons",
         title: "Us, your broker, or doing it yourself",
-        lede: "Honest comparisons between your options — including when the best option is not us.",
+        lede: "Comparisons with figures between doing it yourself, going through your broker and FiscalPlace, including the cases where FiscalPlace is not the cheapest option.",
       },
       best: {
         kicker: "Rankings",

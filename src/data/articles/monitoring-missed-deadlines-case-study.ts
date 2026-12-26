@@ -158,7 +158,7 @@ const frContent: ArticleBlock[] = [
   {
     type: "callout",
     tone: "info",
-    title: `En bref`,
+    title: `Ce que l'abonnement change`,
     text: `Un abonnement de suivi ne récupère rien : il évite qu'un remboursement se perde parce qu'une date a passé sans que personne la regarde. Il coûte ${eur(monthly, "fr")} par mois (${eur(monthlyYear, "fr")} sur douze mois) ou ${eur(yearly, "fr")} par an, par portefeuille. Dans les trois scénarios fictifs ci-dessous, l'oubli coûte ${eur(s1.loss, "fr")}, ${eur(s2.loss, "fr")} et ${eur(s3.loss, "fr")} de retenues perdues, contre ${eur(yearly, "fr")} d'abonnement annuel. Il est rentable dès que vous risquez de laisser passer environ ${eur(beRecovered, "fr")} de trop-perçu, et il ne sert à rien si vous suivez déjà vos échéances sans faille.`,
   },
   {
@@ -167,7 +167,7 @@ const frContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `Voici le cas que nous allons suivre, composé pour l'illustration : aucun client réel, aucun chiffre observé. Un investisseur résident de France détient des actions dans quatre pays. Il a perçu un dividende allemand en avril 2022, un dividende suisse en mai 2023, un dividende américain en décembre 2023 et un dividende canadien en juin 2024. Chacun a subi la retenue de droit commun du pays. Aucun n'a été réclamé. Nous sommes le ${fd(TODAY, "fr")}. Que lui reste-t-il à sauver, et que lui aurait épargné une veille ? C'est la question de cet article, qui complète le [guide d'achat du suivi et des alertes](${articleHref("fr", SLUGS.guide.fr)}) en partant des montants perdus plutôt que des critères de choix.`,
+    text: `Le cas suivi ici est composé pour l'illustration : aucun client réel, aucun chiffre observé. Un investisseur résident de France détient des actions dans quatre pays. Il a perçu un dividende allemand en avril 2022, un dividende suisse en mai 2023, un dividende américain en décembre 2023 et un dividende canadien en juin 2024. Chacun a subi la retenue de droit commun du pays. Aucun n'a été réclamé. Nous sommes le ${fd(TODAY, "fr")}. Que lui reste-t-il à sauver, et que lui aurait épargné une veille ? C'est la question de cet article, qui complète le [guide d'achat du suivi et des alertes](${articleHref("fr", SLUGS.guide.fr)}) en partant des montants perdus plutôt que des critères de choix.`,
   },
 
   { type: "h2", text: `Quel est le calendrier réel des prescriptions pour un portefeuille multi-pays ?` },
@@ -216,7 +216,7 @@ const frContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `La ligne américaine est déjà échue d'après notre règle simplifiée : ${eur(lossOf(LINES.US), "fr")} sont probablement perdus. Les trois autres tombent le ${fd(CLIFF, "fr")}, dans ${daysTo(CLIFF)} jours : c'est la falaise de fin d'année que décrit [notre point sur les échéances du 31 décembre 2026](${articleHref("fr", SLUGS.yearEnd.fr)}). Voici ce que coûte l'oubli selon le nombre de lignes laissées expirer, et ce que représente l'abonnement en regard.`,
+    text: `La ligne américaine est déjà échue d'après notre règle simplifiée : ${eur(lossOf(LINES.US), "fr")} sont probablement perdus. Les trois autres tombent le ${fd(CLIFF, "fr")}, dans ${daysTo(CLIFF)} jours : c'est la falaise de fin d'année que décrit [notre point sur les échéances du 31 décembre 2026](${articleHref("fr", SLUGS.yearEnd.fr)}).`,
   },
   {
     type: "table",
@@ -270,7 +270,7 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `Que détecte le suivi, et que ne détecte-t-il pas ?` },
   {
     type: "p",
-    text: `Un service de veille honnête commence par ses limites. Voici ce que fait l'[abonnement de suivi](${href("fr", "serviceMonitoring")}), d'après la description de notre [guide d'achat](${articleHref("fr", SLUGS.guide.fr)}) : il compare chaque versement figurant sur vos relevés au taux conventionnel, chiffre le trop-perçu ligne par ligne, calcule la date limite de chaque réclamation pays par pays, suit la validité de vos formulaires et rassemble le tout dans un tableau consolidé par entité. Les alertes arrivent dans votre espace client et par courriel ; une alerte par SMS est une option.`,
+    text: `Selon la description de notre [guide d'achat](${articleHref("fr", SLUGS.guide.fr)}), l'[abonnement de suivi](${href("fr", "serviceMonitoring")}) compare chaque versement figurant sur vos relevés au taux conventionnel, chiffre le trop-perçu ligne par ligne, calcule la date limite de chaque réclamation pays par pays, suit la validité de vos formulaires et rassemble le tout dans un tableau consolidé par entité. Les alertes arrivent dans votre espace client et par courriel ; une alerte par SMS est une option.`,
   },
   {
     type: "table",
@@ -404,7 +404,7 @@ const enContent: ArticleBlock[] = [
   {
     type: "callout",
     tone: "info",
-    title: `In short`,
+    title: `What the subscription changes`,
     text: `A monitoring subscription recovers nothing: it stops a refund from being lost because a date passed unnoticed. It costs ${eur(monthly, "en")} a month (${eur(monthlyYear, "en")} over twelve months) or ${eur(yearly, "en")} a year, per portfolio. In the three fictional scenarios below, letting lines lapse costs ${eur(s1.loss, "en")}, ${eur(s2.loss, "en")} and ${eur(s3.loss, "en")} of lost withholding, against ${eur(yearly, "en")} for the yearly plan. It pays for itself once you risk letting about ${eur(beRecovered, "en")} of over-withholding lapse, and it is pointless if you already track your deadlines reliably.`,
   },
   {
@@ -413,7 +413,7 @@ const enContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `Here is the case we will follow, composed for illustration: no real client, no observed figures. A French-resident investor holds shares in four countries. He received a German dividend in April 2022, a Swiss one in May 2023, a US one in December 2023 and a Canadian one in June 2024. Each was hit by the country's standard withholding. None has been reclaimed. Today is ${fd(TODAY, "en")}. What can still be saved, and what would monitoring have spared him? That is the question here, and it complements the [monitoring buying guide](${articleHref("en", SLUGS.guide.en)}) by starting from the amounts lost rather than from selection criteria.`,
+    text: `The case followed here is composed for illustration: no real client, no observed figures. A French-resident investor holds shares in four countries. He received a German dividend in April 2022, a Swiss one in May 2023, a US one in December 2023 and a Canadian one in June 2024. Each was hit by the country's standard withholding. None has been reclaimed. Today is ${fd(TODAY, "en")}. What can still be saved, and what would monitoring have spared him? That is the question here, and it complements the [monitoring buying guide](${articleHref("en", SLUGS.guide.en)}) by starting from the amounts lost rather than from selection criteria.`,
   },
 
   { type: "h2", text: `What does the real limitation calendar look like for a multi-country portfolio?` },
@@ -462,7 +462,7 @@ const enContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `The US line has already lapsed under our simplified rule: ${eur(lossOf(LINES.US), "en")} is probably lost. The other three fall on ${fd(CLIFF, "en")}, in ${daysTo(CLIFF)} days: the year-end cliff described in [our note on the 31 December 2026 deadlines](${articleHref("en", SLUGS.yearEnd.en)}). Here is what lapsing costs depending on how many lines are left to expire, and what the subscription represents next to it.`,
+    text: `The US line has already lapsed under our simplified rule: ${eur(lossOf(LINES.US), "en")} is probably lost. The other three fall on ${fd(CLIFF, "en")}, in ${daysTo(CLIFF)} days: the year-end cliff described in [our note on the 31 December 2026 deadlines](${articleHref("en", SLUGS.yearEnd.en)}).`,
   },
   {
     type: "table",
@@ -516,7 +516,7 @@ const enContent: ArticleBlock[] = [
   { type: "h2", text: `What does monitoring detect, and what does it not?` },
   {
     type: "p",
-    text: `An honest watch service starts with its limits. Here is what the [monitoring subscription](${href("en", "serviceMonitoring")}) does, per the description in our [buying guide](${articleHref("en", SLUGS.guide.en)}): it compares every payment on your statements with the treaty rate, sizes the over-withholding line by line, calculates each claim's deadline country by country, tracks the validity of your forms and gathers everything in a consolidated table by entity. Alerts arrive in your client area and by email; an SMS alert is an option.`,
+    text: `Per the description in our [buying guide](${articleHref("en", SLUGS.guide.en)}), the [monitoring subscription](${href("en", "serviceMonitoring")}) compares every payment on your statements with the treaty rate, sizes the over-withholding line by line, calculates each claim's deadline country by country, tracks the validity of your forms and gathers everything in a consolidated table by entity. Alerts arrive in your client area and by email; an SMS alert is an option.`,
   },
   {
     type: "table",

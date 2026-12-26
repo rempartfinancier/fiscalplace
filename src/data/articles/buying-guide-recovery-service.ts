@@ -585,7 +585,7 @@ const frContent: ArticleBlock[] = [
   { type: "h3", text: `Et le coût de le faire soi-même ?` },
   {
     type: "p",
-    text: `Il n'est pas nul. Comptez le temps d'identifier le bon formulaire, d'obtenir un certificat de résidence visé par votre centre des impôts, de réclamer à votre courtier les attestations nécessaires, de remplir une demande dans une langue étrangère et de suivre la réponse. La première demande dans un pays demande souvent plusieurs heures ; les suivantes vont plus vite. Le risque principal n'est pas le temps, c'est l'erreur de forme découverte trop tard, lorsque le délai de réclamation est passé.`,
+    text: `Il n'est pas nul. Comptez le temps d'identifier le bon formulaire, d'obtenir un certificat de résidence visé par votre centre des impôts, de réclamer à votre courtier les attestations nécessaires, de remplir une demande dans une langue étrangère et de suivre la réponse. La première demande dans un pays demande souvent plusieurs heures ; les suivantes vont plus vite. Le risque principal reste l'erreur de forme découverte trop tard, lorsque le délai de réclamation est passé.`,
   },
 
   // ───────────────────────────── 4. Alternatives

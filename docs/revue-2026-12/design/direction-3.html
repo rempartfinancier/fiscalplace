@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction 3 · Le guichet des questions · FiscalPlace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#ffffff;--ink:#0f1115;--soft:#5b616e;--line:#e4e6eb;--grey:#f3f4f6;--cobalt:#2643d9;--cobalt-deep:#1b33b0;--sun:#ffd84d;--red:#c73a24;--green:#127a4b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+  .m{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .w{max-width:1200px;margin:0 auto;padding:0 20px}
+  a{color:var(--cobalt)}
+  .ph{display:inline-block;font:500 12px/1.4 "JetBrains Mono",monospace;color:#5c4a00;background:#fff4c2;border:1px dashed #d4a900;border-radius:6px;padding:3px 8px;letter-spacing:0}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font:600 16px/1 Inter,sans-serif;border-radius:999px;padding:16px 24px;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+  .btn-c{background:var(--cobalt);color:#fff}.btn-c:hover{background:var(--cobalt-deep)}
+  .btn-o{border-color:var(--ink);color:var(--ink);background:#fff}
+
+  header .w{display:flex;justify-content:space-between;align-items:center;height:70px}
+  .logo{font:800 22px/1 "Inter Tight",sans-serif;color:var(--ink);text-decoration:none;letter-spacing:-.03em}
+  .logo i{font-style:normal;background:var(--sun);padding:0 4px;border-radius:4px}
+  header nav{display:flex;gap:22px;align-items:center;font-size:15px;font-weight:500}
+  header nav a{color:var(--ink);text-decoration:none}
+  @media(max-width:820px){header nav a.hide{display:none}}
+
+  /* hero question */
+  .hero{padding:56px 0 48px}
+  .hero h1{font-size:clamp(40px,7.2vw,88px);font-weight:800;max-width:14ch}
+  .hero h1 span{color:var(--cobalt)}
+  .hero p.sub{font-size:19px;color:var(--soft);max-width:58ch;margin:22px 0 30px}
+  .askbox{border:2px solid var(--ink);border-radius:20px;padding:10px;display:grid;grid-template-columns:1fr 260px auto;gap:10px;align-items:stretch;background:#fff;box-shadow:8px 8px 0 var(--ink)}
+  .askbox label{position:absolute;left:-9999px}
+  .askbox textarea,.askbox input{font:17px Inter,sans-serif;border:0;background:var(--grey);border-radius:12px;padding:16px;color:var(--ink);width:100%}
+  .askbox textarea{resize:none;height:60px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .chips button{font:500 14px Inter,sans-serif;background:var(--grey);border:1px solid var(--line);border-radius:999px;padding:9px 14px;color:var(--ink);cursor:pointer}
+  .chips button:hover{border-color:var(--ink)}
+  .askmeta{display:flex;gap:14px;align-items:center;margin-top:20px;font-size:14px;color:var(--soft);flex-wrap:wrap}
+  .stack{display:flex}
+  .stack span{width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:var(--sun);margin-left:-8px}
+  .stack span:first-child{margin-left:0;background:#c9d2ff}.stack span:nth-child(3){background:#d8f0e3}
+  @media(max-width:820px){.askbox{grid-template-columns:1fr;box-shadow:5px 5px 0 var(--ink)}.askbox textarea{height:110px}}
+
+  /* black stat strip */
+  .strip{background:var(--ink);color:#fff;padding:44px 0}
+  .strip .w{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px;align-items:end}
+  .strip p{margin:0;color:#b9bdc7;font-size:15px}
+  .strip .m{font-size:clamp(34px,4.6vw,56px);font-weight:700;display:block;line-height:1}
+  .strip h2{font-size:24px;color:#fff}
+  .r{color:#ff8a73}.c{color:#9fb0ff}.s{color:var(--sun)}
+  @media(max-width:820px){.strip .w{grid-template-columns:1fr 1fr}.strip .w>div:first-child{grid-column:1/-1}}
+
+  section{padding:80px 0}
+  .sec-h{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:end;margin-bottom:36px}
+  .sec-h h2{font-size:clamp(30px,4.2vw,50px);font-weight:800}
+  .sec-h p{color:var(--soft);margin:0}
+  @media(max-width:820px){.sec-h{grid-template-columns:1fr}}
+
+  /* Q&A cards */
+  .qa{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .q{border:1px solid var(--line);border-radius:18px;padding:24px;background:#fff;display:flex;flex-direction:column;gap:12px}
+  .q h3{font-size:21px;font-weight:700}
+  .q p{margin:0;color:var(--soft);font-size:16px}
+  .q .ans{font-size:28px;font-weight:700;color:var(--ink)}
+  .q a{font-weight:600;font-size:15px;margin-top:auto}
+  .q.y{background:var(--sun);border-color:var(--sun)}
+  .q.y p{color:#3d3500}
+  @media(max-width:960px){.qa{grid-template-columns:1fr 1fr}}@media(max-width:640px){.qa{grid-template-columns:1fr}}
+
+  /* team */
+  .grey{background:var(--grey)}
+  .team{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{background:#fff;border-radius:18px;padding:18px;border:1px solid var(--line)}
+  .card .pic{aspect-ratio:1;border-radius:14px;background:repeating-linear-gradient(135deg,#eef0f4 0 10px,#e4e7ee 10px 20px);display:flex;align-items:flex-end;padding:10px;margin-bottom:14px}
+  .card h3{font-size:18px;margin-bottom:6px}
+  .card p{margin:8px 0 0;font-size:14px;color:var(--soft)}
+  .card.rule{background:var(--ink);color:#fff;border-color:var(--ink);display:flex;flex-direction:column;justify-content:space-between}
+  .card.rule p{color:#c7cad2;font-size:15px}
+  .card.rule .m{font-size:40px;font-weight:700;color:var(--sun)}
+  @media(max-width:960px){.team{grid-template-columns:1fr 1fr}}@media(max-width:600px){.team{grid-template-columns:1fr}header nav{gap:12px}header nav a.m{font-size:13px;white-space:nowrap}}
+
+  /* pricing */
+  .bar{display:flex;height:64px;border-radius:14px;overflow:hidden;border:2px solid var(--ink)}
+  .bar div{display:flex;flex-direction:column;justify-content:center;padding:0 14px;border-left:2px solid var(--ink);font-size:13px}
+  .bar div:first-child{border-left:0}
+  .bar b{font:700 20px "JetBrains Mono",monospace}
+  .bar-l{display:flex;justify-content:space-between;font:500 13px "JetBrains Mono",monospace;color:var(--soft);margin-top:8px}
+  .ex{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+  .ex div{border:1px solid var(--line);border-radius:18px;padding:22px}
+  .ex .m{font-size:34px;font-weight:700;display:block}
+  .ex p{margin:6px 0 0;color:var(--soft);font-size:15px}
+  .ex .net{background:var(--green);color:#fff;border-color:var(--green)}
+  .ex .net p{color:#d4f0e2}
+  @media(max-width:820px){.bar{height:auto;flex-direction:column}.bar div{border-left:0;border-top:2px solid var(--ink);padding:10px 14px;flex:auto!important}.bar div:first-child{border-top:0}.ex{grid-template-columns:1fr}}
+
+  /* no-go */
+  .nogo{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .nogo div{border-top:6px solid var(--ink);padding-top:16px}
+  .nogo h3{font-size:22px;margin-bottom:8px}
+  .nogo p{margin:0;color:var(--soft)}
+  @media(max-width:820px){.nogo{grid-template-columns:1fr}}
+
+  .proof{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+  .proof .q{min-height:200px}
+  .final{background:var(--cobalt);color:#fff;border-radius:28px;padding:56px 40px;text-align:center}
+  .final h2{font-size:clamp(32px,5vw,60px);font-weight:800}
+  .final p{color:#dfe4ff;margin:16px auto 28px;max-width:54ch}
+  .final .btn-o{border-color:#fff;background:transparent;color:#fff}
+  .final .btn-w{background:#fff;color:var(--cobalt)}
+  footer{padding:40px 0 56px;color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="w">
+    <a class="logo" href="#">fiscal<i>place</i></a>
+    <nav aria-label="Navigation principale">
+      <a class="hide" href="#">Questions</a><a class="hide" href="#">Pays</a><a class="hide" href="#">Tarifs</a>
+      <a href="tel:+33184163791" class="m">01 84 16 37 91</a>
+      <a class="btn btn-o" href="#" style="padding:10px 16px;font-size:14px">Connexion</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="w">
+      <h1>Posez votre question sur vos <span>dividendes étrangers.</span></h1>
+      <p class="sub">Vous pouvez nous écrire en une phrase, même si vous ne connaissez pas le vocabulaire fiscal. Une personne de l'équipe lit chaque question et y répond par écrit, avec les taux qui s'appliquent à votre cas.</p>
+      <form class="askbox" action="#" method="post">
+        <label for="q3">Votre question</label>
+        <textarea id="q3" name="question" placeholder="Pourquoi les États-Unis me prennent-ils 30 % ?"></textarea>
+        <label for="e3">Votre e-mail</label>
+        <input id="e3" type="email" name="email" autocomplete="email" placeholder="Votre e-mail pour la réponse">
+        <button class="btn btn-c" type="submit">Envoyer</button>
+      </form>
+      <div class="chips" aria-label="Exemples de questions">
+        <button type="button">Combien puis-je récupérer sur mes actions suisses&nbsp;?</button>
+        <button type="button">Mon W-8BEN est-il encore valable&nbsp;?</button>
+        <button type="button">Est-il trop tard pour mes dividendes de 2023&nbsp;?</button>
+        <button type="button">Que me coûte votre service&nbsp;?</button>
+      </div>
+      <div class="askmeta">
+        <span class="stack" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>L'équipe qui vous répond est présentée plus bas : <span class="ph">[PRÉNOMS À COMPLÉTER]</span>. N'envoyez aucun relevé par ce formulaire.</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" role="region" aria-label="Exemple chiffré suisse">
+    <div class="w">
+      <div><h2>Sur 10&nbsp;000&nbsp;CHF de dividendes suisses, la Suisse retient 3&nbsp;500&nbsp;CHF alors que la convention n'en autorise que 1&nbsp;500.</h2><p>Taux indicatifs pour un résident fiscal de France, revus au 15 juillet 2026.</p></div>
+      <div><span class="m r">3&nbsp;500</span><p>CHF retenus à 35&nbsp;% par la Suisse</p></div>
+      <div><span class="m c">1&nbsp;500</span><p>CHF dus selon la convention, à 15&nbsp;%</p></div>
+      <div><span class="m s">2&nbsp;000</span><p>CHF que vous pouvez demander à récupérer</p></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="w">
+      <div class="sec-h"><h2>Les questions que l'on nous pose, avec leur réponse.</h2><p>Nous répondons ici aux questions les plus directes, y compris celles qui ne nous arrangent pas commercialement.</p></div>
+      <div class="qa">
+        <article class="q"><h3>Combien la Suisse me prend-elle de trop&nbsp;?</h3><span class="ans m">20 points</span><p>La Suisse retient 35&nbsp;% alors que la convention n'autorise que 15&nbsp;%. Vous disposez de trois ans après la fin de l'année du versement pour réclamer l'écart.</p><a href="#">Voir la fiche Suisse</a></article>
+        <article class="q"><h3>Et pour mes actions américaines&nbsp;?</h3><span class="ans m">30&nbsp;% → 15&nbsp;%</span><p>Un W-8BEN valide chez votre courtier ramène la retenue à 15&nbsp;% dès le versement. Le formulaire expire à la fin de la troisième année civile qui suit sa signature.</p><a href="#">Vérifier mon W-8BEN</a></article>
+        <article class="q y"><h3>Que me coûte votre service&nbsp;?</h3><span class="ans m">0&nbsp;€ d'avance</span><p>Nous prenons une commission seulement sur ce qui vous est remboursé, avec un plancher de 39&nbsp;€ et un plafond de 5&nbsp;000&nbsp;€ par dossier.</p><a href="#tarifs" style="color:var(--ink)">Lire le barème</a></article>
+        <article class="q"><h3>Combien de temps faut-il attendre&nbsp;?</h3><span class="ans m">+12 mois</span><p>Cela dépend du pays. En Allemagne, l'instruction dépasse souvent douze mois, et votre espace affiche les délais constatés pour chaque administration.</p><a href="#">Le processus en détail</a></article>
+        <article class="q"><h3>Les Finlandais me prennent 30&nbsp;%, est-ce normal&nbsp;?</h3><span class="ans m">0&nbsp;% dû</span><p>Pour un résident de France, la convention avec la Finlande prévoit 0&nbsp;% sur les dividendes de portefeuille, donc l'intégralité de la retenue est en principe récupérable.</p><a href="#">Voir la fiche Finlande</a></article>
+        <article class="q"><h3>Est-ce que je peux le faire moi-même&nbsp;?</h3><span class="ans m">C'est possible</span><p>Avec un seul pays, un petit montant et du temps devant vous, vous pouvez faire la démarche vous-même. Nos fiches pays et notre guide gratuit vous y aident.</p><a href="#">Comparer les options</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="grey">
+    <div class="w">
+      <div class="sec-h"><h2>Qui répond à vos questions&nbsp;?</h2><p>Les personnes qui lisent vos messages sont celles qui préparent et déposent les dossiers. Nos outils font la lecture des relevés et la mise en forme des formulaires.</p></div>
+      <div class="team">
+        <div class="card"><div class="pic"><span class="ph">[PHOTO À COMPLÉTER]</span></div><h3><span class="ph">[PRÉNOM NOM]</span></h3><p><span class="ph">[RÔLE À COMPLÉTER]</span></p></div>
+        <div class="card"><div class="pic"><span class="ph">[PHOTO À COMPLÉTER]</span></div><h3><span class="ph">[PRÉNOM NOM]</span></h3><p><span class="ph">[RÔLE À COMPLÉTER]</span></p></div>
+        <div class="card"><div class="pic"><span class="ph">[PHOTO À COMPLÉTER]</span></div><h3><span class="ph">[PRÉNOM NOM]</span></h3><p><span class="ph">[RÔLE À COMPLÉTER]</span></p></div>
+        <div class="card rule"><span class="m">10&nbsp;000&nbsp;€</span><p>Au-delà de ce remboursement estimé, une personne de l'équipe relit toujours le dossier avant son dépôt, et cette règle ne peut pas être désactivée.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tarifs">
+    <div class="w">
+      <div class="sec-h"><h2>Combien cela coûte-t-il, exactement&nbsp;?</h2><p>Le barème est marginal par tranche, comme l'impôt sur le revenu : chaque part du montant récupéré est facturée à son propre taux.</p></div>
+      <div class="bar" role="img" aria-label="Barème : 25 % jusqu'à 2 500 €, 18 % jusqu'à 15 000 €, 12 % jusqu'à 75 000 €, 8 % au-delà">
+        <div style="flex:1;background:#fff4c2"><b>25 %</b>jusqu'à 2&nbsp;500&nbsp;€</div>
+        <div style="flex:1.4;background:#fff"><b>18 %</b>de 2&nbsp;500 à 15&nbsp;000&nbsp;€</div>
+        <div style="flex:1.8;background:#eef1ff"><b>12 %</b>de 15&nbsp;000 à 75&nbsp;000&nbsp;€</div>
+        <div style="flex:1.2;background:#d8f0e3"><b>8 %</b>au-delà de 75&nbsp;000&nbsp;€</div>
+      </div>
+      <div class="bar-l"><span>Plancher 39&nbsp;€</span><span>Plafond 5&nbsp;000&nbsp;€ par dossier</span></div>
+      <div class="ex">
+        <div><span class="m">2&nbsp;840&nbsp;€</span><p>récupérés pour vous dans cet exemple</p></div>
+        <div><span class="m">686,20&nbsp;€</span><p>de commission, soit 625&nbsp;€ sur la première tranche et 61,20&nbsp;€ sur la suivante</p></div>
+        <div class="net"><span class="m">2&nbsp;153,80&nbsp;€</span><p>versés sur votre compte, pour un taux effectif de 24,2&nbsp;%</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="w">
+      <div class="sec-h"><h2>Dans quels cas vaut-il mieux ne rien déposer&nbsp;?</h2><p>Nous vous le disons avant que vous ne payiez quoi que ce soit.</p></div>
+      <div class="nogo">
+        <div><h3>🇬🇧 Royaume-Uni</h3><p>Les dividendes ordinaires ne subissent aucune retenue, donc il n'y a rien à récupérer.</p></div>
+        <div><h3>🇳🇱 Pays-Bas</h3><p>La retenue de 15&nbsp;% est déjà égale au taux conventionnel pour un particulier résident de France.</p></div>
+        <div><h3>Petits montants</h3><p>Avec un plancher de 39&nbsp;€, il est souvent plus rentable de regrouper plusieurs années de dividendes avant de déposer.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grey">
+    <div class="w">
+      <div class="sec-h"><h2>Les avis de nos clients seront publiés ici.</h2><p>Nous publierons uniquement des avis de clients identifiables dont le dossier a été soldé.</p></div>
+      <div class="proof">
+        <article class="q"><p style="font-size:20px;color:var(--ink)"><span class="ph">[À REMPLACER PAR UN VRAI TÉMOIGNAGE CLIENT]</span></p><p><span class="ph">[PRÉNOM, VILLE, MONTANT RÉCUPÉRÉ À COMPLÉTER]</span></p></article>
+        <article class="q"><h3>Qui sommes-nous, juridiquement&nbsp;?</h3><p><span class="ph">[DÉNOMINATION SOCIALE ET SIREN À COMPLÉTER]</span></p><p><span class="ph">[ASSUREUR RC PRO À COMPLÉTER]</span></p><p>Nous préparons et suivons des démarches de remboursement. Nous ne donnons pas de conseil fiscal personnalisé.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <div class="final">
+        <h2>Vous avez encore une question&nbsp;?</h2>
+        <p>Écrivez-la en haut de cette page, appelez le 01&nbsp;84&nbsp;16&nbsp;37&nbsp;91, ou lancez le simulateur pour obtenir un montant en deux minutes, sans e-mail.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <a class="btn btn-w" href="#q3">Poser ma question</a>
+          <a class="btn btn-o" href="#">Calculer mon trop-perçu</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="w">
+    <p>FiscalPlace fournit un service spécialisé de démarches administratives et fiscales. Les taux et délais affichés sont indicatifs et vérifiés dossier par dossier avant tout dépôt.</p>
+    <p>© 2026 FiscalPlace · <span class="ph">[DÉNOMINATION SOCIALE ET SIREN À COMPLÉTER]</span></p>
+  </div>
+</footer>
+<script>
+  document.querySelectorAll('.chips button').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById('q3');t.value=b.textContent.replace(/\u00a0/g,' ');t.focus();});});
+</script>
+</body>
+</html>

@@ -114,7 +114,7 @@ const copy: Localized<ReliefCopy> = {
     metaTitle:
       "Relief at source : le taux conventionnel appliqué dès le versement, pays par pays",
     metaDescription:
-      "Le relief at source, c'est le bon taux de retenue appliqué au moment où le dividende tombe — rien à récupérer ensuite. Nous mettons en place les documents pays par pays, à forfait, et nous vous disons honnêtement où le mécanisme n'existe pas.",
+      "Le relief at source consiste à appliquer le taux conventionnel au moment du versement du dividende, sans demande de remboursement ensuite. Nous mettons en place les documents pays par pays, à forfait, et nous indiquons où le mécanisme n'existe pas.",
     leadServiceLabel: "Relief at source",
     hero: {
       kicker: "Service à forfait · relief at source",
@@ -144,7 +144,7 @@ const copy: Localized<ReliefCopy> = {
     map: {
       kicker: "Le registre",
       title: "Où c'est possible, où ça ne l'est pas",
-      lede: "La moitié du travail consiste à savoir où le mécanisme existe réellement pour un particulier. Voici la réponse, pays par pays.",
+      lede: "Le mécanisme n'existe pas dans tous les pays pour un particulier. Situation pays par pays :",
       possibleTitle: "Taux réduit possible dès le versement",
       possibleBadge: "à la source",
       impossibleTitle: "Pas de voie praticable pour un particulier",
@@ -157,7 +157,7 @@ const copy: Localized<ReliefCopy> = {
     steps: {
       kicker: "La démarche",
       title: "Ce que nous faisons, concrètement",
-      lede: "Un audit honnête d'abord, les documents ensuite — jamais l'inverse.",
+      lede: "Un audit d'abord, les documents ensuite.",
       items: [
         {
           title: "Nous auditons vos lignes et votre courtier — gratuitement",
@@ -180,7 +180,7 @@ const copy: Localized<ReliefCopy> = {
     price: {
       kicker: "Prix",
       title: "Les briques du relief at source, à forfait",
-      lede: "Le relief at source n'est pas un abonnement : c'est un jeu de documents corrects, en place au bon moment. Chacun a un prix public.",
+      lede: "Le relief at source est facturé par document, au tarif de la grille publique.",
       w8benLabel: "W-8BEN — dividendes américains, personne physique",
       w8benELabel: "W-8BEN-E — entités",
       certLabel: "certificat de résidence — quand le pays l'exige à la source",
@@ -190,7 +190,7 @@ const copy: Localized<ReliefCopy> = {
     pitfalls: {
       kicker: "Transparence",
       title: "Ce qui peut coincer",
-      lede: "Le relief at source est le mécanisme le plus efficace du secteur — quand il fonctionne. Voici ses quatre limites réelles.",
+      lede: "Le relief at source a quatre limites :",
       items: (recoveryOnlyNames) => [
         {
           title: "Tous les courtiers ne le proposent pas",
@@ -248,7 +248,7 @@ const copy: Localized<ReliefCopy> = {
         {
           question: "Dois-je changer de courtier pour un établissement qui gère le relief at source ?",
           answer:
-            "Ce n'est pas à nous de vous le dire : le choix d'un courtier engage bien d'autres critères — frais, marchés, service — et nous ne recommandons aucun établissement. Notre rôle est factuel : vous dire précisément ce que votre courtier actuel peut appliquer, et récupérer ce qui passe à travers.",
+            "Nous ne recommandons aucun établissement : le choix d'un courtier dépend d'autres critères, comme les frais, les marchés et le service. Notre rôle est factuel : vous dire précisément ce que votre courtier actuel peut appliquer, et récupérer ce qui passe à travers.",
         },
         {
           question: "Combien ça coûte au total ?",
@@ -265,7 +265,7 @@ const copy: Localized<ReliefCopy> = {
     metaTitle:
       "Relief at source: the treaty rate applied at payment time, country by country",
     metaDescription:
-      "Relief at source means the right withholding rate applied the moment the dividend lands — nothing to claw back afterwards. We set up the documents country by country, at fixed fees, and tell you honestly where the mechanism does not exist.",
+      "Relief at source means applying the treaty rate at the moment the dividend is paid, with no refund claim afterwards. We set up the documents country by country, at fixed fees, and tell you where the mechanism does not exist.",
     leadServiceLabel: "Relief at source",
     hero: {
       kicker: "Fixed-fee service · relief at source",
@@ -295,7 +295,7 @@ const copy: Localized<ReliefCopy> = {
     map: {
       kicker: "The ledger",
       title: "Where it works, and where it does not",
-      lede: "Half the job is knowing where the mechanism actually exists for an individual. Here is the answer, country by country.",
+      lede: "The mechanism does not exist in every country for an individual. Situation country by country:",
       possibleTitle: "Reduced rate possible at payment time",
       possibleBadge: "at source",
       impossibleTitle: "No practical route for individuals",
@@ -308,7 +308,7 @@ const copy: Localized<ReliefCopy> = {
     steps: {
       kicker: "The process",
       title: "What we actually do",
-      lede: "An honest audit first, the documents second — never the other way round.",
+      lede: "An audit first, the documents second.",
       items: [
         {
           title: "We audit your holdings and your broker — for free",
@@ -331,7 +331,7 @@ const copy: Localized<ReliefCopy> = {
     price: {
       kicker: "Pricing",
       title: "The building blocks of relief at source, at fixed fees",
-      lede: "Relief at source is not a subscription: it is a set of correct documents, in place at the right time. Each has a public price.",
+      lede: "Relief at source is charged per document, at the price in the public grid.",
       w8benLabel: "W-8BEN — US dividends, individuals",
       w8benELabel: "W-8BEN-E — entities",
       certLabel: "residence certificate — where the country requires it at source",
@@ -341,7 +341,7 @@ const copy: Localized<ReliefCopy> = {
     pitfalls: {
       kicker: "Straight talk",
       title: "What can go wrong",
-      lede: "Relief at source is the most efficient mechanism in the field — when it works. Here are its four real limits.",
+      lede: "Relief at source has four limits:",
       items: (recoveryOnlyNames) => [
         {
           title: "Not every broker offers it",
@@ -399,7 +399,7 @@ const copy: Localized<ReliefCopy> = {
         {
           question: "Should I switch to a broker that handles relief at source?",
           answer:
-            "That is not ours to say: choosing a broker involves many other criteria — fees, markets, service — and we recommend no institution. Our role is factual: telling you precisely what your current broker can apply, and recovering whatever slips through.",
+            "We recommend no institution: choosing a broker depends on other criteria such as fees, markets and service. Our role is factual: telling you precisely what your current broker can apply, and recovering whatever slips through.",
         },
         {
           question: "How much does it cost in total?",

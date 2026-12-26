@@ -178,11 +178,11 @@ const copy: Localized<MonitoringCopy> = {
     },
     honest: {
       kicker: "Transparence",
-      title: "Ce que l'abonnement n'est pas",
-      lede: "Trois limites assumées, écrites noir sur blanc — parce qu'un client de veille bien informé est un client qui reste.",
+      title: "Ce que l'abonnement ne couvre pas",
+      lede: "Trois limites de l'abonnement.",
       items: [
         {
-          title: "Nous surveillons. Nous ne déposons pas sans vous.",
+          title: "Nous surveillons vos lignes et ne déposons rien sans votre accord.",
           body: "Aucune demande de remboursement ne part automatiquement : chaque alerte propose une action, la décision reste la vôtre. Un dépôt engage un mandat et des documents signés de votre main — il reste un choix explicite, dossier par dossier.",
         },
         {
@@ -238,7 +238,7 @@ const copy: Localized<MonitoringCopy> = {
         {
           question: "Est-ce que ça remplace le diagnostic gratuit ?",
           answer:
-            "Non, et ce n'est pas le but : le diagnostic ponctuel reste gratuit pour tout le monde, abonné ou pas. L'abonnement sert quand les lignes bougent tous les mois et que la question n'est plus « ai-je un trop-perçu ? » mais « lequel de mes trop-perçus expire en premier ? ».",
+            "Non : le diagnostic ponctuel reste gratuit pour tout le monde, abonné ou non. L'abonnement sert quand les lignes bougent tous les mois et que la question n'est plus « ai-je un trop-perçu ? » mais « lequel de mes trop-perçus expire en premier ? ».",
         },
       ],
     },
@@ -303,7 +303,7 @@ const copy: Localized<MonitoringCopy> = {
     },
     steps: {
       kicker: "The process",
-      title: "What we actually do",
+      title: "What we do",
       lede: "The subscription works around the clock; you only step in when it is time to decide.",
       items: [
         {
@@ -326,11 +326,11 @@ const copy: Localized<MonitoringCopy> = {
     },
     honest: {
       kicker: "Straight talk",
-      title: "What the subscription is not",
-      lede: "Three limits, stated in plain writing — because a well-informed monitoring client is a client who stays.",
+      title: "What the subscription does not cover",
+      lede: "Three limits of the subscription.",
       items: [
         {
-          title: "We watch. We do not file without you.",
+          title: "We monitor your holdings and file nothing without your approval.",
           body: "No refund claim goes out automatically: each alert proposes an action, and the decision stays yours. A filing involves a mandate and documents signed by your hand — it remains an explicit choice, claim by claim.",
         },
         {
@@ -374,7 +374,7 @@ const copy: Localized<MonitoringCopy> = {
           answer: `Per monitored portfolio: ${monthly} per month or ${yearly} per year each. A family office with four distinct pockets counts four portfolios. For a firm tracking dozens of clients, the white-label offer is usually the better fit — let's talk.`,
         },
         {
-          question: "What actually happens when an alert fires?",
+          question: "What happens when an alert fires?",
           answer:
             "You are notified, and the line moves to 'decision needed' on your dashboard: amount at stake, exact deadline, documents required to file. You then choose to launch the recovery, file yourself, or pass. Nothing goes out without your consent.",
         },
@@ -386,7 +386,7 @@ const copy: Localized<MonitoringCopy> = {
         {
           question: "Does it replace the free diagnostic?",
           answer:
-            "No, and it is not meant to: the one-off diagnostic stays free for everyone, subscriber or not. The subscription earns its keep when holdings move every month and the question is no longer 'am I over-withheld?' but 'which of my over-withholdings expires first?'.",
+            "No: the one-off diagnostic stays free for everyone, subscriber or not. The subscription earns its keep when holdings move every month and the question is no longer 'am I over-withheld?' but 'which of my over-withholdings expires first?'.",
         },
       ],
     },

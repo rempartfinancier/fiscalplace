@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction 1 · Le grand livre signé · FiscalPlace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4f7f3;--ink:#152119;--mine:#54625b;--rule:#dce4dd;--brand:#0a5c3e;--brand-deep:#084a32;
+    --debit:#9e2b1f;--gold:#c9a227;--gold-ink:#7a6017;--gold-wash:#f5e7b2;--tint-green:#e9f3ee;--tint-gold:#fbf4dc;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Besley,Georgia,serif;font-weight:600;line-height:1.2;margin:0;text-wrap:balance}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  a{color:var(--brand)}
+  .kicker{font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mine);margin:0 0 12px}
+  .lede{color:var(--mine);max-width:62ch;font-size:17px}
+  .ph{display:inline-block;font:500 12px/1.4 "IBM Plex Mono",monospace;color:var(--gold-ink);background:var(--tint-gold);border:1px dashed var(--gold);border-radius:4px;padding:3px 7px}
+  .hatch{background-image:repeating-linear-gradient(45deg,var(--gold) 0,var(--gold) 1px,transparent 1px,transparent 5px)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px/1 "IBM Plex Sans",sans-serif;border-radius:6px;padding:14px 20px;text-decoration:none;border:1px solid transparent;cursor:pointer}
+  .btn-primary{background:var(--brand);color:#fff}.btn-primary:hover{background:var(--brand-deep)}
+  .btn-ghost{background:#fff;color:var(--ink);border-color:var(--rule)}
+  .trust{font:12px/1.4 "IBM Plex Mono",monospace;color:var(--mine);margin-top:10px}
+
+  /* header */
+  header{border-bottom:1px solid var(--rule);background:var(--paper)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .logo{font:700 20px/1 Besley,serif;color:var(--ink);text-decoration:none}
+  .logo span{color:var(--brand)}
+  .nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px}
+  .nav ul a{color:var(--ink);text-decoration:none}
+  .nav .tel{font:500 13px "IBM Plex Mono",monospace;color:var(--ink);text-decoration:none}
+  @media(max-width:860px){.nav ul{display:none}}
+
+  /* question band */
+  .ask{background:#fff;border-bottom:1px solid var(--rule)}
+  .ask .wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:28px;padding-top:22px;padding-bottom:22px;align-items:center}
+  .ask h2{font-size:20px}
+  .ask p{margin:6px 0 0;color:var(--mine);font-size:14px}
+  .ask form{display:grid;grid-template-columns:1.6fr 1fr auto;gap:10px;align-items:end}
+  .field label{display:block;font:500 12px/1 "IBM Plex Mono",monospace;color:var(--mine);margin-bottom:6px;letter-spacing:.04em}
+  .field input,.field textarea{width:100%;font:15px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:12px}
+  .field textarea{resize:vertical;min-height:48px;height:48px}
+  .ask small{grid-column:1/-1;color:var(--mine);font-size:12px}
+  @media(max-width:860px){.ask .wrap{grid-template-columns:1fr}.ask form{grid-template-columns:1fr}.field textarea{height:96px}}
+
+  /* hero */
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:64px;padding-bottom:72px}
+  .hero h1{font-size:clamp(30px,4vw,44px)}
+  .hero h1 .n{font-family:"IBM Plex Mono",monospace;font-size:.84em;letter-spacing:-.02em}
+  .debit{color:var(--debit)}.brand{color:var(--brand)}
+  .hero .sub{margin:20px 0 28px;color:var(--mine);font-size:18px;max-width:56ch}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .entry{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:26px 26px 20px;box-shadow:0 8px 24px rgba(21,33,25,.08)}
+  .entry-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:8px}
+  .entry-head strong{font:600 15px Besley,serif}
+  .line{display:flex;align-items:baseline;padding:10px 0;font-size:15px}
+  .line .lbl{white-space:nowrap}
+  .leaders{flex:1;min-width:24px;margin:0 8px;border-bottom:2px dotted var(--rule);transform:translateY(-.35em)}
+  .line .amt{font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+  .line.hl{background:var(--gold-wash);margin:6px -10px;padding:10px}
+  .double{border-bottom:4px double var(--ink);margin:6px 0 14px}
+  .gauge{height:10px;border-radius:2px;display:flex;overflow:hidden;border:1px solid var(--rule);margin:10px 0 6px}
+  .gauge .ok{background:var(--brand);width:42.857%}
+  .gauge .gap{width:57.143%}
+  .legend{display:flex;justify-content:space-between;font:12px "IBM Plex Mono",monospace;color:var(--mine)}
+  .signed{display:flex;gap:12px;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid var(--rule)}
+  .avatar{width:40px;height:40px;border-radius:6px;border:1px dashed var(--gold);flex:none}
+  .signed p{margin:0;font-size:13px;color:var(--mine)}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;gap:32px}.entry{padding:20px 16px}.line .lbl{white-space:normal}.line.hl{margin:6px -6px;padding:10px 6px}}
+
+  section{padding:72px 0}
+  .white{background:#fff;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  h2.title{font-size:clamp(24px,3vw,32px);max-width:28ch}
+
+  /* registry */
+  .tbl{margin-top:28px;overflow-x:auto;border:1px solid var(--rule);border-radius:6px}
+  table{width:100%;min-width:620px;border-collapse:collapse;background:#fff;font-size:15px}
+  th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--rule)}
+  thead th{font:500 12px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--mine)}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+  tbody th{font-weight:500}
+  .mg{display:inline-flex;align-items:center;gap:8px}
+  .mg i{display:inline-flex;width:70px;height:8px;border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+  .mg b{display:block;background:var(--brand)}
+  .mg u{display:block;text-decoration:none}
+  .badge{font:500 11px "IBM Plex Mono",monospace;color:var(--mine);border:1px solid var(--rule);border-radius:4px;padding:2px 6px}
+  .note{font-size:13px;color:var(--mine);margin-top:12px}
+
+  /* team */
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
+  .person{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:20px}
+  .portrait{aspect-ratio:4/3;border-radius:4px;border:1px solid var(--rule);display:flex;align-items:flex-end;padding:10px;margin-bottom:16px}
+  .person h3{font-size:18px;margin-bottom:4px}
+  .person p{margin:10px 0 0;font-size:14px;color:var(--mine)}
+  .commit{margin-top:28px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .commit div{border-left:3px solid var(--brand);padding:4px 0 4px 16px;font-size:15px}
+  @media(max-width:860px){.team{grid-template-columns:1fr}.commit{grid-template-columns:1fr}}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px;counter-reset:s}
+  .step{border-top:1px solid var(--ink);padding-top:16px}
+  .step .mono{color:var(--mine);font-size:13px}
+  .step h3{font-size:19px;margin:8px 0}
+  .step p{margin:0;color:var(--mine);font-size:15px}
+  @media(max-width:860px){.steps{grid-template-columns:1fr}}
+
+  /* pricing */
+  .price{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:32px;align-items:start}
+  .price table{min-width:0}
+  @media(max-width:860px){.price{grid-template-columns:1fr}}
+
+  /* honest */
+  .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
+  .case{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:20px}
+  .case h3{font-size:17px;margin-bottom:8px}
+  .case p{margin:0;font-size:15px;color:var(--mine)}
+  @media(max-width:860px){.cases{grid-template-columns:1fr}}
+
+  /* proof */
+  .proof{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;margin-top:32px}
+  .quote{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:24px}
+  .quote blockquote{margin:0 0 14px;font:500 19px/1.5 Besley,serif}
+  .legal{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:24px;font-size:14px}
+  .legal dt{font:500 12px "IBM Plex Mono",monospace;color:var(--mine);text-transform:uppercase;letter-spacing:.05em;margin-top:12px}
+  .legal dt:first-child{margin-top:0}
+  .legal dd{margin:4px 0 0}
+  @media(max-width:860px){.proof{grid-template-columns:1fr}}
+
+  .final{text-align:center}
+  .final h2{font-size:clamp(26px,3.4vw,36px)}
+  .final p{margin:14px auto 26px}
+  footer{border-top:1px solid var(--rule);padding:32px 0 48px;font-size:13px;color:var(--mine)}
+  footer p{max-width:90ch}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">Fiscal<span>Place</span></a>
+    <nav aria-label="Navigation principale"><ul>
+      <li><a href="#">Comment ça marche</a></li><li><a href="#">Pays</a></li><li><a href="#">Tarifs</a></li><li><a href="#">Ressources</a></li><li><a href="#">Connexion</a></li>
+    </ul></nav>
+    <a class="tel" href="tel:+33184163791">01 84 16 37 91</a>
+  </div>
+</header>
+
+<!-- Zone de question, en haut de page -->
+<aside class="ask" aria-labelledby="ask-title">
+  <div class="wrap">
+    <div>
+      <h2 id="ask-title">Vous avez une question sur vos dividendes étrangers&nbsp;?</h2>
+      <p>Posez-la ici avant de calculer quoi que ce soit. Une personne de l'équipe qui traite les dossiers la lit et vous répond par écrit.</p>
+    </div>
+    <form action="#" method="post">
+      <div class="field">
+        <label for="q1">Votre question</label>
+        <textarea id="q1" name="question" placeholder="Ma banque prélève 35 % sur mes dividendes suisses, puis-je récupérer la différence ?"></textarea>
+      </div>
+      <div class="field">
+        <label for="e1">Votre e-mail pour la réponse</label>
+        <input id="e1" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr">
+      </div>
+      <button class="btn btn-primary" type="submit">Envoyer ma question</button>
+      <small>N'envoyez aucun document par ce formulaire : les relevés passent uniquement par l'espace client chiffré.</small>
+    </form>
+  </div>
+</aside>
+
+<main>
+  <section class="hero" style="padding:0">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Retenue à la source · dividendes étrangers</p>
+        <h1>Sur <span class="n">10&nbsp;000&nbsp;CHF</span> de dividendes suisses, le fisc suisse vous a pris <span class="n debit">3&nbsp;500</span> alors que seuls <span class="n brand">1&nbsp;500</span> étaient dus.</h1>
+        <p class="sub">Nous récupérons la différence auprès de l'administration étrangère, pour votre compte. Vous n'avancez aucun frais, notre commission n'est prélevée que sur ce qui vous est effectivement remboursé, et le barème est publié en entier plus bas sur cette page.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#">Calculer mon trop-perçu</a>
+          <a class="btn btn-ghost" href="#tarifs">Nos tarifs, en clair</a>
+        </div>
+        <p class="trust">No win, no fee · Tarifs 100 % publics · FR / EN</p>
+      </div>
+
+      <div class="entry" role="figure" aria-label="Exemple d'écriture soldée pour un dividende suisse">
+        <div class="entry-head"><strong>Écriture n°&nbsp;CH-2025-001</strong><span class="mono" style="font-size:12px;color:var(--mine)">ART.&nbsp;10 CDI FR-CH</span></div>
+        <div class="line"><span class="lbl">Dividende brut</span><span class="leaders"></span><span class="amt">10&nbsp;000,00 CHF</span></div>
+        <div class="line"><span class="lbl">Retenue prélevée <span class="mono debit">35 %</span></span><span class="leaders"></span><span class="amt debit">−3&nbsp;500,00</span></div>
+        <div class="line"><span class="lbl">Dû par convention <span class="mono brand">15 %</span></span><span class="leaders"></span><span class="amt brand">−1&nbsp;500,00</span></div>
+        <div class="line hl"><span class="lbl"><strong>Trop-perçu récupérable</strong></span><span class="leaders"></span><span class="amt"><strong>2&nbsp;000,00 CHF</strong></span></div>
+        <div class="double"></div>
+        <div class="gauge" aria-hidden="true"><span class="ok"></span><span class="gap hatch"></span></div>
+        <div class="legend"><span>15 % dû</span><span>20 pts à récupérer</span></div>
+        <div class="signed">
+          <span class="avatar hatch" aria-hidden="true"></span>
+          <p>Écriture contrôlée par <span class="ph">[PRÉNOM NOM À COMPLÉTER]</span>, <span class="ph">[RÔLE À COMPLÉTER]</span>. Au-delà de 10&nbsp;000&nbsp;€ estimés, chaque dossier passe par une relecture humaine avant dépôt.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="white">
+    <div class="wrap">
+      <p class="kicker">Le registre</p>
+      <h2 class="title">Pour chaque pays, nous affichons ce qu'on vous prend et ce que la convention autorise.</h2>
+      <p class="lede">Le site couvre 19 pays. En voici six, dont deux où il n'y a rien à récupérer.</p>
+      <div class="tbl">
+        <table>
+          <caption class="sr" style="position:absolute;left:-9999px">Taux de retenue et écart récupérable pour un résident fiscal de France</caption>
+          <thead><tr><th scope="col">Pays</th><th scope="col">Prélevé</th><th scope="col">Dû par convention</th><th scope="col">Écart récupérable</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">🇨🇭 Suisse</th><td class="mono debit">35 %</td><td class="mono brand">15 %</td><td><span class="mg"><i><b style="width:42.9%"></b><u class="hatch" style="width:57.1%"></u></i><span class="mono" style="font-size:12px;color:var(--gold-ink)">20 pts</span></span></td></tr>
+            <tr><th scope="row">🇺🇸 États-Unis</th><td class="mono debit">30 %</td><td class="mono brand">15 %</td><td><span class="mg"><i><b style="width:50%"></b><u class="hatch" style="width:50%"></u></i><span class="mono" style="font-size:12px;color:var(--gold-ink)">15 pts</span></span></td></tr>
+            <tr><th scope="row">🇩🇪 Allemagne</th><td class="mono debit">26,375 %</td><td class="mono brand">15 %</td><td><span class="mg"><i><b style="width:56.9%"></b><u class="hatch" style="width:43.1%"></u></i><span class="mono" style="font-size:12px;color:var(--gold-ink)">11,375 pts</span></span></td></tr>
+            <tr><th scope="row">🇫🇮 Finlande</th><td class="mono debit">30 %</td><td class="mono brand">0 %</td><td><span class="mg"><i><u class="hatch" style="width:100%"></u></i><span class="mono" style="font-size:12px;color:var(--gold-ink)">30 pts</span></span></td></tr>
+            <tr><th scope="row">🇬🇧 Royaume-Uni</th><td class="mono debit">0 %</td><td class="mono brand">0 %</td><td><span class="mg"><i></i><span class="badge">rien à récupérer</span></span></td></tr>
+            <tr><th scope="row">🇳🇱 Pays-Bas</th><td class="mono debit">15 %</td><td class="mono brand">15 %</td><td><span class="mg"><i><b style="width:100%"></b></i><span class="badge">rien à récupérer</span></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Taux indicatifs pour une résidence fiscale en France, revus au 15 juillet 2026 et vérifiés dossier par dossier avant tout dépôt.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker">L'équipe</p>
+      <h2 class="title">Votre dossier est suivi par des personnes que vous pouvez nommer.</h2>
+      <p class="lede">Nos outils lisent les relevés et préparent les formulaires, puis une personne de l'équipe vérifie, dépose et répond à vos questions. Vous savez toujours qui s'occupe de votre dossier.</p>
+      <div class="team">
+        <article class="person"><div class="portrait hatch"><span class="ph">[PHOTO À COMPLÉTER]</span></div><h3><span class="ph">[PRÉNOM NOM À COMPLÉTER]</span></h3><span class="ph">[RÔLE ET PARCOURS À COMPLÉTER]</span><p>Rôle prévu dans le processus : relire chaque dossier avant son dépôt.</p></article>
+        <article class="person"><div class="portrait hatch"><span class="ph">[PHOTO À COMPLÉTER]</span></div><h3><span class="ph">[PRÉNOM NOM À COMPLÉTER]</span></h3><span class="ph">[RÔLE ET PARCOURS À COMPLÉTER]</span><p>Rôle prévu dans le processus : déposer les demandes et relancer les administrations.</p></article>
+        <article class="person"><div class="portrait hatch"><span class="ph">[PHOTO À COMPLÉTER]</span></div><h3><span class="ph">[PRÉNOM NOM À COMPLÉTER]</span></h3><span class="ph">[RÔLE ET PARCOURS À COMPLÉTER]</span><p>Rôle prévu dans le processus : répondre à vos questions par écrit ou au 01&nbsp;84&nbsp;16&nbsp;37&nbsp;91.</p></article>
+      </div>
+      <div class="commit">
+        <div>Une demande dont le remboursement estimé dépasse 10&nbsp;000&nbsp;€ est toujours relue par une personne avant d'être déposée, et cette règle ne peut pas être désactivée.</div>
+        <div>Quand votre question sort de notre périmètre, nous vous le disons, parce que nous préparons des démarches et ne donnons pas de conseil fiscal personnalisé.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="white">
+    <div class="wrap">
+      <p class="kicker">La méthode</p>
+      <h2 class="title">Vous déposez vos relevés, nous faisons les démarches, vous recevez le net.</h2>
+      <div class="steps">
+        <div class="step"><span class="mono">01</span><h3>Vous déposez vos relevés</h3><p>Vous importez vos relevés de courtage dans votre espace. Nous repérons les dividendes sur-prélevés et les délais de prescription qui courent, par exemple trois ans en Suisse et quatre ans en Allemagne.</p></div>
+        <div class="step"><span class="mono">02</span><h3>Nous déposons et relançons</h3><p>Nous préparons le formulaire officiel de chaque pays, comme le formulaire 83 pour la Suisse, puis nous suivons la demande jusqu'à la décision. Certaines administrations dépassent douze mois d'instruction, et votre espace l'affiche.</p></div>
+        <div class="step"><span class="mono">03</span><h3>Vous recevez le net</h3><p>Le remboursement arrive, notre commission est prélevée à ce moment-là et le solde vous est reversé. Dans votre registre, la ligne passe du hachuré au vert plein.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tarifs">
+    <div class="wrap">
+      <p class="kicker">Tarifs</p>
+      <h2 class="title">Le barème est public et il se calcule par tranche, comme l'impôt sur le revenu.</h2>
+      <div class="price">
+        <div class="tbl" style="margin-top:0">
+          <table>
+            <thead><tr><th scope="col">Tranche du montant récupéré</th><th scope="col">Taux</th></tr></thead>
+            <tbody>
+              <tr><td>Jusqu'à 2&nbsp;500&nbsp;€</td><td class="mono">25 %</td></tr>
+              <tr><td>De 2&nbsp;500&nbsp;€ à 15&nbsp;000&nbsp;€</td><td class="mono">18 %</td></tr>
+              <tr><td>De 15&nbsp;000&nbsp;€ à 75&nbsp;000&nbsp;€</td><td class="mono">12 %</td></tr>
+              <tr><td>Au-delà de 75&nbsp;000&nbsp;€</td><td class="mono">8 %</td></tr>
+            </tbody>
+          </table>
+          <p class="note" style="padding:0 16px 14px">Le plancher est de 39&nbsp;€ par dossier abouti et le plafond de 5&nbsp;000&nbsp;€ par dossier. Si la démarche n'aboutit pas, vous ne payez rien.</p>
+        </div>
+        <div class="entry">
+          <div class="entry-head"><strong>Exemple chiffré</strong><span class="mono" style="font-size:12px;color:var(--mine)">BARÈME MARGINAL</span></div>
+          <div class="line"><span class="lbl">Trop-perçu récupéré</span><span class="leaders"></span><span class="amt">2&nbsp;840,00 €</span></div>
+          <div class="line"><span class="lbl">25 % sur les 2&nbsp;500 premiers euros</span><span class="leaders"></span><span class="amt">−625,00</span></div>
+          <div class="line"><span class="lbl">18 % sur les 340 euros suivants</span><span class="leaders"></span><span class="amt">−61,20</span></div>
+          <div class="line hl"><span class="lbl"><strong>Net versé pour vous</strong></span><span class="leaders"></span><span class="amt brand"><strong>2&nbsp;153,80 €</strong></span></div>
+          <div class="double"></div>
+          <p class="note" style="margin:0">Sur cet exemple, la commission de 686,20&nbsp;€ représente un taux effectif de 24,2&nbsp;%.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="white">
+    <div class="wrap">
+      <p class="kicker">Transparence</p>
+      <h2 class="title">Nous vous disons aussi quand un dossier ne vaut pas la peine d'être déposé.</h2>
+      <div class="cases">
+        <div class="case"><h3>🇬🇧 Actions britanniques ordinaires</h3><p>Le Royaume-Uni ne prélève rien sur les dividendes ordinaires, donc il n'y a rien à récupérer et personne ne devrait vous facturer pour l'apprendre.</p></div>
+        <div class="case"><h3>🇳🇱 Actions néerlandaises</h3><p>Pour un particulier résident de France, la retenue de 15&nbsp;% correspond déjà au taux de la convention. Notre diagnostic conclut le plus souvent qu'il n'y a rien à déposer.</p></div>
+        <div class="case"><h3>🇺🇸 Actions américaines avec W-8BEN</h3><p>Si votre courtier applique déjà 15&nbsp;% grâce à un W-8BEN valide, il n'y a pas d'écart à récupérer. Vérifiez seulement la date de renouvellement du formulaire.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker">Avis clients</p>
+      <h2 class="title">Les avis publiés ici viennent de clients dont le dossier a été soldé.</h2>
+      <div class="proof">
+        <figure class="quote" style="margin:0">
+          <blockquote><span class="ph">[À REMPLACER PAR UN VRAI TÉMOIGNAGE CLIENT]</span></blockquote>
+          <figcaption style="font-size:14px;color:var(--mine)"><span class="ph">[PRÉNOM, VILLE, PAYS RÉCUPÉRÉ À COMPLÉTER]</span> · dossier soldé le <span class="ph">[DATE À COMPLÉTER]</span></figcaption>
+          <p class="note">Nombre de dossiers déposés à ce jour : <span class="ph">[CHIFFRE RÉEL À COMPLÉTER]</span></p>
+        </figure>
+        <dl class="legal">
+          <dt>Société</dt><dd><span class="ph">[DÉNOMINATION SOCIALE ET SIREN À COMPLÉTER]</span></dd>
+          <dt>Assurance</dt><dd><span class="ph">[ASSUREUR RC PRO ET N° DE CONTRAT À COMPLÉTER]</span></dd>
+          <dt>Périmètre</dt><dd>FiscalPlace prépare, dépose et suit des demandes de remboursement de retenue à la source. Nous ne fournissons pas de conseil fiscal personnalisé.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="white final">
+    <div class="wrap">
+      <h2>Combien vous doit-on, exactement&nbsp;?</h2>
+      <p class="lede">Le simulateur applique les taux conventionnels à vos dividendes, déduit notre commission et affiche votre net en deux minutes, sans e-mail.</p>
+      <div class="actions" style="justify-content:center">
+        <a class="btn btn-primary" href="#">Calculer mon trop-perçu</a>
+        <a class="btn btn-ghost" href="#ask-title">Poser une question à l'équipe</a>
+      </div>
+      <p class="trust">No win, no fee · Tarifs 100 % publics · FR / EN</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>FiscalPlace fournit un service spécialisé de démarches administratives et fiscales. Les taux et délais affichés sont indicatifs, revus régulièrement et vérifiés dossier par dossier avant tout dépôt.</p>
+    <p class="mono">© 2026 FiscalPlace · <span class="ph">[DÉNOMINATION SOCIALE ET SIREN À COMPLÉTER]</span></p>
+  </div>
+</footer>
+</body>
+</html>

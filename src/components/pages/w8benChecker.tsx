@@ -55,7 +55,7 @@ const copy: Localized<PageCopy> = {
     rules: {
       kicker: "Les règles de validité",
       title: "Trois règles suffisent à comprendre le W-8BEN",
-      lede: "Le formulaire est simple ; ce qui coûte cher, c'est d'oublier l'une de ces trois règles.",
+      lede: "Un W-8BEN devient inopérant si l'une de ces trois règles n'est pas respectée :",
       items: [
         {
           title: "Trois années civiles, pas trois ans",
@@ -119,7 +119,7 @@ const copy: Localized<PageCopy> = {
     rules: {
       kicker: "The validity rules",
       title: "Three rules are all it takes to understand the W-8BEN",
-      lede: "The form is simple; what costs money is forgetting one of these three rules.",
+      lede: "A W-8BEN becomes ineffective if one of these three rules is not met:",
       items: [
         {
           title: "Three calendar years, not three years",

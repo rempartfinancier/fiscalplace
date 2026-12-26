@@ -78,11 +78,11 @@ const YEAR_END_2026_SLUG = {
 const frContent: ArticleBlock[] = [
   {
     type: "p",
-    text: `Vous cherchez probablement une astuce, un recours, une exception. Voici la réponse honnête, sans détour : **passé le délai de prescription du pays source, l'argent est définitivement perdu**. Aucun recours gracieux, aucun cabinet « spécialisé », aucun mandataire — FiscalPlace compris — ne peut récupérer une retenue à la source prescrite. Ce qui reste à faire est ailleurs : sauver les années encore ouvertes, et faire en sorte de ne plus jamais revivre ça.`,
+    text: `Vous cherchez probablement une astuce, un recours, une exception. La réponse tient en une phrase : **passé le délai de prescription du pays source, l'argent est définitivement perdu**. Aucun recours gracieux, aucun cabinet « spécialisé », aucun mandataire, FiscalPlace compris, ne peut récupérer une retenue à la source prescrite. Ce qui reste à faire est ailleurs : sauver les années encore ouvertes, et faire en sorte de ne plus jamais revivre ça.`,
   },
   {
     type: "p",
-    text: `Le scénario est toujours le même : un investisseur découvre que ses dividendes suisses ont été retenus à ${pct(ch.statutoryRate, "fr")} alors que la convention n'autorise que ${pct(treatyRateFor(ch, "FR"), "fr")}, calcule le trop-perçu accumulé sur cinq ans, se réjouit — puis apprend que les premières années ne sont plus réclamables. Cet article explique pourquoi c'est irréversible, donne les délais pays par pays, décortique le piège canadien, et montre honnêtement ce qu'on peut encore sauver quand une partie seulement du portefeuille est prescrite.`,
+    text: `Le scénario est toujours le même : un investisseur découvre que ses dividendes suisses ont été retenus à ${pct(ch.statutoryRate, "fr")} alors que la convention n'autorise que ${pct(treatyRateFor(ch, "FR"), "fr")}, calcule le trop-perçu accumulé sur cinq ans, se réjouit — puis apprend que les premières années ne sont plus réclamables. Cet article explique pourquoi c'est irréversible, donne les délais pays par pays, décortique le piège canadien, et montre ce qu'on peut encore sauver quand une partie seulement du portefeuille est prescrite.`,
   },
   { type: "h2", text: `Peut-on encore récupérer une retenue à la source après le délai ?` },
   {
@@ -96,18 +96,18 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `Pourquoi personne ne peut « négocier » avec un fisc étranger` },
   {
     type: "p",
-    text: `Une administration fiscale étrangère est souveraine. Elle n'a aucun compte à rendre à votre courtier, à votre banque, à votre avocat ou à nous. Un mandataire — aussi spécialisé soit-il — dépose des demandes dans le cadre que la loi locale prévoit ; il n'a aucun levier au-delà. Pour un investisseur particulier détenant un portefeuille de titres, il n'existe pas, dans le cas général, de recours en équité ni de remise gracieuse qui rouvrirait une prescription acquise.`,
+    text: `Une administration fiscale étrangère est souveraine. Elle n'a aucun compte à rendre à votre courtier, à votre banque, à votre avocat ou à nous. Un mandataire, aussi spécialisé soit-il, dépose des demandes dans le cadre que la loi locale prévoit ; il n'a aucun levier au-delà. Pour un investisseur particulier détenant un portefeuille de titres, il n'existe pas, dans le cas général, de recours en équité ni de remise gracieuse qui rouvrirait une prescription acquise.`,
   },
   {
     type: "callout",
     tone: "warning",
     title: `Le test du prestataire honnête`,
-    text: `Si un intermédiaire vous promet de récupérer des années prescrites — surtout contre des frais payables d'avance — méfiez-vous. Notre modèle est la [commission au succès](${href("fr", "howWeGetPaid")}) : nous n'avons aucun intérêt à déposer un dossier perdu d'avance, nous travaillerions gratuitement. Un prestataire payé d'avance, lui, gagne de l'argent même quand votre dossier est sans espoir.`,
+    text: `Si un intermédiaire vous promet de récupérer des années prescrites, surtout contre des frais payables d'avance, méfiez-vous. Notre modèle est la [commission au succès](${href("fr", "howWeGetPaid")}) : nous n'avons aucun intérêt à déposer un dossier perdu d'avance, nous travaillerions gratuitement. Un prestataire payé d'avance, lui, gagne de l'argent même quand votre dossier est sans espoir.`,
   },
   { type: "h2", text: `Quels sont les délais de prescription pays par pays ?` },
   {
     type: "p",
-    text: `Les fenêtres de réclamation vont de ${ca.sol.years} ans (Canada) à 5 ans (Autriche, Japon, Suède) — et leur point de départ varie lui aussi. Le tableau ci-dessous donne les règles générales pour un particulier résident fiscal de France ; pour vos dates exactes, ligne par ligne, le [calculateur de prescription](${href("fr", "solCalculator")}) est gratuit et sans création de compte.`,
+    text: `Les fenêtres de réclamation vont de ${ca.sol.years} ans (Canada) à 5 ans (Autriche, Japon, Suède), et leur point de départ varie lui aussi. Le tableau ci-dessous donne les règles générales pour un particulier résident fiscal de France ; pour vos dates exactes, ligne par ligne, le [calculateur de prescription](${href("fr", "solCalculator")}) est gratuit et sans création de compte.`,
   },
   {
     type: "table",
@@ -159,13 +159,13 @@ const frContent: ArticleBlock[] = [
     items: [
       `**Inventoriez vos lignes de dividendes étrangers.** Relevés de courtage ou annexes de votre IFU : listez, année par année et pays par pays, les dividendes bruts et l'impôt étranger retenu. Si votre relevé est peu lisible, [notre article sur ce que votre courtier ne dit pas](${articleHref("fr", BROKER_ARTICLE_SLUG.fr)}) montre comment décoder une ligne de dividende en cinq minutes.`,
       `**Passez chaque année au [calculateur de prescription](${href("fr", "solCalculator")}).** Gratuit, sans compte : il applique la règle de chaque pays (fin d'année civile ou anniversaire) et vous donne la date limite exacte de chaque ligne.`,
-      `**Déposez tôt, l'année la plus ancienne d'abord.** C'est elle qui expire en premier — et un dépôt précoce laisse le temps de corriger un éventuel rejet. À moins de six mois d'une échéance, le traitement prioritaire (${eur(PRICING.fixedServices.priorityHandling, "fr")}) est fait pour ça.`,
-      `**Mettez la surveillance en pilote automatique.** L'[abonnement Suivi & Alertes](${href("fr", "serviceMonitoring")}) (${eur(PRICING.subscription.monthly, "fr")}/mois ou ${eur(PRICING.subscription.yearly, "fr")}/an par portefeuille) surveille vos échéances de prescription, l'expiration de vos documents et les nouvelles années récupérables — et vous alerte avant qu'il ne soit trop tard, pas après.`,
+      `**Déposez tôt, l'année la plus ancienne d'abord.** C'est elle qui expire en premier, et un dépôt précoce laisse le temps de corriger un éventuel rejet. À moins de six mois d'une échéance, le traitement prioritaire (${eur(PRICING.fixedServices.priorityHandling, "fr")}) est fait pour ça.`,
+      `**Mettez la surveillance en pilote automatique.** L'[abonnement Suivi & Alertes](${href("fr", "serviceMonitoring")}) (${eur(PRICING.subscription.monthly, "fr")}/mois ou ${eur(PRICING.subscription.yearly, "fr")}/an par portefeuille) surveille vos échéances de prescription, l'expiration de vos documents et les nouvelles années récupérables, et vous alerte avant qu'il ne soit trop tard, pas après.`,
     ],
   },
   {
     type: "p",
-    text: `Voilà la situation, sans enjolivure : ce qui est prescrit est perdu, et personne d'honnête ne vous dira le contraire. Mais chaque 31 décembre, quelque part, une nouvelle année de vos dividendes expire — l'inaction a un prix qui court encore. La prochaine étape logique prend deux minutes : passez vos années au calculateur. S'il reste des années ouvertes, nous les déposons pour vous, et nous ne sommes payés que sur ce qui aboutit.`,
+    text: `Ce qui est prescrit est perdu, quoi qu'on vous promette. Et chaque 31 décembre, quelque part, une nouvelle année de vos dividendes expire — l'inaction a un prix qui court encore. La prochaine étape logique prend deux minutes : passez vos années au calculateur. S'il reste des années ouvertes, nous les déposons pour vous, et nous ne sommes payés que sur ce qui aboutit.`,
   },
   { type: "h2", text: `Vos questions sur la prescription` },
   {
@@ -173,7 +173,7 @@ const frContent: ArticleBlock[] = [
     items: [
       {
         question: `Existe-t-il un recours gracieux ou une dérogation ?`,
-        answer: `Dans le cas général d'un investisseur particulier non résident, non : la prescription éteint le droit, et les administrations l'appliquent mécaniquement. S'il existait une voie particulière dans votre situation précise, notre diagnostic — gratuit — vous le dirait. Mais ne prenez aucune décision en pariant dessus.`,
+        answer: `Dans le cas général d'un investisseur particulier non résident, non : la prescription éteint le droit, et les administrations l'appliquent mécaniquement. S'il existait une voie particulière dans votre situation précise, notre diagnostic, gratuit, vous le dirait. Mais ne prenez aucune décision en pariant dessus.`,
       },
       {
         question: `Mon courtier est-il responsable si je découvre le problème trop tard ?`,
@@ -193,7 +193,7 @@ const frContent: ArticleBlock[] = [
       },
       {
         question: `Une année prescrite peut-elle « rouvrir » si la loi change ?`,
-        answer: `Ne comptez pas dessus : les changements de délais ne sont qu'exceptionnellement rétroactifs en faveur du contribuable. Le raisonnement sain est de traiter tout montant prescrit comme définitivement perdu — et de concentrer l'énergie sur les années encore ouvertes.`,
+        answer: `Ne comptez pas dessus : les changements de délais ne sont qu'exceptionnellement rétroactifs en faveur du contribuable. Le raisonnement sain est de traiter tout montant prescrit comme définitivement perdu, et de concentrer l'énergie sur les années encore ouvertes.`,
       },
     ],
   },
@@ -208,11 +208,11 @@ const frContent: ArticleBlock[] = [
 const enContent: ArticleBlock[] = [
   {
     type: "p",
-    text: `You are probably hoping for a trick, an appeal, an exception. Here is the honest answer, straight up: **once the source country's statute of limitations has expired, the money is permanently lost**. No discretionary appeal, no "specialist" firm, no agent — FiscalPlace included — can recover time-barred withholding tax. What remains worth doing lies elsewhere: rescuing the years still open, and making sure this never happens to you again.`,
+    text: `You are probably hoping for a trick, an appeal, an exception. The answer is short: **once the source country's statute of limitations has expired, the money is permanently lost**. No discretionary appeal, no "specialist" firm, no agent, FiscalPlace included, can recover time-barred withholding tax. What remains worth doing lies elsewhere: rescuing the years still open, and making sure this never happens to you again.`,
   },
   {
     type: "p",
-    text: `The story is always the same: an investor discovers their Swiss dividends were withheld at ${pct(ch.statutoryRate, "en")} when the treaty allows only ${pct(treatyRateFor(ch, "FR"), "en")}, works out five years of over-withholding, celebrates — then learns the earliest years can no longer be claimed. This article explains why that is irreversible, lists the deadlines country by country, dissects the Canadian trap, and shows honestly what can still be saved when only part of a portfolio is time-barred.`,
+    text: `The story is always the same: an investor discovers their Swiss dividends were withheld at ${pct(ch.statutoryRate, "en")} when the treaty allows only ${pct(treatyRateFor(ch, "FR"), "en")}, works out five years of over-withholding, celebrates — then learns the earliest years can no longer be claimed. This article explains why that is irreversible, lists the deadlines country by country, dissects the Canadian trap, and shows what can still be saved when only part of a portfolio is time-barred.`,
   },
   { type: "h2", text: `Can withholding tax still be recovered after the deadline?` },
   {
@@ -226,18 +226,18 @@ const enContent: ArticleBlock[] = [
   { type: "h2", text: `Why nobody can "negotiate" with a foreign tax authority` },
   {
     type: "p",
-    text: `A foreign tax administration is sovereign. It owes nothing to your broker, your bank, your lawyer or us. An agent — however specialised — files claims within the framework local law provides; beyond that, there is no leverage. For an individual investor holding a portfolio of listed securities, there is, in the general case, no equitable remedy or discretionary relief that reopens an expired limitation period.`,
+    text: `A foreign tax administration is sovereign. It owes nothing to your broker, your bank, your lawyer or us. An agent, however specialised, files claims within the framework local law provides; beyond that, there is no leverage. For an individual investor holding a portfolio of listed securities, there is, in the general case, no equitable remedy or discretionary relief that reopens an expired limitation period.`,
   },
   {
     type: "callout",
     tone: "warning",
-    title: `The honest-provider test`,
-    text: `If an intermediary promises to recover time-barred years — especially for fees payable upfront — be suspicious. Our model is the [success fee](${href("en", "howWeGetPaid")}): we have no interest in filing a hopeless claim, since we would be working for free. A provider paid upfront, on the other hand, makes money even when your file has no chance.`,
+    title: `The provider test`,
+    text: `If an intermediary promises to recover time-barred years, especially for fees payable upfront, be suspicious. Our model is the [success fee](${href("en", "howWeGetPaid")}): we have no interest in filing a hopeless claim, since we would be working for free. A provider paid upfront, on the other hand, makes money even when your file has no chance.`,
   },
   { type: "h2", text: `What are the statutes of limitations, country by country?` },
   {
     type: "p",
-    text: `Claim windows range from ${ca.sol.years} years (Canada) to 5 years (Austria, Japan, Sweden) — and their starting points differ too. The table below gives the general rules for an individual French tax resident; for your exact dates, line by line, the [deadline calculator](${href("en", "solCalculator")}) is free and requires no account.`,
+    text: `Claim windows range from ${ca.sol.years} years (Canada) to 5 years (Austria, Japan, Sweden), and their starting points differ too. The table below gives the general rules for an individual French tax resident; for your exact dates, line by line, the [deadline calculator](${href("en", "solCalculator")}) is free and requires no account.`,
   },
   {
     type: "table",
@@ -266,7 +266,7 @@ const enContent: ArticleBlock[] = [
   { type: "h2", text: `Partially expired years: we recover what remains` },
   {
     type: "p",
-    text: `The most common real-world case is not the fully expired portfolio but the **half-expired** one. Because each dividend year has its own deadline, it is perfectly normal to have lost 2021 and 2022 while 2023, 2024 and 2025 remain claimable. The worst reaction would be to let the disappointment over the lost years cost you the open ones too — which keep expiring, one by one.`,
+    text: `The most common real-world case is not the fully expired portfolio but the **half-expired** one. Because each dividend year has its own deadline, it is perfectly normal to have lost 2021 and 2022 while 2023, 2024 and 2025 remain claimable. The worst reaction would be to let the disappointment over the lost years cost you the open ones too, which keep expiring, one by one.`,
   },
   {
     type: "ledger-example",
@@ -281,7 +281,7 @@ const enContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `In this example, the ${eur(lostForever, "en")} that expired is a definitive cost — nobody will give it back, and we will not file a claim for it. The remaining ${eur(stillClaimable, "en")}, however, can be claimed normally, and our [fee](${href("en", "pricing")}) applies only to what is actually recovered: the lost years earn us nothing, and you nothing — which is precisely why you can trust our diagnostic.`,
+    text: `In this example, the ${eur(lostForever, "en")} that expired is a definitive cost — nobody will give it back, and we will not file a claim for it. The remaining ${eur(stillClaimable, "en")}, however, can be claimed normally, and our [fee](${href("en", "pricing")}) applies only to what is actually recovered: the lost years earn us nothing, and you nothing, which is precisely why you can trust our diagnostic.`,
   },
   { type: "h2", text: `How do you never miss a deadline again?` },
   {
@@ -289,13 +289,13 @@ const enContent: ArticleBlock[] = [
     items: [
       `**Take stock of your foreign dividend lines.** Brokerage statements or annual tax reports: list, year by year and country by country, the gross dividends and the foreign tax withheld. If your statement is hard to read, [our article on what your broker won't tell you](${articleHref("en", BROKER_ARTICLE_SLUG.en)}) shows how to decode a dividend line in five minutes.`,
       `**Run each year through the [deadline calculator](${href("en", "solCalculator")}).** Free, no account: it applies each country's rule (calendar-year-end or anniversary) and gives you the exact cut-off date of every line.`,
-      `**File early, oldest year first.** That year expires first — and an early filing leaves time to fix a possible rejection. Within six months of a deadline, priority handling (${eur(PRICING.fixedServices.priorityHandling, "en")}) exists for exactly this.`,
-      `**Put the monitoring on autopilot.** The [Monitoring & Alerts subscription](${href("en", "serviceMonitoring")}) (${eur(PRICING.subscription.monthly, "en")}/month or ${eur(PRICING.subscription.yearly, "en")}/year per portfolio) watches your limitation deadlines, expiring documents and newly claimable years — and alerts you before it is too late, not after.`,
+      `**File early, oldest year first.** That year expires first, and an early filing leaves time to fix a possible rejection. Within six months of a deadline, priority handling (${eur(PRICING.fixedServices.priorityHandling, "en")}) exists for exactly this.`,
+      `**Put the monitoring on autopilot.** The [Monitoring & Alerts subscription](${href("en", "serviceMonitoring")}) (${eur(PRICING.subscription.monthly, "en")}/month or ${eur(PRICING.subscription.yearly, "en")}/year per portfolio) watches your limitation deadlines, expiring documents and newly claimable years, and alerts you before it is too late, not after.`,
     ],
   },
   {
     type: "p",
-    text: `That is the situation, unvarnished: what is time-barred is lost, and no honest person will tell you otherwise. But every 31 December, somewhere, another year of your dividends expires — the cost of inaction is still running. The logical next step takes two minutes: run your years through the calculator. If open years remain, we file them for you, and we only get paid on what succeeds.`,
+    text: `What is time-barred is lost, whatever anyone tells you. And every 31 December, somewhere, another year of your dividends expires — the cost of inaction is still running. The logical next step takes two minutes: run your years through the calculator. If open years remain, we file them for you, and we only get paid on what succeeds.`,
   },
   { type: "h2", text: `Your questions about statutes of limitations` },
   {
@@ -303,7 +303,7 @@ const enContent: ArticleBlock[] = [
     items: [
       {
         question: `Is there any discretionary appeal or exemption?`,
-        answer: `In the general case of an individual non-resident investor, no: the limitation period extinguishes the right, and administrations apply it mechanically. If a specific route existed in your precise situation, our diagnostic — free — would tell you. But do not base any decision on that bet.`,
+        answer: `In the general case of an individual non-resident investor, no: the limitation period extinguishes the right, and administrations apply it mechanically. If a specific route existed in your precise situation, our diagnostic, free, would tell you. But do not base any decision on that bet.`,
       },
       {
         question: `Is my broker liable if I discover the problem too late?`,
@@ -311,7 +311,7 @@ const enContent: ArticleBlock[] = [
       },
       {
         question: `Can the deadlines in this article change?`,
-        answer: `Yes: legislation and administrative practice evolve. Our figures are reviewed regularly (last review: June 2026) and shown as indicative; the calculator always runs on our up-to-date data. For a borderline year — weeks away from a presumed deadline — have your case checked rather than deciding alone.`,
+        answer: `Yes: legislation and administrative practice evolve. Our figures are reviewed regularly (last review: June 2026) and shown as indicative; the calculator always runs on our up-to-date data. For a borderline year, weeks away from a presumed deadline, have your case checked rather than deciding alone.`,
       },
       {
         question: `My deadline is a few weeks away: is it still doable?`,
@@ -319,11 +319,11 @@ const enContent: ArticleBlock[] = [
       },
       {
         question: `Does the limitation period also apply to small amounts?`,
-        answer: `Yes, the rule is the same at ${eur(40, "en")} as at ${eur(40_000, "en")}. In all honesty: with our ${eur(PRICING.floorFee, "en")} floor per successful claim, a very small over-withholding may not be worth filing. The [simulator](${href("en", "simulator")}) does that maths for free, before you commit to anything.`,
+        answer: `Yes, the rule is the same at ${eur(40, "en")} as at ${eur(40_000, "en")}. With our ${eur(PRICING.floorFee, "en")} floor per successful claim, a very small over-withholding may not be worth filing. The [simulator](${href("en", "simulator")}) does that maths for free, before you commit to anything.`,
       },
       {
         question: `Can an expired year "reopen" if the law changes?`,
-        answer: `Do not count on it: deadline changes are only exceptionally retroactive in the taxpayer's favour. The sound approach is to treat any time-barred amount as permanently lost — and to focus your energy on the years still open.`,
+        answer: `Do not count on it: deadline changes are only exceptionally retroactive in the taxpayer's favour. The sound approach is to treat any time-barred amount as permanently lost, and to focus your energy on the years still open.`,
       },
     ],
   },
@@ -348,7 +348,7 @@ export const missedDeadline: Article = {
   },
   description: {
     fr: `La réponse honnête : passé la prescription, l'argent est définitivement perdu — personne ne peut le récupérer, et méfiez-vous de qui prétend le contraire. Les délais pays par pays, le piège canadien des ${ca.sol.years} ans, et comment sauver les années encore ouvertes.`,
-    en: `The honest answer: once the limitation period expires, the money is permanently lost — nobody can recover it, and beware of anyone claiming otherwise. Deadlines country by country, the ${ca.sol.years}-year Canadian trap, and how to rescue the years still open.`,
+    en: `Once the limitation period expires, the money is permanently lost — nobody can recover it, and beware of anyone claiming otherwise. Deadlines country by country, the ${ca.sol.years}-year Canadian trap, and how to rescue the years still open.`,
   },
   updated: "2025-05-06",
   readingMinutes: 9,

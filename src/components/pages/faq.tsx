@@ -6,6 +6,7 @@ import { COUNTRIES, getCountryById, treatyRateFor } from "@/data/countries";
 import { PRICING, computeCommission } from "@/config/pricing";
 import { SMALL_CLAIM_ADVICE_THRESHOLD } from "@/lib/simulator";
 import { getCommon } from "@/content/common";
+import { QuestionBox } from "@/components/site/QuestionBox";
 import {
   Container,
   ButtonLink,
@@ -156,7 +157,7 @@ const copy: Localized<FaqCopy> = {
           },
           {
             question: "Y a-t-il un montant minimum de dossier ?",
-            answer: `Non — mais un seuil de bon sens. Sous ${vFr.smallThreshold} de trop-perçu estimé, notre commission plancher de ${vFr.floor} absorberait l'essentiel du gain : le simulateur vous le dit et vous conseille d'attendre puis de regrouper plusieurs années avant de déposer. Au-dessus, même quelques centaines d'euros justifient un dépôt : c'est précisément ce que notre chaîne de traitement automatisée rend rentable.`,
+            answer: `Non, mais sous ${vFr.smallThreshold} de trop-perçu estimé, notre commission plancher de ${vFr.floor} absorberait l'essentiel du gain : le simulateur vous le dit et vous conseille d'attendre puis de regrouper plusieurs années avant de déposer. Au-dessus, même quelques centaines d'euros justifient un dépôt : notre chaîne de traitement automatisée rend ces dossiers rentables.`,
           },
         ],
         links: [
@@ -255,7 +256,7 @@ const copy: Localized<FaqCopy> = {
           {
             question: "Où arrive l'argent remboursé ?",
             answer:
-              "Sur le compte bancaire désigné dans la demande de remboursement — le vôtre. Le circuit exact varie selon l'administration et il est fixé noir sur blanc au moment du dépôt, visible dans votre dossier. Notre commission est facturée à ce moment-là seulement : une fois le remboursement effectivement reçu, jamais avant.",
+              "Sur le compte bancaire désigné dans la demande de remboursement — le vôtre. Le circuit exact varie selon l'administration ; il est indiqué au moment du dépôt et visible dans votre dossier. Notre commission est facturée à ce moment-là seulement : une fois le remboursement effectivement reçu, jamais avant.",
           },
           {
             question: "Que se passe-t-il si l'administration rejette la demande ?",
@@ -291,7 +292,7 @@ const copy: Localized<FaqCopy> = {
           {
             question: "Quels sont mes droits sur mes données (RGPD) ?",
             answer:
-              "Accès, rectification, effacement, limitation, portabilité, opposition : tous les droits RGPD classiques, exerçables depuis votre espace ou par écrit. Une seule limite, honnête : nous ne pouvons pas effacer ce que la loi nous oblige à conserver — dossiers déposés auprès d'administrations, pièces comptables — avant l'expiration des durées légales. La politique de confidentialité explique comment exercer chaque droit, et auprès de qui.",
+              "Accès, rectification, effacement, limitation, portabilité, opposition : tous les droits RGPD classiques, exerçables depuis votre espace ou par écrit. Une seule limite : nous ne pouvons pas effacer ce que la loi nous oblige à conserver — dossiers déposés auprès d'administrations, pièces comptables — avant l'expiration des durées légales. La politique de confidentialité explique comment exercer chaque droit, et auprès de qui.",
           },
         ],
         links: [
@@ -371,7 +372,7 @@ const copy: Localized<FaqCopy> = {
           },
           {
             question: "Is there a minimum claim size?",
-            answer: `No — but there is a common-sense threshold. Below ${vEn.smallThreshold} of estimated over-withholding, our ${vEn.floor} minimum fee would absorb most of the gain: the simulator tells you so and advises waiting, then pooling several years before filing. Above that, even a few hundred euros justify filing: that is exactly what our automated pipeline makes economical.`,
+            answer: `No, but below ${vEn.smallThreshold} of estimated over-withholding, our ${vEn.floor} minimum fee would absorb most of the gain: the simulator tells you so and advises waiting, then pooling several years before filing. Above that, even a few hundred euros justify filing: our automated pipeline makes such claims economical.`,
           },
         ],
         links: [
@@ -470,7 +471,7 @@ const copy: Localized<FaqCopy> = {
           {
             question: "Where does the refunded money arrive?",
             answer:
-              "In the bank account designated in the refund claim — yours. The exact circuit varies by administration and is set out in black and white at filing time, visible in your claim. Our fee is invoiced only at that point: once the refund is actually received, never before.",
+              "In the bank account designated in the refund claim — yours. The exact circuit varies by administration; it is stated at filing time and visible in your claim. Our fee is invoiced only at that point: once the refund is actually received, never before.",
           },
           {
             question: "What happens if the administration rejects the claim?",
@@ -506,7 +507,7 @@ const copy: Localized<FaqCopy> = {
           {
             question: "What are my rights over my data (GDPR)?",
             answer:
-              "Access, rectification, erasure, restriction, portability, objection: all the classic GDPR rights, exercisable from your account or in writing. One honest limit: we cannot erase what the law requires us to keep — claims filed with administrations, accounting records — before the legal retention periods expire. The privacy policy explains how to exercise each right, and with whom.",
+              "Access, rectification, erasure, restriction, portability, objection: all the classic GDPR rights, exercisable from your account or in writing. One limit: we cannot erase what the law requires us to keep — claims filed with administrations, accounting records — before the legal retention periods expire. The privacy policy explains how to exercise each right, and with whom.",
           },
         ],
         links: [
@@ -629,6 +630,12 @@ export default function Page({ locale }: { locale: Locale }) {
           </Container>
         </section>
       ))}
+
+      <section className="border-t border-rule">
+        <Container className="py-12 sm:py-14">
+          <QuestionBox locale={locale} context="FAQ" />
+        </Container>
+      </section>
 
       {/* -------------------------------------------------------------- */}
       {/* FINAL CTA + INDICATIVE-FIGURES NOTE                             */}

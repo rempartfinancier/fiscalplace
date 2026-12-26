@@ -156,7 +156,7 @@ const frContent: ArticleBlock[] = [
   {
     type: "callout",
     tone: "info",
-    title: `En bref`,
+    title: `La démarche résumée`,
     text: `Pour obtenir un certificat de résidence fiscale en France, vous remplissez vous-même un formulaire (celui du pays étranger s'il en existe un, sinon le [n° 731](${DGFIP_731}), Cerfa n° 16221*01), vous l'adressez à votre service des impôts des particuliers (SIP), puis vous transmettez l'exemplaire signé à l'administration étrangère. C'est gratuit ; le SIP « ne signe que ce que vous avez rempli sans erreur ni omission ». Aucun délai officiel de traitement n'est publié pour les particuliers à notre connaissance : comptez des semaines, pas des jours (à vérifier auprès de votre SIP). Le forfait FiscalPlace coûte ${eur(PRICE, "fr")} par certificat, soit un par pays et par année : vous faites viser vous-même, nous préparons avant et nous contrôlons après. Pour trois pays sur deux ans, cela fait ${CERTS} certificats et ${eur(CERTS_COST, "fr")} ; le dossier complet coûte moins cher dès que les montants sont modestes.`,
   },
   {
@@ -210,7 +210,7 @@ const frContent: ArticleBlock[] = [
   { type: "h2", text: `Comment obtenir son certificat de résidence fiscale, étape par étape ?` },
   {
     type: "p",
-    text: `Voici l'enchaînement qui limite les allers-retours. Les étapes 1 à 4 reposent sur la notice officielle ; ce qui est incertain est signalé « à vérifier ».`,
+    text: `L'enchaînement ci-dessous limite les allers-retours. Les étapes 1 à 4 reposent sur la notice officielle ; ce qui est incertain est signalé « à vérifier ».`,
   },
   {
     type: "ol",
@@ -421,7 +421,7 @@ const enContent: ArticleBlock[] = [
   {
     type: "callout",
     tone: "info",
-    title: `In short`,
+    title: `The process summarised`,
     text: `To obtain a tax residence certificate as a French resident, you fill in a form yourself (the foreign country's own form if there is one, otherwise [form 731](${DGFIP_731}), Cerfa 16221*01), send it to your local tax office for individuals (SIP), then pass the signed copy to the foreign tax authority. It is free, and the SIP will not sign anything with errors or omissions. As far as we could verify, no official processing time is published for individuals: plan on weeks, not days (to be verified with your SIP). FiscalPlace's fixed fee is ${eur(PRICE, "en")} per certificate, one per country and per year: you get it stamped yourself, we prepare beforehand and check afterwards. For three countries over two years that is ${CERTS} certificates and ${eur(CERTS_COST, "en")}; the full claim costs less as soon as the amounts are modest.`,
   },
   {

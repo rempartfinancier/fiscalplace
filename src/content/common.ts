@@ -15,6 +15,7 @@ export interface CommonStrings {
     resources: string;
     tools: string;
     about: string;
+    contact: string;
     login: string;
     simulateCta: string;
     menu: string;
@@ -75,12 +76,13 @@ const fr: CommonStrings = {
     resources: "Ressources",
     tools: "Outils",
     about: "À propos",
+    contact: "Contact",
     login: "Connexion",
     simulateCta: "Calculer mon trop-perçu",
     menu: "Menu",
     close: "Fermer",
   },
-  trustLine: "No win, no fee · Tarifs 100 % publics · FR / EN",
+  trustLine: "Pas de frais si rien n'est récupéré · Tarifs 100 % publics · FR / EN",
   demoBanner:
     "Espace de démonstration : toutes les données affichées sont fictives et servent à illustrer le produit.",
   footer: {
@@ -96,7 +98,7 @@ const fr: CommonStrings = {
     ratesNote:
       "Les taux et délais affichés sur ce site sont indicatifs, revus régulièrement, et vérifiés dossier par dossier avant tout dépôt.",
     langLabel: "Langue",
-    copyrightLine: "© 2026 FiscalPlace · [DÉNOMINATION SOCIALE ET SIREN À COMPLÉTER]",
+    copyrightLine: "© 2026 FiscalPlace · EXP Capital, SASU · RCS Versailles n° 987 986 247 · ORIAS n° 25005915",
   },
   cta: {
     simulate: "Calculer mon trop-perçu",
@@ -139,6 +141,7 @@ const en: CommonStrings = {
     resources: "Resources",
     tools: "Tools",
     about: "About",
+    contact: "Contact",
     login: "Log in",
     simulateCta: "Calculate my refund",
     menu: "Menu",
@@ -159,7 +162,7 @@ const en: CommonStrings = {
     ratesNote:
       "Rates and deadlines shown on this site are indicative, reviewed regularly, and verified claim by claim before any filing.",
     langLabel: "Language",
-    copyrightLine: "© 2026 FiscalPlace · [COMPANY NAME AND SIREN TO BE COMPLETED]",
+    copyrightLine: "© 2026 FiscalPlace · EXP Capital, SASU · Versailles RCS no. 987 986 247 · ORIAS no. 25005915",
   },
   cta: {
     simulate: "Calculate my refund",

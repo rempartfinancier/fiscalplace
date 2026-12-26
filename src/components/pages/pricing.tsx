@@ -160,9 +160,9 @@ const copy: Localized<PricingCopy> = {
       lede: "La commission, le plancher, le plafond, les forfaits, les débours : tout ce que FiscalPlace peut vous facturer figure sur cette page. Si un montant n'y est pas, vous ne le paierez pas.",
       manifestoKicker: "Pourquoi nos prix sont publics",
       manifesto1:
-        "Dans la récupération de retenue à la source, la quasi-totalité des acteurs ne publie pas ses prix. Vous remplissez un formulaire, un commercial vous rappelle, et le taux dépend de ce que vous semblez prêt à accepter. Ce n'est pas un hasard : un tarif caché se négocie dossier par dossier, et se défend rarement en plein jour.",
+        "Dans la récupération de retenue à la source, beaucoup d'acteurs ne publient pas leurs prix. Vous remplissez un formulaire, un commercial vous rappelle, et le taux dépend de ce que vous semblez prêt à accepter. Un tarif caché se négocie dossier par dossier.",
       manifesto2:
-        "Nous faisons l'inverse, pour une raison simple : vous découvririez nos prix de toute façon au moment de signer. Autant les connaître avant — et pouvoir nous comparer. Une grille qu'on ne peut pas publier est une grille qu'on ne peut pas justifier.",
+        "Nous publions nos prix : vous les découvririez de toute façon au moment de signer, autant les connaître avant et pouvoir nous comparer.",
       articleLink: "Pourquoi le secteur cache ses prix (et pourquoi nous, non)",
       tileUpfrontLabel: "d'avance sur un dossier de récupération, quoi qu'il arrive",
       tileFloorLabel: "de plancher, uniquement par dossier abouti",
@@ -185,7 +185,7 @@ const copy: Localized<PricingCopy> = {
         `Même automatisé, un dossier a des coûts incompressibles : certificat de résidence, envois, relances. Si la commission du barème ressort sous ${floor}, nous facturons ${floor} — en pratique, cela ne concerne que les dossiers en dessous d'environ ${cutoff} récupérés. Le plancher n'est jamais prélevé d'avance, et jamais facturé si le dossier échoue.`,
       capTitle: (cap) => `Le plafond : ${cap}, jamais plus`,
       capText: (cap) =>
-        `Quel que soit le montant récupéré, la commission d'un dossier ne dépasse jamais ${cap}. Au-delà d'un certain volume, notre travail n'augmente plus vraiment — votre facture non plus.`,
+        `Quel que soit le montant récupéré, la commission d'un dossier ne dépasse jamais ${cap}. Au-delà d'un certain volume, notre travail n'augmente plus, et votre facture non plus.`,
       instTitle: (threshold) => `Au-delà de ${threshold} récupérés : sur devis`,
       instText:
         "Pour les volumes institutionnels et les family offices, une tarification volume remplace la grille. C'est le seul devis qui existe chez nous — et il est écrit, chiffré et comparable, comme cette page.",
@@ -256,7 +256,7 @@ const copy: Localized<PricingCopy> = {
       p1: (floor) =>
         `Un dossier de récupération traité à la main coûte cher : en dessous de quelques centaines d'euros de trop-perçu, la plupart des prestataires refusent, ou acceptent avec des frais minimums qui mangent le remboursement. Notre pipeline automatisé abaisse ce seuil de rentabilité : avec un plancher à ${floor}, des dossiers que le secteur écarte redeviennent viables.`,
       p2: (threshold, floor, net) =>
-        `La transparence vaut aussi dans l'autre sens : en dessous d'environ ${threshold} récupérables, une fois le plancher de ${floor} déduit, il vous reste ${net} au mieux. Le simulateur vous l'écrit noir sur blanc avant l'ouverture du dossier — nous préférons un visiteur bien informé à un client déçu.`,
+        `En dessous d'environ ${threshold} récupérables, une fois le plancher de ${floor} déduit, il vous reste ${net} au mieux. Le simulateur affiche ce net avant l'ouverture du dossier.`,
     },
     faq: {
       kicker: "FAQ tarifs",
@@ -299,8 +299,8 @@ const copy: Localized<PricingCopy> = {
       ],
     },
     finalCta: {
-      title: "Votre chiffre d'abord. Votre décision ensuite.",
-      text: "Le simulateur applique la grille de cette page à votre portefeuille et affiche le net pour vous — y compris quand la réponse honnête est « n'ouvrez pas ce dossier ».",
+      title: "Estimez votre trop-perçu avant de décider.",
+      text: "Le simulateur applique la grille de cette page à votre portefeuille et affiche le net pour vous, y compris quand il conclut qu'il ne faut pas ouvrir de dossier.",
     },
   },
   en: {
@@ -313,9 +313,9 @@ const copy: Localized<PricingCopy> = {
       lede: "The commission, the floor, the cap, the fixed fees, the disbursements: everything FiscalPlace can ever bill you is on this page. If an amount is not listed here, you will not pay it.",
       manifestoKicker: "Why our prices are public",
       manifesto1:
-        "In withholding-tax recovery, almost nobody publishes their prices. You fill in a form, a salesperson calls you back, and the rate depends on what you seem willing to accept. That is no accident: a hidden price gets negotiated file by file — and rarely survives daylight.",
+        "In withholding-tax recovery, many providers do not publish their prices. You fill in a form, a salesperson calls you back, and the rate depends on what you seem willing to accept. A hidden price gets negotiated file by file.",
       manifesto2:
-        "We do the opposite, for a simple reason: you would discover our prices at signing anyway. Better to know them beforehand — and be able to compare us. A grid you cannot publish is a grid you cannot justify.",
+        "We publish our prices: you would discover them at signing anyway, so you might as well know them beforehand and be able to compare us.",
       articleLink: "Why the industry hides its prices (and why we don't)",
       tileUpfrontLabel: "paid upfront on a recovery claim, no matter what",
       tileFloorLabel: "floor fee, only per successful claim",
@@ -338,7 +338,7 @@ const copy: Localized<PricingCopy> = {
         `Even automated, a claim carries incompressible costs: residence certificate, mailings, follow-ups. When the scale-based fee comes out below ${floor}, we bill ${floor} — in practice this only affects claims below roughly ${cutoff} recovered. The floor is never charged upfront, and never charged when a claim fails.`,
       capTitle: (cap) => `The cap: ${cap}, never more`,
       capText: (cap) =>
-        `Whatever the recovered amount, the fee on a single claim never exceeds ${cap}. Past a certain size, our work stops growing — and so does your invoice.`,
+        `Whatever the recovered amount, the fee on a single claim never exceeds ${cap}. Past a certain size, our work stops growing, and so does your invoice.`,
       instTitle: (threshold) => `Above ${threshold} recovered: individual quote`,
       instText:
         "For institutional volumes and family offices, volume pricing replaces the grid. It is the only quote we ever issue — and it comes written, itemised and comparable, like this page.",
@@ -409,7 +409,7 @@ const copy: Localized<PricingCopy> = {
       p1: (floor) =>
         `A hand-processed recovery claim is expensive: below a few hundred euros of over-withholding, most providers decline — or accept with minimum fees that eat the refund. Our automated pipeline lowers that break-even point: with a ${floor} floor, claims the industry turns away become viable again.`,
       p2: (threshold, floor, net) =>
-        `Transparency cuts both ways: below roughly ${threshold} recoverable, once the ${floor} floor is deducted, you are left with ${net} at best. The simulator spells this out before any claim is opened — we would rather have a well-informed visitor than a disappointed client.`,
+        `Below roughly ${threshold} recoverable, once the ${floor} floor is deducted, you are left with ${net} at best. The simulator shows this net figure before any claim is opened.`,
     },
     faq: {
       kicker: "Pricing FAQ",
@@ -452,8 +452,8 @@ const copy: Localized<PricingCopy> = {
       ],
     },
     finalCta: {
-      title: "Your number first. Your decision second.",
-      text: "The simulator applies this page's grid to your portfolio and shows your net figure — including when the honest answer is “don't open this claim”.",
+      title: "Estimate your over-withholding before you decide.",
+      text: "The simulator applies this page's grid to your portfolio and shows your net figure, including when it concludes that you should not open a claim.",
     },
   },
 };

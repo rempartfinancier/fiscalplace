@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FiscalPlace · Quatre directions pour la page d'accueil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Besley:wght@600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#f4f7f3;color:#152119;font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+  .w{max-width:1180px;margin:0 auto;padding:48px 20px 64px}
+  h1{font:600 clamp(28px,4vw,40px)/1.15 Besley,serif;margin:0 0 12px}
+  .lede{color:#54625b;max-width:72ch;margin:0 0 36px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .card{background:#fff;border:1px solid #dce4dd;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+  .swatch{height:92px;display:flex;align-items:flex-end;padding:14px 18px;gap:8px}
+  .swatch i{width:26px;height:26px;border-radius:4px;border:1px solid rgba(0,0,0,.12);display:block}
+  .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .num{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#54625b}
+  h2{font:600 22px/1.2 Besley,serif;margin:0}
+  .principle{margin:0;font-size:16px}
+  .type{font:500 12px "IBM Plex Mono",monospace;color:#54625b}
+  .tag{align-self:flex-start;font:500 12px "IBM Plex Mono",monospace;border-radius:4px;padding:4px 8px}
+  .ok{background:#e9f3ee;color:#0a5c3e}.part{background:#fbf4dc;color:#7a6017}.out{background:#f9ecea;color:#9e2b1f}
+  h3{font:600 14px "IBM Plex Sans",sans-serif;margin:6px 0 0}
+  ul{margin:4px 0 0;padding-left:18px;font-size:15px;color:#33413a}
+  li{margin:3px 0}
+  a.open{margin-top:auto;align-self:flex-start;background:#0a5c3e;color:#fff;text-decoration:none;font-weight:600;font-size:15px;border-radius:6px;padding:12px 18px}
+  .rules{margin-top:36px;background:#fff;border:1px solid #dce4dd;border-radius:6px;padding:22px;font-size:15px}
+  .rules h2{font-size:19px;margin-bottom:8px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>Quatre directions pour la page d'accueil de FiscalPlace</h1>
+  <p class="lede">Chaque maquette reprend le même fond : l'exemple suisse, le barème, les cas où il ne faut rien déposer, l'équipe et une zone de question en haut de page. Elles diffèrent par la palette, la typographie, la mise en page et le ton. Les chiffres viennent de <code>src/config/pricing.ts</code> et <code>src/data/countries.ts</code>, et tout ce qui touche à l'équipe, aux avis, aux chiffres d'activité et au statut juridique reste en emplacement à compléter.</p>
+
+  <div class="grid">
+    <article class="card">
+      <div class="swatch" style="background:#f4f7f3;border-bottom:1px solid #dce4dd"><i style="background:#0a5c3e"></i><i style="background:#9e2b1f"></i><i style="background:#c9a227"></i><i style="background:#f5e7b2"></i><i style="background:#152119"></i></div>
+      <div class="body">
+        <span class="num">Direction 1 · Le grand livre signé</span>
+        <span class="tag ok">Conforme à CONVENTIONS</span>
+        <p class="principle">Le système actuel reste en place, et chaque écriture du grand livre porte la signature d'une personne de l'équipe, avec une bande de question juste sous l'en-tête.</p>
+        <span class="type">Besley · IBM Plex Sans · IBM Plex Mono</span>
+        <h3>Avantages</h3>
+        <ul><li>Elle se code avec les composants existants, sans toucher aux tokens.</li><li>La grammaire hachuré puis vert plein reste lisible dès le premier écran.</li><li>La relecture humaine au-delà de 10&nbsp;000&nbsp;€ devient un argument visible.</li></ul>
+        <h3>Risques</h3>
+        <ul><li>Le rendu reste proche de la page actuelle, donc l'effet de nouveauté est faible.</li><li>L'ensemble peut paraître technique pour un particulier peu à l'aise avec les chiffres.</li></ul>
+        <a class="open" href="direction-1.html">Ouvrir la direction 1</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="swatch" style="background:#faf6ee;border-bottom:1px solid #e6dccb"><i style="background:#1f3a5f"></i><i style="background:#b7791f"></i><i style="background:#a23b2a"></i><i style="background:#f6e6c6"></i><i style="background:#23201c"></i></div>
+      <div class="body">
+        <span class="num">Direction 2 · La lettre du cabinet</span>
+        <span class="tag part">S'écarte en partie de CONVENTIONS</span>
+        <p class="principle">La page s'ouvre sur une lettre à écrire, puis se lit comme un article d'une colonne, avec des phrases longues et un ton de cabinet.</p>
+        <span class="type">Newsreader · Source Sans 3 · chiffres en Newsreader tabulaires</span>
+        <h3>Avantages</h3>
+        <ul><li>C'est la direction la plus chaleureuse, et la question devient le premier geste de la visite.</li><li>Les portraits de l'équipe prennent une place centrale.</li><li>Le ton convient à un public plus âgé qui préfère lire avant de calculer.</li></ul>
+        <h3>Risques</h3>
+        <ul><li>La palette et la typographie changent, et le mono IBM Plex disparaît des montants.</li><li>Le simulateur passe au second plan, ce qui peut réduire les conversions directes.</li><li>Sans vraies photos, la page perd une grande partie de son effet.</li></ul>
+        <a class="open" href="direction-2.html">Ouvrir la direction 2</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="swatch" style="background:#ffffff;border-bottom:1px solid #e4e6eb"><i style="background:#2643d9"></i><i style="background:#ffd84d"></i><i style="background:#0f1115"></i><i style="background:#c73a24"></i><i style="background:#127a4b"></i></div>
+      <div class="body">
+        <span class="num">Direction 3 · Le guichet des questions</span>
+        <span class="tag out">Rupture assumée avec la grammaire « grand livre »</span>
+        <p class="principle">La page entière est construite autour des questions que posent les clients, chacune suivie d'une réponse chiffrée, dans une typographie grasse et contrastée.</p>
+        <span class="type">Inter Tight · Inter · JetBrains Mono</span>
+        <h3>Avantages</h3>
+        <ul><li>C'est la direction qui applique le plus directement Endless Customers.</li><li>L'impact visuel est fort et la zone de question est impossible à manquer.</li><li>Les questions types alimentent aussi le référencement et la FAQ.</li></ul>
+        <h3>Risques</h3>
+        <ul><li>Elle abandonne l'écriture soldée, le hachuré or et le fond papier, et utilise des formes en pilule que CONVENTIONS interdit.</li><li>Le style ressemble à celui d'une néo-banque, ce qui peut paraître moins sérieux sur un sujet fiscal.</li><li>Elle impose de refaire les tokens et une partie des composants.</li></ul>
+        <a class="open" href="direction-3.html">Ouvrir la direction 3</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="swatch" style="background:#0d1a14"><i style="background:#c9a227"></i><i style="background:#efe9da"></i><i style="background:#46b383"></i><i style="background:#e8846f"></i><i style="background:#13251d"></i></div>
+      <div class="body">
+        <span class="num">Direction 4 · Le dossier de nuit</span>
+        <span class="tag part">S'écarte en partie de CONVENTIONS</span>
+        <p class="principle">Un fond sombre met en scène un très grand montant et un vrai dossier papier, tamponné et signé, avec une barre de question qui reste visible en haut de l'écran.</p>
+        <span class="type">DM Serif Display · Manrope · IBM Plex Mono</span>
+        <h3>Avantages</h3>
+        <ul><li>C'est la direction la plus marquante au premier écran.</li><li>Le dossier imprimé rend le travail de l'équipe concret.</li><li>La question reste accessible pendant tout le défilement.</li></ul>
+        <h3>Risques</h3>
+        <ul><li>Le fond sombre remplace le fond papier et impose de nouvelles teintes de débit et de vert pour garder le contraste.</li><li>L'univers sombre et doré rappelle la banque privée, ce qui peut éloigner les petits porteurs.</li><li>La barre collante occupe de la place sur mobile.</li></ul>
+        <a class="open" href="direction-4.html">Ouvrir la direction 4</a>
+      </div>
+    </article>
+  </div>
+
+  <div class="rules">
+    <h2>Ce que les quatre maquettes respectent</h2>
+    <ul>
+      <li>Les textes vouvoient le lecteur et les phrases sont complètes.</li>
+      <li>Les taux, délais et tarifs viennent des fichiers de données : Suisse 35&nbsp;% contre 15&nbsp;%, barème 25, 18, 12 et 8&nbsp;%, plancher de 39&nbsp;€, plafond de 5&nbsp;000&nbsp;€, exemple de 2&nbsp;840&nbsp;€ ramené à 2&nbsp;153,80&nbsp;€ net.</li>
+      <li>L'équipe, les avis, les chiffres d'activité, le SIREN et l'assurance sont des emplacements marqués entre crochets.</li>
+      <li>Les formulaires de question sont des maquettes sans envoi réel, et aucun fichier du site n'a été modifié.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

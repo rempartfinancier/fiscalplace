@@ -184,7 +184,7 @@ const frContent: ArticleBlock[] = [
   },
   {
     type: "table",
-    caption: `Trois façons de procéder, comparées honnêtement`,
+    caption: `Trois façons de procéder, comparées`,
     headers: [`Option`, `Coût pour vous`, `Votre temps`, `Risque principal`, `Convient surtout à`],
     rows: [
       [`Ne rien faire`, `0 € de frais, mais le trop-perçu est perdu`, `Aucun`, `Perte définitive à l'échéance`, `Personne, sauf montants dérisoires`],
@@ -198,7 +198,7 @@ const frContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `Nous sommes juge et partie sur cette question : nous vendons ce service. Le diagnostic est donc gratuit et nous disons quand le dossier ne vaut pas la commission. Ce n'est pas de la générosité, c'est la condition pour que quelqu'un croie ce que nous écrivons.`,
+    text: `Nous sommes juge et partie sur cette question : nous vendons ce service. Le diagnostic est donc gratuit et nous disons quand le dossier ne vaut pas la commission. C'est la condition pour que l'on croie ce que nous écrivons.`,
   },
 
   { type: "h2", text: `Mes actions allemandes dans un PEA ou une assurance-vie sont-elles concernées ?` },
@@ -466,7 +466,7 @@ const enContent: ArticleBlock[] = [
   },
   {
     type: "table",
-    caption: `Three ways to proceed, compared honestly`,
+    caption: `Three ways to proceed, compared`,
     headers: [`Option`, `Cost to you`, `Your time`, `Main risk`, `Best suited to`],
     rows: [
       [`Do nothing`, `No fees, but the over-withholding is lost`, `None`, `Permanent loss at the deadline`, `Nobody, except trivial amounts`],
@@ -480,7 +480,7 @@ const enContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `We are judge and party here: we sell this service. The diagnostic is therefore free and we say when a file isn't worth the fee. That isn't generosity, it is the condition for being believed.`,
+    text: `We are judge and party here: we sell this service. The diagnostic is therefore free and we say when a file isn't worth the fee. It is the condition for being believed.`,
   },
 
   { type: "h2", text: `Are German shares in a PEA or life insurance contract affected?` },

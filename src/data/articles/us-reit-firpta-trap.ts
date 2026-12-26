@@ -42,7 +42,7 @@ const BROKER_SLUG = {
 const frContent: ArticleBlock[] = [
   {
     type: "p",
-    text: `« Les REIT américains, ne touchez pas à ça, la retenue à la source est un piège » — l'idée circule sur les forums d'investisseurs, souvent sans distinguer deux mécanismes pourtant très différents. L'un concerne les dividendes ordinaires d'un REIT (Realty Income, Prologis, un ETF comme VNQ...) : ils suivent exactement la même règle que n'importe quelle action américaine, ${pct(us.statutoryRate, "fr")} ramenés à ${pct(usTreaty, "fr")} avec un W-8BEN valide. L'autre concerne une part bien plus rare de la distribution — celle liée à la vente d'un bien immobilier par le fonds — et c'est là que la convention fiscale franco-américaine perd toute prise. Voici où passe la vraie limite, et pourquoi elle ne concerne presque jamais un particulier qui achète ses parts en direct chez un courtier.`,
+    text: `« Les REIT américains, ne touchez pas à ça, la retenue à la source est un piège » — l'idée circule sur les forums d'investisseurs, souvent sans distinguer deux mécanismes pourtant très différents. L'un concerne les dividendes ordinaires d'un REIT (Realty Income, Prologis, un ETF comme VNQ...) : ils suivent exactement la même règle que n'importe quelle action américaine, ${pct(us.statutoryRate, "fr")} ramenés à ${pct(usTreaty, "fr")} avec un W-8BEN valide. L'autre concerne une part bien plus rare de la distribution — celle liée à la vente d'un bien immobilier par le fonds, et c'est là que la convention fiscale franco-américaine perd toute prise. La vraie limite se situe ailleurs, et elle ne concerne presque jamais un particulier qui achète ses parts en direct chez un courtier.`,
   },
   {
     type: "callout",
@@ -71,7 +71,7 @@ const frContent: ArticleBlock[] = [
     type: "callout",
     tone: "warning",
     title: `Ce n'est pas un dossier FiscalPlace`,
-    text: `Une retenue FIRPTA sur une plus-value réellement due n'est pas un trop-perçu au sens où nous l'entendons ailleurs sur ce site : ce n'est pas l'écart entre un taux plein appliqué par erreur et un taux conventionnel plus bas, c'est un impôt américain réel sur un gain en capital, qui suppose une déclaration de revenus américaine complète — pas une simple demande de remboursement de trop-perçu. Ce sujet dépasse le périmètre de notre service et relève d'un fiscaliste compétent en droit fiscal américain.`,
+    text: `Une retenue FIRPTA sur une plus-value réellement due n'est pas un trop-perçu au sens où nous l'entendons ailleurs sur ce site : il ne s'agit pas de l'écart entre un taux plein appliqué par erreur et un taux conventionnel plus bas, mais d'un impôt américain réel sur un gain en capital, qui suppose une déclaration de revenus américaine complète plutôt qu'une demande de remboursement. Ce sujet dépasse le périmètre de notre service et relève d'un fiscaliste compétent en droit fiscal américain.`,
   },
   { type: "h2", text: `L'exception qui protège presque tout particulier : le seuil de 10 %` },
   {
@@ -122,7 +122,7 @@ const frContent: ArticleBlock[] = [
       },
       {
         question: `Comment savoir si un REIT donné est « coté » au sens de cette exception ?`,
-        answer: `Un REIT acheté comme une action ordinaire via un courtier — coté sur le NYSE, le Nasdaq ou négocié via un ETF indiciel — répond en pratique au critère. Un doute ne se lève qu'au cas par cas avec un fiscaliste, en particulier pour un véhicule proposé hors marché coté (fonds fermé, SCPI américaine, montage patrimonial).`,
+        answer: `Un REIT acheté comme une action ordinaire via un courtier, coté sur le NYSE, le Nasdaq ou négocié via un ETF indiciel, répond en pratique au critère. Un doute ne se lève qu'au cas par cas avec un fiscaliste, en particulier pour un véhicule proposé hors marché coté (fonds fermé, SCPI américaine, montage patrimonial).`,
       },
       {
         question: `FiscalPlace peut-il m'aider si une distribution FIRPTA a été retenue à ${pct(FIRPTA_WITHHOLDING_RATE, "fr")} ?`,
@@ -141,7 +141,7 @@ const frContent: ArticleBlock[] = [
 const enContent: ArticleBlock[] = [
   {
     type: "p",
-    text: `"Stay away from US REITs, the withholding tax is a trap" — the claim circulates on investor forums, usually without separating two genuinely different mechanisms. One covers a REIT's ordinary dividends (Realty Income, Prologis, an ETF like VNQ...): they follow the exact same rule as any US stock, ${pct(us.statutoryRate, "en")} cut to ${pct(usTreaty, "en")} with a valid W-8BEN. The other covers a much rarer slice of the distribution — the part tied to the fund's sale of a US property — and that's where the France-US tax treaty stops helping at all. Here's exactly where the real line sits, and why it almost never touches a retail investor buying shares directly through a broker.`,
+    text: `"Stay away from US REITs, the withholding tax is a trap" — the claim circulates on investor forums, usually without separating two genuinely different mechanisms. One covers a REIT's ordinary dividends (Realty Income, Prologis, an ETF like VNQ...): they follow the exact same rule as any US stock, ${pct(us.statutoryRate, "en")} cut to ${pct(usTreaty, "en")} with a valid W-8BEN. The other covers a much rarer slice of the distribution — the part tied to the fund's sale of a US property, and that's where the France-US tax treaty stops helping at all. Here's exactly where the real line sits, and why it almost never touches a retail investor buying shares directly through a broker.`,
   },
   {
     type: "callout",
@@ -170,7 +170,7 @@ const enContent: ArticleBlock[] = [
     type: "callout",
     tone: "warning",
     title: `This isn't a FiscalPlace case`,
-    text: `A FIRPTA withholding on a genuinely owed capital gain isn't an over-withholding in the sense we use elsewhere on this site: it isn't the gap between a wrongly applied full rate and a lower treaty rate — it's real US tax on a capital gain, requiring a full US income tax return, not a treaty refund claim. This falls outside our service's scope and calls for a tax professional versed in US tax law.`,
+    text: `A FIRPTA withholding on a genuinely owed capital gain isn't an over-withholding in the sense we use elsewhere on this site: the tax is a real US tax on a capital gain, which requires a full US income tax return rather than a treaty refund claim. This falls outside our service's scope and calls for a tax professional versed in US tax law.`,
   },
   { type: "h2", text: `The exception that protects almost every retail investor: the 10% threshold` },
   {
@@ -221,7 +221,7 @@ const enContent: ArticleBlock[] = [
       },
       {
         question: `How do I know if a given REIT is "publicly traded" for this exception?`,
-        answer: `A REIT bought like an ordinary stock through a broker — listed on the NYSE, Nasdaq, or traded via an index ETF — meets the criterion in practice. Genuine doubt only gets resolved case by case with a tax professional, particularly for a vehicle offered outside the listed market (a closed-end fund, a non-traded real estate vehicle, a wealth-planning structure).`,
+        answer: `A REIT bought like an ordinary stock through a broker, listed on the NYSE, Nasdaq, or traded via an index ETF, meets the criterion in practice. Genuine doubt only gets resolved case by case with a tax professional, particularly for a vehicle offered outside the listed market (a closed-end fund, a non-traded real estate vehicle, a wealth-planning structure).`,
       },
       {
         question: `Can FiscalPlace help if a distribution was withheld at ${pct(FIRPTA_WITHHOLDING_RATE, "en")} under FIRPTA?`,

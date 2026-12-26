@@ -72,7 +72,7 @@ const COST_SLUG = {
 const frContent: ArticleBlock[] = [
   {
     type: "p",
-    text: `Cherchez le prix d'un service de récupération de retenue à la source : vous trouverez, dans l'immense majorité des cas, un formulaire de contact et la promesse d'un devis. Ce silence a des raisons précises — tarification négociée au volume, peur de la comparaison, habitudes d'un marché construit pour les institutionnels — et il a un coût pour vous. Nous faisons le pari inverse : grille intégralement publiée, du barème marginal (${pct(tier1.rate, "fr")} à ${pct(tier4.rate, "fr")} selon la tranche) jusqu'à la rétrocession versée à nos partenaires (${pct(PRICING.partnerRevShare, "fr")} de la commission encaissée). Y compris ce qui ne nous flatte pas : il existe des cas où nous ne sommes pas les moins chers, et cet article vous montre lesquels.`,
+    text: `Cherchez le prix d'un service de récupération de retenue à la source : vous trouverez, dans l'immense majorité des cas, un formulaire de contact et la promesse d'un devis. Ce silence a des raisons précises — tarification négociée au volume, peur de la comparaison, habitudes d'un marché construit pour les institutionnels, et il a un coût pour vous. Nous faisons le pari inverse : grille intégralement publiée, du barème marginal (${pct(tier1.rate, "fr")} à ${pct(tier4.rate, "fr")} selon la tranche) jusqu'à la rétrocession versée à nos partenaires (${pct(PRICING.partnerRevShare, "fr")} de la commission encaissée). Y compris ce qui ne nous flatte pas : il existe des cas où nous ne sommes pas les moins chers, et cet article vous montre lesquels.`,
   },
   {
     type: "p",
@@ -86,7 +86,7 @@ const frContent: ArticleBlock[] = [
   { type: "h3", text: `Raison n° 1 : des prix réellement négociés au volume` },
   {
     type: "p",
-    text: `Le gros du marché de la récupération s'est construit pour les institutionnels : fonds, banques dépositaires, family offices. À cette échelle, chaque mandat se négocie — volumes, pays couverts, chaîne de conservation, exclusivité — et publier un prix unique contredirait chaque contrat signé. C'est une vraie raison… qui ne concerne en rien un particulier avec quelques milliers d'euros à récupérer : lui n'aura jamais accès à ces conditions négociées, mais hérite du même écran de fumée.`,
+    text: `Le gros du marché de la récupération s'est construit pour les institutionnels : fonds, banques dépositaires, family offices. À cette échelle, chaque mandat se négocie, volumes, pays couverts, chaîne de conservation, exclusivité, et publier un prix unique contredirait chaque contrat signé. C'est une vraie raison… qui ne concerne en rien un particulier avec quelques milliers d'euros à récupérer : lui n'aura jamais accès à ces conditions négociées, mais hérite du même écran de fumée.`,
   },
   { type: "h3", text: `Raison n° 2 : la peur de la comparaison` },
   {
@@ -96,7 +96,7 @@ const frContent: ArticleBlock[] = [
   { type: "h3", text: `Raison n° 3 : facturer ce que chaque client peut supporter` },
   {
     type: "p",
-    text: `L'appel découverte obligatoire n'est pas qu'un rituel commercial : c'est un audit de votre capacité à payer. Taille du portefeuille, urgence de la prescription, méconnaissance des alternatives — chaque information donnée avant le devis peut ajuster le devis. Quand le prix arrive après la qualification, ce n'est plus un prix : c'est une estimation de votre consentement.`,
+    text: `L'appel découverte obligatoire sert aussi d'audit de votre capacité à payer. Taille du portefeuille, urgence de la prescription, méconnaissance des alternatives — chaque information donnée avant le devis peut ajuster le devis. Un prix qui arrive après la qualification est une estimation de votre consentement.`,
   },
   { type: "h2", text: `Ce que l'opacité tarifaire coûte à l'acheteur` },
   {
@@ -106,13 +106,13 @@ const frContent: ArticleBlock[] = [
       `**Un ancrage sans référence :** le premier devis reçu devient votre point de comparaison — alors qu'il a précisément été construit sans concurrence.`,
       `**Une prime d'asymétrie :** celui qui connaît les prix du marché quand vous ne les connaissez pas facture cette différence d'information.`,
       `**Une pression du calendrier :** pendant que vous collectionnez les devis, la prescription court — [${ca.sol.years} ans seulement au Canada](${countryHref("fr", ca.slug.fr)}) à compter de la fin de l'année civile du prélèvement.`,
-      `**Aucun calcul de rentabilité possible :** sans prix, impossible de savoir si un [dossier suisse](${countryHref("fr", ch.slug.fr)}) de quelques centaines d'euros vaut la peine d'être confié — ou pas.`,
+      `**Aucun calcul de rentabilité possible :** sans prix, impossible de savoir si un [dossier suisse](${countryHref("fr", ch.slug.fr)}) de quelques centaines d'euros vaut la peine d'être confié, ou pas.`,
     ],
   },
   { type: "h2", text: `Notre pari inverse : tout publier, même ce qui nous dessert` },
   {
     type: "p",
-    text: `Notre grille complète est en ligne : barème marginal par tranche, plancher de ${eur(PRICING.floorFee, "fr")}, plafond de ${eur(PRICING.capFee, "fr")}, forfaits fixes, abonnement, débours à prix coûtant — et jusqu'à la rétrocession de ${pct(PRICING.partnerRevShare, "fr")} versée aux conseillers qui nous recommandent, une ligne que presque personne ne révèle. Le détail chiffré vit sur [la page tarifs](${href("fr", "pricing")}) et le raisonnement complet dans [comment nous sommes payés](${href("fr", "howWeGetPaid")}).`,
+    text: `Notre grille complète est en ligne : barème marginal par tranche, plancher de ${eur(PRICING.floorFee, "fr")}, plafond de ${eur(PRICING.capFee, "fr")}, forfaits fixes, abonnement, débours à prix coûtant, et jusqu'à la rétrocession de ${pct(PRICING.partnerRevShare, "fr")} versée aux conseillers qui nous recommandent, une ligne que presque personne ne révèle. Le détail chiffré vit sur [la page tarifs](${href("fr", "pricing")}) et le raisonnement complet dans [comment nous sommes payés](${href("fr", "howWeGetPaid")}).`,
   },
   {
     type: "table",
@@ -142,7 +142,7 @@ const frContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `Deuxième limite, chiffrée : face à un hypothétique concurrent qui pratiquerait un taux plat de ${pct(flatRate, "fr")} sans minimum ni frais annexes, notre barème marginal est plus cher jusqu'à environ ${eur(crossoverAmount, "fr")} récupérés. Au-delà, il reprend l'avantage — et le plafond de ${eur(PRICING.capFee, "fr")} creuse l'écart. La démonstration :`,
+    text: `Deuxième limite, chiffrée : face à un hypothétique concurrent qui pratiquerait un taux plat de ${pct(flatRate, "fr")} sans minimum ni frais annexes, notre barème marginal est plus cher jusqu'à environ ${eur(crossoverAmount, "fr")} récupérés. Au-delà, il reprend l'avantage, et le plafond de ${eur(PRICING.capFee, "fr")} creuse l'écart. La démonstration :`,
   },
   {
     type: "table",
@@ -190,15 +190,15 @@ const frContent: ArticleBlock[] = [
       },
       {
         question: `Publier vos prix n'aide-t-il pas vos concurrents ?`,
-        answer: `Si, probablement. Mais le client que nous cherchons est celui qui compare avant de signer — et celui-là a besoin de chiffres publics. Si notre grille pousse le secteur à publier les siennes, tout le monde y gagne, nous compris.`,
+        answer: `Si, probablement. Mais le client que nous cherchons est celui qui compare avant de signer, et celui-là a besoin de chiffres publics. Si notre grille pousse le secteur à publier les siennes, tout le monde y gagne, nous compris.`,
       },
       {
         question: `Êtes-vous toujours les moins chers ?`,
-        answer: `Non, et le tableau ci-dessus le montre : un taux plat de ${pct(flatRate, "fr")} sans minimum serait moins cher que nous sous environ ${eur(crossoverAmount, "fr")} récupérés, et un mandat institutionnel négocié peut battre notre barème sur de gros volumes. Ce que nous garantissons, c'est que le prix affiché est le prix payé — et zéro en cas d'échec.`,
+        answer: `Non, et le tableau ci-dessus le montre : un taux plat de ${pct(flatRate, "fr")} sans minimum serait moins cher que nous sous environ ${eur(crossoverAmount, "fr")} récupérés, et un mandat institutionnel négocié peut battre notre barème sur de gros volumes. Ce que nous garantissons, c'est que le prix affiché est le prix payé, et zéro en cas d'échec.`,
       },
       {
         question: `Où trouver l'intégralité de vos tarifs ?`,
-        answer: `Sur la page tarifs : barème marginal, forfaits fixes, abonnement Suivi & Alertes (${eur(PRICING.subscription.monthly, "fr")} par mois ou ${eur(PRICING.subscription.yearly, "fr")} par an et par portefeuille) — et dans « comment nous sommes payés », qui explique aussi la rétrocession partenaire de ${pct(PRICING.partnerRevShare, "fr")}.`,
+        answer: `Sur la page tarifs : barème marginal, forfaits fixes, abonnement Suivi & Alertes (${eur(PRICING.subscription.monthly, "fr")} par mois ou ${eur(PRICING.subscription.yearly, "fr")} par an et par portefeuille), et dans « comment nous sommes payés », qui explique aussi la rétrocession partenaire de ${pct(PRICING.partnerRevShare, "fr")}.`,
       },
     ],
   },
@@ -213,7 +213,7 @@ const frContent: ArticleBlock[] = [
 const enContent: ArticleBlock[] = [
   {
     type: "p",
-    text: `Try to find the price of a withholding tax recovery service: in the vast majority of cases you will find a contact form and the promise of a quote. That silence has precise causes — volume-negotiated pricing, fear of comparison, the habits of a market built for institutions — and it has a cost for you. We make the opposite bet: our grid is published in full, from the marginal scale (${pct(tier1.rate, "en")} down to ${pct(tier4.rate, "en")} by tranche) all the way to the revenue share paid to our partners (${pct(PRICING.partnerRevShare, "en")} of the fee we collect). Including what does not flatter us: there are cases where we are not the cheapest, and this article shows you which ones.`,
+    text: `Try to find the price of a withholding tax recovery service: in the vast majority of cases you will find a contact form and the promise of a quote. That silence has precise causes, volume-negotiated pricing, fear of comparison, the habits of a market built for institutions, and it has a cost for you. We make the opposite bet: our grid is published in full, from the marginal scale (${pct(tier1.rate, "en")} down to ${pct(tier4.rate, "en")} by tranche) all the way to the revenue share paid to our partners (${pct(PRICING.partnerRevShare, "en")} of the fee we collect). Including what does not flatter us: there are cases where we are not the cheapest, and this article shows you which ones.`,
   },
   {
     type: "p",
@@ -227,17 +227,17 @@ const enContent: ArticleBlock[] = [
   { type: "h3", text: `Reason 1: prices genuinely negotiated on volume` },
   {
     type: "p",
-    text: `The bulk of the recovery market was built for institutions: funds, custodian banks, family offices. At that scale every mandate is negotiated — volumes, countries covered, custody chain, exclusivity — and publishing a single price would contradict every signed contract. It is a real reason… which has nothing to do with an individual holding a few thousand euros of over-withheld tax: they will never access those negotiated terms, yet inherit the same smokescreen.`,
+    text: `The bulk of the recovery market was built for institutions: funds, custodian banks, family offices. At that scale every mandate is negotiated, volumes, countries covered, custody chain, exclusivity, and publishing a single price would contradict every signed contract. It is a real reason… which has nothing to do with an individual holding a few thousand euros of over-withheld tax: they will never access those negotiated terms, yet inherit the same smokescreen.`,
   },
   { type: "h3", text: `Reason 2: fear of comparison` },
   {
     type: "p",
-    text: `A published price is a comparable price. As long as everyone prices behind closed doors, no comparison table is possible and every firm can call itself "competitive" without ever proving it. Transparency turns an opaque service into a comparable offer — which is precisely what the least competitive players dread.`,
+    text: `A published price is a comparable price. As long as everyone prices behind closed doors, no comparison table is possible and every firm can call itself "competitive" without ever proving it. Transparency turns an opaque service into a comparable offer, which is precisely what the least competitive players dread.`,
   },
   { type: "h3", text: `Reason 3: charging what each client will bear` },
   {
     type: "p",
-    text: `The mandatory discovery call is not just a sales ritual: it is an audit of your ability to pay. Portfolio size, deadline pressure, ignorance of the alternatives — every piece of information given before the quote can adjust the quote. When the price arrives after qualification, it is no longer a price: it is an estimate of your consent.`,
+    text: `The mandatory discovery call doubles as an audit of your ability to pay. Portfolio size, deadline pressure, ignorance of the alternatives — every piece of information given before the quote can adjust the quote. A price that arrives after qualification is an estimate of your consent.`,
   },
   { type: "h2", text: `What pricing opacity costs the buyer` },
   {
@@ -283,7 +283,7 @@ const enContent: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: `Second limit, with numbers: against a hypothetical competitor charging a flat ${pct(flatRate, "en")} with no minimum and no side fees, our marginal scale is more expensive up to roughly ${eur(crossoverAmount, "en")} recovered. Beyond that it regains the advantage — and the ${eur(PRICING.capFee, "en")} cap widens the gap. The proof:`,
+    text: `Second limit, with numbers: against a hypothetical competitor charging a flat ${pct(flatRate, "en")} with no minimum and no side fees, our marginal scale is more expensive up to roughly ${eur(crossoverAmount, "en")} recovered. Beyond that it regains the advantage, and the ${eur(PRICING.capFee, "en")} cap widens the gap. The proof:`,
   },
   {
     type: "table",
@@ -331,15 +331,15 @@ const enContent: ArticleBlock[] = [
       },
       {
         question: `Doesn't publishing your prices help your competitors?`,
-        answer: `Probably, yes. But the client we want is the one who compares before signing — and that client needs public figures. If our grid pushes the industry to publish theirs, everyone wins, us included.`,
+        answer: `Probably, yes. But the client we want is the one who compares before signing, and that client needs public figures. If our grid pushes the industry to publish theirs, everyone wins, us included.`,
       },
       {
         question: `Are you always the cheapest?`,
-        answer: `No, and the table above shows it: a flat ${pct(flatRate, "en")} with no minimum would undercut us below roughly ${eur(crossoverAmount, "en")} recovered, and a negotiated institutional mandate can beat our scale on large volumes. What we do guarantee is that the displayed price is the paid price — and zero on failure.`,
+        answer: `No, and the table above shows it: a flat ${pct(flatRate, "en")} with no minimum would undercut us below roughly ${eur(crossoverAmount, "en")} recovered, and a negotiated institutional mandate can beat our scale on large volumes. What we do guarantee is that the displayed price is the paid price, and zero on failure.`,
       },
       {
         question: `Where can I find all of your prices?`,
-        answer: `On the pricing page: the marginal scale, fixed-fee services, the Monitoring & Alerts subscription (${eur(PRICING.subscription.monthly, "en")} per month or ${eur(PRICING.subscription.yearly, "en")} per year, per portfolio) — and in "how we get paid", which also explains the ${pct(PRICING.partnerRevShare, "en")} partner revenue share.`,
+        answer: `On the pricing page: the marginal scale, fixed-fee services, the Monitoring & Alerts subscription (${eur(PRICING.subscription.monthly, "en")} per month or ${eur(PRICING.subscription.yearly, "en")} per year, per portfolio), and in "how we get paid", which also explains the ${pct(PRICING.partnerRevShare, "en")} partner revenue share.`,
       },
     ],
   },

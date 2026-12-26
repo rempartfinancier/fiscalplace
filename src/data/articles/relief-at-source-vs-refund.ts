@@ -416,7 +416,7 @@ const frContent: ArticleBlock[] = [
   {
     type: "callout",
     tone: "info",
-    title: `En bref`,
+    title: `Deux voies, un même taux conventionnel`,
     text: `La **réduction à la source** (« relief at source ») fait appliquer le taux de la convention fiscale au moment où le dividende est versé ; le **remboursement** récupère après coup ce qui a été prélevé en trop. Sur les ${COUNTRIES.length} pays suivis par FiscalPlace, la voie préventive est ouverte à un particulier résident de France dans **${N_YES} pays**, dépend de l'intermédiaire dans **${N_DEPENDS}**, reste rare dans **${N_RARE}**, est fermée dans **${N_NO}** (Suisse, Allemagne, Danemark) et sans objet dans **${N_NA}**. Elle ne vaut jamais pour le passé. Pages officielles lues le ${date(REVIEW_DATE, "fr")}.`,
   },
   {

@@ -7,11 +7,9 @@ import { getCommon } from "@/content/common";
 import { Badge, Button, Card, TrustLine } from "@/components/ui/primitives";
 
 /**
- * Contact form — client component. Submission is mocked for launch (no
- * backend): validation runs, then the form honestly explains that no
- * delivery service is connected yet — instead of a fake success message
- * promising a reply — and points to the direct-email fallback so nobody is
- * left without a route.
+ * Contact form — client component. Posts to /api/lead (CRM relay + internal
+ * notification); on failure it says so honestly and points to the direct-email
+ * fallback so nobody is left without a route.
  */
 
 declare global {
@@ -89,7 +87,7 @@ const copy: Localized<FormCopy> = {
     sent: {
       badge: "Message envoyé",
       title: "Votre message a bien été transmis",
-      body: "Merci, nous revenons vers vous rapidement.",
+      body: "Merci. L'équipe FiscalPlace vous répond par écrit sous 2 jours ouvrés.",
       back: "Revenir au formulaire",
     },
     failed: {
@@ -132,7 +130,7 @@ const copy: Localized<FormCopy> = {
     sent: {
       badge: "Message sent",
       title: "Your message has been sent",
-      body: "Thanks, we'll get back to you shortly.",
+      body: "Thank you. The FiscalPlace team will reply in writing within 2 business days.",
       back: "Back to the form",
     },
     failed: {
